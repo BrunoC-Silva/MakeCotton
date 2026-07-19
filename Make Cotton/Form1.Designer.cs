@@ -120,6 +120,7 @@
             micMin = new TextBox();
             micMax = new TextBox();
             label20 = new Label();
+            button2 = new ReaLTaiizor.Controls.Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
@@ -223,7 +224,7 @@
             // 
             form.BackColor = Color.FromArgb(244, 247, 246);
             form.BorderStyle = FormBorderStyle.None;
-            form.Controls.Add(Loginacess);
+            form.Controls.Add(button2);
             form.Controls.Add(pictureBox1);
             form.Controls.Add(tags);
             form.Controls.Add(groupBox2);
@@ -253,7 +254,7 @@
             Loginacess.Controls.Add(airButton1);
             Loginacess.Controls.Add(label14);
             Loginacess.Controls.Add(password);
-            Loginacess.Location = new Point(3, 3);
+            Loginacess.Location = new Point(494, 30);
             Loginacess.Name = "Loginacess";
             Loginacess.Size = new Size(1105, 740);
             Loginacess.TabIndex = 12;
@@ -486,6 +487,7 @@
             groupBox4.BaseColor = Color.Transparent;
             groupBox4.BorderColorG = Color.FromArgb(159, 159, 161);
             groupBox4.BorderColorH = Color.Transparent;
+            groupBox4.Controls.Add(Loginacess);
             groupBox4.Controls.Add(label6);
             groupBox4.Font = new Font("Tahoma", 9F);
             groupBox4.ForeColor = Color.FromArgb(53, 53, 53);
@@ -1485,6 +1487,25 @@
             label20.TabIndex = 16;
             label20.Text = "MIN:";
             // 
+            // button2
+            // 
+            button2.BackColor = Color.Transparent;
+            button2.BorderColor = Color.FromArgb(32, 34, 37);
+            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
+            button2.EnteredColor = Color.FromArgb(32, 34, 37);
+            button2.Font = new Font("Microsoft Sans Serif", 12F);
+            button2.Image = null;
+            button2.ImageAlign = ContentAlignment.MiddleLeft;
+            button2.InactiveColor = Color.FromArgb(224, 224, 224);
+            button2.Location = new Point(156, 689);
+            button2.Name = "button2";
+            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
+            button2.PressedColor = Color.FromArgb(165, 37, 37);
+            button2.Size = new Size(188, 40);
+            button2.TabIndex = 48;
+            button2.Text = "LIMPAR";
+            button2.TextAlignment = StringAlignment.Center;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1640,5 +1661,6 @@
         private ReaLTaiizor.Controls.AirButton airButton1;
         private Label label14;
         private ReaLTaiizor.Controls.DungeonTextBox password;
+        private ReaLTaiizor.Controls.Button button2;
     }
 }
