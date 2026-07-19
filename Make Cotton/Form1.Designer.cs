@@ -42,6 +42,7 @@
             password = new ReaLTaiizor.Controls.DungeonTextBox();
             pictureBox1 = new PictureBox();
             tags = new ReaLTaiizor.Controls.GroupBox();
+            button2 = new ReaLTaiizor.Controls.Button();
             pictureBox3 = new PictureBox();
             button3 = new ReaLTaiizor.Controls.Button();
             label3 = new Label();
@@ -120,7 +121,6 @@
             micMin = new TextBox();
             micMax = new TextBox();
             label20 = new Label();
-            button2 = new ReaLTaiizor.Controls.Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
@@ -224,7 +224,7 @@
             // 
             form.BackColor = Color.FromArgb(244, 247, 246);
             form.BorderStyle = FormBorderStyle.None;
-            form.Controls.Add(button2);
+            form.Controls.Add(Loginacess);
             form.Controls.Add(pictureBox1);
             form.Controls.Add(tags);
             form.Controls.Add(groupBox2);
@@ -254,7 +254,7 @@
             Loginacess.Controls.Add(airButton1);
             Loginacess.Controls.Add(label14);
             Loginacess.Controls.Add(password);
-            Loginacess.Location = new Point(494, 30);
+            Loginacess.Location = new Point(3, 4);
             Loginacess.Name = "Loginacess";
             Loginacess.Size = new Size(1105, 740);
             Loginacess.TabIndex = 12;
@@ -322,6 +322,7 @@
             tags.BaseColor = Color.Transparent;
             tags.BorderColorG = Color.FromArgb(159, 159, 161);
             tags.BorderColorH = Color.Transparent;
+            tags.Controls.Add(button2);
             tags.Controls.Add(pictureBox3);
             tags.Controls.Add(button3);
             tags.Controls.Add(label3);
@@ -335,9 +336,29 @@
             tags.MinimumSize = new Size(136, 50);
             tags.Name = "tags";
             tags.Padding = new Padding(5, 28, 5, 5);
-            tags.Size = new Size(468, 345);
+            tags.Size = new Size(468, 392);
             tags.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             tags.TabIndex = 11;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.Transparent;
+            button2.BorderColor = Color.FromArgb(32, 34, 37);
+            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
+            button2.EnteredColor = Color.FromArgb(32, 34, 37);
+            button2.Font = new Font("Microsoft Sans Serif", 12F);
+            button2.Image = null;
+            button2.ImageAlign = ContentAlignment.MiddleLeft;
+            button2.InactiveColor = Color.Silver;
+            button2.Location = new Point(328, 341);
+            button2.Name = "button2";
+            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
+            button2.PressedColor = Color.FromArgb(165, 37, 37);
+            button2.Size = new Size(127, 45);
+            button2.TabIndex = 48;
+            button2.Text = "LIMPAR";
+            button2.TextAlignment = StringAlignment.Center;
+            button2.Click += Clean_Click2;
             // 
             // pictureBox3
             // 
@@ -360,11 +381,11 @@
             button3.Image = null;
             button3.ImageAlign = ContentAlignment.MiddleLeft;
             button3.InactiveColor = Color.FromArgb(52, 131, 153);
-            button3.Location = new Point(8, 294);
+            button3.Location = new Point(8, 341);
             button3.Name = "button3";
             button3.PressedBorderColor = Color.FromArgb(165, 37, 37);
             button3.PressedColor = Color.FromArgb(165, 37, 37);
-            button3.Size = new Size(452, 45);
+            button3.Size = new Size(304, 45);
             button3.TabIndex = 15;
             button3.Text = "CONFIRMAR  ✓";
             button3.TextAlignment = StringAlignment.Center;
@@ -391,7 +412,7 @@
             numEtiquetas.Font = new Font("Segoe UI", 13F);
             numEtiquetas.ForeColor = Color.Black;
             numEtiquetas.Location = new Point(336, 17);
-            numEtiquetas.Maximum = 12L;
+            numEtiquetas.Maximum = 14L;
             numEtiquetas.Minimum = 0L;
             numEtiquetas.Name = "numEtiquetas";
             numEtiquetas.Size = new Size(75, 30);
@@ -415,7 +436,7 @@
             pnlEtiquetas.MinimumSize = new Size(136, 50);
             pnlEtiquetas.Name = "pnlEtiquetas";
             pnlEtiquetas.Padding = new Padding(20);
-            pnlEtiquetas.Size = new Size(452, 255);
+            pnlEtiquetas.Size = new Size(452, 299);
             pnlEtiquetas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             pnlEtiquetas.TabIndex = 10;
             // 
@@ -487,7 +508,6 @@
             groupBox4.BaseColor = Color.Transparent;
             groupBox4.BorderColorG = Color.FromArgb(159, 159, 161);
             groupBox4.BorderColorH = Color.Transparent;
-            groupBox4.Controls.Add(Loginacess);
             groupBox4.Controls.Add(label6);
             groupBox4.Font = new Font("Tahoma", 9F);
             groupBox4.ForeColor = Color.FromArgb(53, 53, 53);
@@ -676,7 +696,7 @@
             button1.Font = new Font("Microsoft Sans Serif", 12F);
             button1.Image = null;
             button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.InactiveColor = Color.FromArgb(224, 224, 224);
+            button1.InactiveColor = Color.Silver;
             button1.Location = new Point(34, 101);
             button1.Name = "button1";
             button1.PressedBorderColor = Color.FromArgb(165, 37, 37);
@@ -1486,25 +1506,6 @@
             label20.Size = new Size(39, 19);
             label20.TabIndex = 16;
             label20.Text = "MIN:";
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.Transparent;
-            button2.BorderColor = Color.FromArgb(32, 34, 37);
-            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
-            button2.EnteredColor = Color.FromArgb(32, 34, 37);
-            button2.Font = new Font("Microsoft Sans Serif", 12F);
-            button2.Image = null;
-            button2.ImageAlign = ContentAlignment.MiddleLeft;
-            button2.InactiveColor = Color.FromArgb(224, 224, 224);
-            button2.Location = new Point(156, 689);
-            button2.Name = "button2";
-            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
-            button2.PressedColor = Color.FromArgb(165, 37, 37);
-            button2.Size = new Size(188, 40);
-            button2.TabIndex = 48;
-            button2.Text = "LIMPAR";
-            button2.TextAlignment = StringAlignment.Center;
             // 
             // Form1
             // 

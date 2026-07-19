@@ -493,17 +493,25 @@ namespace Make_Cotton
             //END USTER------------------------------------------------
 
         }
+        private void Clean_Click2(object sender ,EventArgs e)
+        {
+            numEtiquetas.Text = "";
+            numEtiquetas.Value = 0;
+            pnlEtiquetas.Controls.Clear();
+            quantidadeDeEtiquetas = 0;
+        }
 
         private void Clean_Click(object sender, EventArgs e)
         {
             minhasetiquetas.Clear();
             pnlEtiquetas.Controls.Clear();
             quantidadeDeEtiquetas = 0;
+            numEtiquetas.Text = "";
+            numEtiquetas.Value = 0;
+
             OS.Text = "";
             DATA.Text = "";
             hourBox.Text = "";
-            numEtiquetas.Text = "";
-            numEtiquetas.Value = 0;
             selectmaq.SelectedIndex = -1;
             selectmaq.SelectedValue = -1;
 
