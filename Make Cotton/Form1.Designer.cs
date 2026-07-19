@@ -237,7 +237,7 @@
             form.Movable = true;
             form.Name = "form";
             form.NoRounding = false;
-            form.Sizable = true;
+            form.Sizable = false;
             form.Size = new Size(1111, 747);
             form.SmartBounds = true;
             form.StartPosition = FormStartPosition.WindowsDefaultLocation;
