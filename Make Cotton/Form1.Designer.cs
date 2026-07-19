@@ -36,13 +36,14 @@
             btnGerarArquivo = new MaterialSkin.Controls.MaterialButton();
             label2 = new Label();
             form = new ReaLTaiizor.Forms.AirForm();
-            Loginacess = new ReaLTaiizor.Controls.CrownGroupBox();
-            airButton1 = new ReaLTaiizor.Controls.AirButton();
+            Loginacess = new ReaLTaiizor.Controls.GroupBox();
+            foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             label14 = new Label();
-            password = new ReaLTaiizor.Controls.DungeonTextBox();
+            groupBox5 = new ReaLTaiizor.Controls.GroupBox();
+            label13 = new Label();
+            OS = new TextBox();
             pictureBox1 = new PictureBox();
             tags = new ReaLTaiizor.Controls.GroupBox();
-            button2 = new ReaLTaiizor.Controls.Button();
             pictureBox3 = new PictureBox();
             button3 = new ReaLTaiizor.Controls.Button();
             label3 = new Label();
@@ -54,7 +55,6 @@
             groupBox4 = new ReaLTaiizor.Controls.GroupBox();
             label6 = new Label();
             metriLabel = new GroupBox();
-            label13 = new Label();
             groupBox1 = new ReaLTaiizor.Controls.GroupBox();
             saveauto = new ReaLTaiizor.Controls.CheckBox();
             groupBox3 = new ReaLTaiizor.Controls.GroupBox();
@@ -64,8 +64,8 @@
             label4 = new Label();
             Finish = new ReaLTaiizor.Controls.Button();
             button1 = new ReaLTaiizor.Controls.Button();
-            OS = new TextBox();
             cyberGroupBox1 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label27 = new Label();
             pictureBox7 = new PictureBox();
             label1 = new Label();
             label7 = new Label();
@@ -74,6 +74,7 @@
             uhmlMax = new TextBox();
             label5 = new Label();
             cyberGroupBox9 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label38 = new Label();
             pictureBox13 = new PictureBox();
             label45 = new Label();
             label30 = new Label();
@@ -82,6 +83,7 @@
             areaMax = new TextBox();
             label32 = new Label();
             cyberGroupBox2 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label28 = new Label();
             pictureBox5 = new PictureBox();
             label36 = new Label();
             label9 = new Label();
@@ -90,6 +92,7 @@
             uiMax = new TextBox();
             label11 = new Label();
             cyberGroupBox7 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label35 = new Label();
             pictureBox11 = new PictureBox();
             label43 = new Label();
             label24 = new Label();
@@ -98,6 +101,7 @@
             bMax = new TextBox();
             label26 = new Label();
             cyberGroupBox6 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label34 = new Label();
             pictureBox10 = new PictureBox();
             label42 = new Label();
             label21 = new Label();
@@ -106,6 +110,7 @@
             rdMax = new TextBox();
             label23 = new Label();
             cyberGroupBox4 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label29 = new Label();
             pictureBox8 = new PictureBox();
             label40 = new Label();
             strMin = new TextBox();
@@ -114,6 +119,7 @@
             strMax = new TextBox();
             label17 = new Label();
             cyberGroupBox5 = new ReaLTaiizor.Controls.CyberGroupBox();
+            label33 = new Label();
             pictureBox9 = new PictureBox();
             label41 = new Label();
             label18 = new Label();
@@ -121,10 +127,14 @@
             micMin = new TextBox();
             micMax = new TextBox();
             label20 = new Label();
+            groupBox6 = new ReaLTaiizor.Controls.GroupBox();
+            button2 = new ReaLTaiizor.Controls.Button();
+            password = new ReaLTaiizor.Controls.DungeonTextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
             Loginacess.SuspendLayout();
+            groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             tags.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -148,6 +158,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             cyberGroupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
+            groupBox6.SuspendLayout();
             SuspendLayout();
             // 
             // label56
@@ -222,9 +233,10 @@
             // 
             // form
             // 
-            form.BackColor = Color.FromArgb(244, 247, 246);
+            form.BackColor = Color.FromArgb(230, 243, 251);
             form.BorderStyle = FormBorderStyle.None;
             form.Controls.Add(Loginacess);
+            form.Controls.Add(groupBox5);
             form.Controls.Add(pictureBox1);
             form.Controls.Add(tags);
             form.Controls.Add(groupBox2);
@@ -249,66 +261,99 @@
             // 
             // Loginacess
             // 
-            Loginacess.BackColor = Color.White;
-            Loginacess.BorderColor = Color.FromArgb(51, 51, 51);
-            Loginacess.Controls.Add(airButton1);
-            Loginacess.Controls.Add(label14);
-            Loginacess.Controls.Add(password);
-            Loginacess.Location = new Point(3, 4);
+            Loginacess.BackColor = Color.Transparent;
+            Loginacess.BackGColor = Color.FromArgb(198, 216, 226);
+            Loginacess.BaseColor = Color.Transparent;
+            Loginacess.BorderColorG = Color.FromArgb(159, 159, 161);
+            Loginacess.BorderColorH = Color.Transparent;
+            Loginacess.Controls.Add(groupBox6);
+            Loginacess.Controls.Add(foreverClose1);
+            Loginacess.Font = new Font("Tahoma", 9F);
+            Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
+            Loginacess.HeaderColor = Color.Transparent;
+            Loginacess.ImeMode = ImeMode.Off;
+            Loginacess.Location = new Point(-8, -22);
+            Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
-            Loginacess.Size = new Size(1105, 740);
-            Loginacess.TabIndex = 12;
-            Loginacess.TabStop = false;
-            Loginacess.Text = "Login";
+            Loginacess.Padding = new Padding(5, 28, 5, 5);
+            Loginacess.Size = new Size(1125, 777);
+            Loginacess.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            Loginacess.TabIndex = 3;
             // 
-            // airButton1
+            // foreverClose1
             // 
-            airButton1.Customization = "7e3t//Ly8v/r6+v/5ubm/+vr6//f39//p6en/zw8PP8UFBT/gICA/w==";
-            airButton1.Font = new Font("Segoe UI", 9F);
-            airButton1.Image = null;
-            airButton1.Location = new Point(489, 371);
-            airButton1.Name = "airButton1";
-            airButton1.NoRounding = false;
-            airButton1.Size = new Size(169, 31);
-            airButton1.TabIndex = 2;
-            airButton1.Text = "CONFIRM";
-            airButton1.Transparent = false;
-            airButton1.Click += UserLogin;
+            foreverClose1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreverClose1.BackColor = Color.Azure;
+            foreverClose1.BaseColor = Color.Transparent;
+            foreverClose1.DefaultLocation = true;
+            foreverClose1.DownColor = Color.FromArgb(30, 0, 0, 0);
+            foreverClose1.Font = new Font("Marlett", 10F);
+            foreverClose1.ForeColor = Color.Black;
+            foreverClose1.Location = new Point(1095, 26);
+            foreverClose1.Name = "foreverClose1";
+            foreverClose1.OverColor = Color.Black;
+            foreverClose1.Size = new Size(18, 18);
+            foreverClose1.TabIndex = 3;
+            foreverClose1.Text = "foreverClose1";
+            foreverClose1.TextColor = Color.Black;
             // 
             // label14
             // 
             label14.AutoSize = true;
             label14.BackColor = Color.Transparent;
-            label14.Font = new Font("Segoe UI", 40F, FontStyle.Bold);
-            label14.ForeColor = Color.White;
-            label14.Location = new Point(395, 242);
+            label14.Font = new Font("Segoe UI", 40F);
+            label14.ForeColor = Color.FromArgb(12, 46, 65);
+            label14.Location = new Point(113, 39);
             label14.Name = "label14";
-            label14.Size = new Size(354, 72);
+            label14.Size = new Size(337, 72);
             label14.TabIndex = 1;
             label14.Text = "Admin Acess";
             // 
-            // password
+            // groupBox5
             // 
-            password.BackColor = Color.Transparent;
-            password.BorderColor = Color.FromArgb(180, 180, 180);
-            password.EdgeColor = Color.White;
-            password.Font = new Font("Tahoma", 11F);
-            password.ForeColor = Color.DimGray;
-            password.Location = new Point(382, 329);
-            password.MaxLength = 32767;
-            password.Multiline = false;
-            password.Name = "password";
-            password.ReadOnly = false;
-            password.Size = new Size(378, 28);
-            password.TabIndex = 0;
-            password.TextAlignment = HorizontalAlignment.Left;
-            password.UseSystemPasswordChar = true;
+            groupBox5.BackColor = Color.Transparent;
+            groupBox5.BackGColor = Color.White;
+            groupBox5.BaseColor = Color.Transparent;
+            groupBox5.BorderColorG = Color.FromArgb(159, 159, 161);
+            groupBox5.BorderColorH = Color.Transparent;
+            groupBox5.Controls.Add(label13);
+            groupBox5.Controls.Add(OS);
+            groupBox5.Font = new Font("Tahoma", 9F);
+            groupBox5.ForeColor = Color.FromArgb(53, 53, 53);
+            groupBox5.HeaderColor = Color.Transparent;
+            groupBox5.Location = new Point(12, 147);
+            groupBox5.MinimumSize = new Size(136, 50);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Padding = new Padding(5, 28, 5, 5);
+            groupBox5.Size = new Size(468, 89);
+            groupBox5.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            groupBox5.TabIndex = 10;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label13.Location = new Point(25, 25);
+            label13.Name = "label13";
+            label13.Size = new Size(32, 20);
+            label13.TabIndex = 24;
+            label13.Text = "OS:";
+            // 
+            // OS
+            // 
+            OS.BackColor = Color.FromArgb(241, 241, 241);
+            OS.Location = new Point(25, 48);
+            OS.MaxLength = 6;
+            OS.Name = "OS";
+            OS.Size = new Size(435, 22);
+            OS.TabIndex = 52;
+            OS.Leave += unlockDateandHour;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.InitialImage = null;
-            pictureBox1.Location = new Point(12, 76);
+            pictureBox1.Location = new Point(12, 42);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(312, 104);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -322,7 +367,6 @@
             tags.BaseColor = Color.Transparent;
             tags.BorderColorG = Color.FromArgb(159, 159, 161);
             tags.BorderColorH = Color.Transparent;
-            tags.Controls.Add(button2);
             tags.Controls.Add(pictureBox3);
             tags.Controls.Add(button3);
             tags.Controls.Add(label3);
@@ -339,26 +383,6 @@
             tags.Size = new Size(468, 392);
             tags.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             tags.TabIndex = 11;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.Transparent;
-            button2.BorderColor = Color.FromArgb(32, 34, 37);
-            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
-            button2.EnteredColor = Color.FromArgb(32, 34, 37);
-            button2.Font = new Font("Microsoft Sans Serif", 12F);
-            button2.Image = null;
-            button2.ImageAlign = ContentAlignment.MiddleLeft;
-            button2.InactiveColor = Color.Silver;
-            button2.Location = new Point(328, 341);
-            button2.Name = "button2";
-            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
-            button2.PressedColor = Color.FromArgb(165, 37, 37);
-            button2.Size = new Size(127, 45);
-            button2.TabIndex = 48;
-            button2.Text = "LIMPAR";
-            button2.TextAlignment = StringAlignment.Center;
-            button2.Click += Clean_Click2;
             // 
             // pictureBox3
             // 
@@ -385,7 +409,7 @@
             button3.Name = "button3";
             button3.PressedBorderColor = Color.FromArgb(165, 37, 37);
             button3.PressedColor = Color.FromArgb(165, 37, 37);
-            button3.Size = new Size(304, 45);
+            button3.Size = new Size(452, 45);
             button3.TabIndex = 15;
             button3.Text = "CONFIRMAR  ✓";
             button3.TextAlignment = StringAlignment.Center;
@@ -404,7 +428,7 @@
             // 
             // numEtiquetas
             // 
-            numEtiquetas.BaseColor = Color.FromArgb(224, 224, 224);
+            numEtiquetas.BaseColor = Color.FromArgb(237, 237, 237);
             numEtiquetas.ButtonColorA = Color.White;
             numEtiquetas.ButtonColorB = Color.Black;
             numEtiquetas.ButtonColorC = Color.Black;
@@ -424,7 +448,7 @@
             // pnlEtiquetas
             // 
             pnlEtiquetas.BackColor = Color.Transparent;
-            pnlEtiquetas.BackGColor = Color.White;
+            pnlEtiquetas.BackGColor = Color.FromArgb(241, 241, 241);
             pnlEtiquetas.BaseColor = Color.Transparent;
             pnlEtiquetas.BorderColorG = Color.FromArgb(159, 159, 161);
             pnlEtiquetas.BorderColorH = Color.Transparent;
@@ -452,7 +476,7 @@
             groupBox2.Font = new Font("Tahoma", 9F);
             groupBox2.ForeColor = Color.FromArgb(53, 53, 53);
             groupBox2.HeaderColor = Color.Transparent;
-            groupBox2.Location = new Point(12, 217);
+            groupBox2.Location = new Point(12, 236);
             groupBox2.MinimumSize = new Size(136, 50);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(5, 28, 5, 5);
@@ -474,9 +498,9 @@
             selectmaq.IntegralHeight = false;
             selectmaq.ItemHeight = 16;
             selectmaq.Items.AddRange(new object[] { "Uster", "Premier" });
-            selectmaq.Location = new Point(21, 68);
+            selectmaq.Location = new Point(21, 62);
             selectmaq.Name = "selectmaq";
-            selectmaq.Size = new Size(424, 22);
+            selectmaq.Size = new Size(439, 22);
             selectmaq.StartIndex = -1;
             selectmaq.TabIndex = 7;
             selectmaq.TextChanged += unlockTag;
@@ -504,13 +528,13 @@
             // groupBox4
             // 
             groupBox4.BackColor = Color.Transparent;
-            groupBox4.BackGColor = Color.Transparent;
+            groupBox4.BackGColor = Color.FromArgb(40, 74, 111);
             groupBox4.BaseColor = Color.Transparent;
-            groupBox4.BorderColorG = Color.FromArgb(159, 159, 161);
+            groupBox4.BorderColorG = Color.FromArgb(40, 74, 111);
             groupBox4.BorderColorH = Color.Transparent;
             groupBox4.Controls.Add(label6);
             groupBox4.Font = new Font("Tahoma", 9F);
-            groupBox4.ForeColor = Color.FromArgb(53, 53, 53);
+            groupBox4.ForeColor = Color.White;
             groupBox4.HeaderColor = Color.Transparent;
             groupBox4.Location = new Point(0, 1);
             groupBox4.MinimumSize = new Size(136, 50);
@@ -524,8 +548,8 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.ForeColor = Color.FromArgb(64, 64, 64);
-            label6.Location = new Point(42, 26);
+            label6.ForeColor = Color.White;
+            label6.Location = new Point(108, 23);
             label6.Name = "label6";
             label6.Size = new Size(378, 28);
             label6.TabIndex = 2;
@@ -534,10 +558,8 @@
             // 
             // metriLabel
             // 
-            metriLabel.BackColor = Color.Transparent;
-            metriLabel.Controls.Add(label13);
+            metriLabel.BackColor = Color.FromArgb(245, 249, 252);
             metriLabel.Controls.Add(groupBox1);
-            metriLabel.Controls.Add(OS);
             metriLabel.Controls.Add(cyberGroupBox1);
             metriLabel.Controls.Add(cyberGroupBox9);
             metriLabel.Controls.Add(cyberGroupBox2);
@@ -551,16 +573,6 @@
             metriLabel.Size = new Size(595, 705);
             metriLabel.TabIndex = 5;
             metriLabel.TabStop = false;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(44, 50);
-            label13.Name = "label13";
-            label13.Size = new Size(32, 20);
-            label13.TabIndex = 24;
-            label13.Text = "OS:";
             // 
             // groupBox1
             // 
@@ -576,7 +588,7 @@
             groupBox1.Font = new Font("Tahoma", 9F);
             groupBox1.ForeColor = Color.FromArgb(53, 53, 53);
             groupBox1.HeaderColor = Color.Transparent;
-            groupBox1.Location = new Point(44, 547);
+            groupBox1.Location = new Point(44, 532);
             groupBox1.MinimumSize = new Size(136, 50);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(5, 28, 5, 5);
@@ -586,10 +598,11 @@
             // 
             // saveauto
             // 
+            saveauto.BackColor = Color.White;
             saveauto.Checked = false;
-            saveauto.CheckedBackColor = Color.FromArgb(66, 76, 85);
+            saveauto.CheckedBackColor = Color.FromArgb(224, 224, 224);
             saveauto.CheckedBorderColor = Color.FromArgb(66, 76, 85);
-            saveauto.CheckedDisabledColor = Color.Gray;
+            saveauto.CheckedDisabledColor = SystemColors.GrayText;
             saveauto.CheckedEnabledColor = Color.FromArgb(32, 34, 37);
             saveauto.Enable = true;
             saveauto.Font = new Font("Microsoft Sans Serif", 9F);
@@ -603,7 +616,7 @@
             // groupBox3
             // 
             groupBox3.BackColor = Color.Transparent;
-            groupBox3.BackGColor = Color.Transparent;
+            groupBox3.BackGColor = Color.FromArgb(244, 247, 254);
             groupBox3.BaseColor = Color.Transparent;
             groupBox3.BorderColorG = Color.FromArgb(159, 159, 161);
             groupBox3.BorderColorH = Color.Transparent;
@@ -624,7 +637,7 @@
             // 
             // hourBox
             // 
-            hourBox.BackColor = Color.WhiteSmoke;
+            hourBox.BackColor = Color.White;
             hourBox.BorderStyle = BorderStyle.FixedSingle;
             hourBox.Enabled = false;
             hourBox.Location = new Point(262, 29);
@@ -636,7 +649,7 @@
             // 
             // DATA
             // 
-            DATA.BackColor = Color.WhiteSmoke;
+            DATA.BackColor = Color.White;
             DATA.BorderStyle = BorderStyle.FixedSingle;
             DATA.Enabled = false;
             DATA.Location = new Point(106, 29);
@@ -696,27 +709,16 @@
             button1.Font = new Font("Microsoft Sans Serif", 12F);
             button1.Image = null;
             button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.InactiveColor = Color.Silver;
+            button1.InactiveColor = Color.FromArgb(220, 221, 223);
             button1.Location = new Point(34, 101);
             button1.Name = "button1";
             button1.PressedBorderColor = Color.FromArgb(165, 37, 37);
-            button1.PressedColor = Color.FromArgb(165, 37, 37);
+            button1.PressedColor = Color.FromArgb(122, 157, 106);
             button1.Size = new Size(188, 40);
             button1.TabIndex = 41;
             button1.Text = "LIMPAR";
             button1.TextAlignment = StringAlignment.Center;
             button1.Click += Clean_Click;
-            // 
-            // OS
-            // 
-            OS.BackColor = Color.White;
-            OS.BorderStyle = BorderStyle.FixedSingle;
-            OS.Location = new Point(76, 50);
-            OS.MaxLength = 6;
-            OS.Name = "OS";
-            OS.Size = new Size(473, 22);
-            OS.TabIndex = 52;
-            OS.Leave += unlockDateandHour;
             // 
             // cyberGroupBox1
             // 
@@ -732,6 +734,7 @@
             cyberGroupBox1.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox1.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox1.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox1.Controls.Add(label27);
             cyberGroupBox1.Controls.Add(pictureBox7);
             cyberGroupBox1.Controls.Add(label1);
             cyberGroupBox1.Controls.Add(label7);
@@ -744,7 +747,7 @@
             cyberGroupBox1.Lighting = false;
             cyberGroupBox1.LinearGradient_Background = false;
             cyberGroupBox1.LinearGradientPen = false;
-            cyberGroupBox1.Location = new Point(44, 84);
+            cyberGroupBox1.Location = new Point(44, 63);
             cyberGroupBox1.Name = "cyberGroupBox1";
             cyberGroupBox1.PenWidth = 15;
             cyberGroupBox1.RGB = false;
@@ -756,6 +759,17 @@
             cyberGroupBox1.Tag = "Cyber";
             cyberGroupBox1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox1.Timer_RGB = 300;
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label27.ForeColor = Color.Gray;
+            label27.Location = new Point(441, 7);
+            label27.Name = "label27";
+            label27.Size = new Size(48, 13);
+            label27.TabIndex = 21;
+            label27.Text = "formato";
             // 
             // pictureBox7
             // 
@@ -773,7 +787,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Gray;
-            label1.Location = new Point(441, 13);
+            label1.Location = new Point(441, 19);
             label1.Name = "label1";
             label1.Size = new Size(44, 19);
             label1.TabIndex = 19;
@@ -801,7 +815,7 @@
             // 
             // uhmlMin
             // 
-            uhmlMin.BackColor = Color.White;
+            uhmlMin.BackColor = Color.WhiteSmoke;
             uhmlMin.BorderStyle = BorderStyle.FixedSingle;
             uhmlMin.Location = new Point(154, 13);
             uhmlMin.MaxLength = 5;
@@ -812,7 +826,7 @@
             // 
             // uhmlMax
             // 
-            uhmlMax.BackColor = Color.White;
+            uhmlMax.BackColor = Color.WhiteSmoke;
             uhmlMax.BorderStyle = BorderStyle.FixedSingle;
             uhmlMax.Location = new Point(319, 13);
             uhmlMax.MaxLength = 4;
@@ -845,6 +859,7 @@
             cyberGroupBox9.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox9.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox9.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox9.Controls.Add(label38);
             cyberGroupBox9.Controls.Add(pictureBox13);
             cyberGroupBox9.Controls.Add(label45);
             cyberGroupBox9.Controls.Add(label30);
@@ -857,7 +872,7 @@
             cyberGroupBox9.Lighting = false;
             cyberGroupBox9.LinearGradient_Background = false;
             cyberGroupBox9.LinearGradientPen = false;
-            cyberGroupBox9.Location = new Point(44, 491);
+            cyberGroupBox9.Location = new Point(44, 470);
             cyberGroupBox9.Name = "cyberGroupBox9";
             cyberGroupBox9.PenWidth = 15;
             cyberGroupBox9.RGB = false;
@@ -869,6 +884,17 @@
             cyberGroupBox9.Tag = "Cyber";
             cyberGroupBox9.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox9.Timer_RGB = 300;
+            // 
+            // label38
+            // 
+            label38.AutoSize = true;
+            label38.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label38.ForeColor = Color.Gray;
+            label38.Location = new Point(441, 5);
+            label38.Name = "label38";
+            label38.Size = new Size(48, 13);
+            label38.TabIndex = 38;
+            label38.Text = "formato";
             // 
             // pictureBox13
             // 
@@ -886,7 +912,7 @@
             label45.AutoSize = true;
             label45.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label45.ForeColor = Color.Gray;
-            label45.Location = new Point(450, 11);
+            label45.Location = new Point(450, 18);
             label45.Name = "label45";
             label45.Size = new Size(25, 19);
             label45.TabIndex = 23;
@@ -914,7 +940,7 @@
             // 
             // areaMin
             // 
-            areaMin.BackColor = Color.White;
+            areaMin.BackColor = Color.WhiteSmoke;
             areaMin.BorderStyle = BorderStyle.FixedSingle;
             areaMin.Location = new Point(154, 11);
             areaMin.MaxLength = 2;
@@ -924,7 +950,7 @@
             // 
             // areaMax
             // 
-            areaMax.BackColor = Color.White;
+            areaMax.BackColor = Color.WhiteSmoke;
             areaMax.BorderStyle = BorderStyle.FixedSingle;
             areaMax.Location = new Point(319, 11);
             areaMax.MaxLength = 2;
@@ -949,13 +975,14 @@
             cyberGroupBox2.Background = true;
             cyberGroupBox2.Background_WidthPen = 3F;
             cyberGroupBox2.BackgroundPen = true;
-            cyberGroupBox2.ColorBackground = Color.FromArgb(224, 224, 224);
+            cyberGroupBox2.ColorBackground = Color.White;
             cyberGroupBox2.ColorBackground_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox2.ColorBackground_2 = Color.FromArgb(41, 63, 86);
             cyberGroupBox2.ColorBackground_Pen = Color.Gray;
             cyberGroupBox2.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox2.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox2.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox2.Controls.Add(label28);
             cyberGroupBox2.Controls.Add(pictureBox5);
             cyberGroupBox2.Controls.Add(label36);
             cyberGroupBox2.Controls.Add(label9);
@@ -968,7 +995,7 @@
             cyberGroupBox2.Lighting = false;
             cyberGroupBox2.LinearGradient_Background = false;
             cyberGroupBox2.LinearGradientPen = false;
-            cyberGroupBox2.Location = new Point(44, 148);
+            cyberGroupBox2.Location = new Point(44, 127);
             cyberGroupBox2.Name = "cyberGroupBox2";
             cyberGroupBox2.PenWidth = 15;
             cyberGroupBox2.RGB = false;
@@ -980,6 +1007,17 @@
             cyberGroupBox2.Tag = "Cyber";
             cyberGroupBox2.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox2.Timer_RGB = 300;
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label28.ForeColor = Color.Gray;
+            label28.Location = new Point(441, 5);
+            label28.Name = "label28";
+            label28.Size = new Size(48, 13);
+            label28.TabIndex = 22;
+            label28.Text = "formato";
             // 
             // pictureBox5
             // 
@@ -997,7 +1035,7 @@
             label36.AutoSize = true;
             label36.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label36.ForeColor = Color.Gray;
-            label36.Location = new Point(445, 11);
+            label36.Location = new Point(445, 18);
             label36.Name = "label36";
             label36.Size = new Size(36, 19);
             label36.TabIndex = 15;
@@ -1025,7 +1063,7 @@
             // 
             // uiMin
             // 
-            uiMin.BackColor = Color.FromArgb(224, 224, 224);
+            uiMin.BackColor = Color.WhiteSmoke;
             uiMin.BorderStyle = BorderStyle.FixedSingle;
             uiMin.Location = new Point(154, 11);
             uiMin.MaxLength = 3;
@@ -1036,7 +1074,7 @@
             // 
             // uiMax
             // 
-            uiMax.BackColor = Color.FromArgb(224, 224, 224);
+            uiMax.BackColor = Color.WhiteSmoke;
             uiMax.BorderStyle = BorderStyle.FixedSingle;
             uiMax.Location = new Point(319, 10);
             uiMax.MaxLength = 3;
@@ -1062,13 +1100,14 @@
             cyberGroupBox7.Background = true;
             cyberGroupBox7.Background_WidthPen = 3F;
             cyberGroupBox7.BackgroundPen = true;
-            cyberGroupBox7.ColorBackground = Color.FromArgb(224, 224, 224);
+            cyberGroupBox7.ColorBackground = Color.White;
             cyberGroupBox7.ColorBackground_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox7.ColorBackground_2 = Color.FromArgb(41, 63, 86);
             cyberGroupBox7.ColorBackground_Pen = Color.Gray;
             cyberGroupBox7.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox7.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox7.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox7.Controls.Add(label35);
             cyberGroupBox7.Controls.Add(pictureBox11);
             cyberGroupBox7.Controls.Add(label43);
             cyberGroupBox7.Controls.Add(label24);
@@ -1081,7 +1120,7 @@
             cyberGroupBox7.Lighting = false;
             cyberGroupBox7.LinearGradient_Background = false;
             cyberGroupBox7.LinearGradientPen = false;
-            cyberGroupBox7.Location = new Point(44, 422);
+            cyberGroupBox7.Location = new Point(44, 401);
             cyberGroupBox7.Name = "cyberGroupBox7";
             cyberGroupBox7.PenWidth = 15;
             cyberGroupBox7.RGB = false;
@@ -1093,6 +1132,17 @@
             cyberGroupBox7.Tag = "Cyber";
             cyberGroupBox7.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox7.Timer_RGB = 300;
+            // 
+            // label35
+            // 
+            label35.AutoSize = true;
+            label35.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label35.ForeColor = Color.Gray;
+            label35.Location = new Point(441, 5);
+            label35.Name = "label35";
+            label35.Size = new Size(48, 13);
+            label35.TabIndex = 38;
+            label35.Text = "formato";
             // 
             // pictureBox11
             // 
@@ -1110,7 +1160,7 @@
             label43.AutoSize = true;
             label43.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label43.ForeColor = Color.Gray;
-            label43.Location = new Point(449, 11);
+            label43.Location = new Point(449, 19);
             label43.Name = "label43";
             label43.Size = new Size(28, 19);
             label43.TabIndex = 21;
@@ -1138,7 +1188,7 @@
             // 
             // bMin
             // 
-            bMin.BackColor = Color.FromArgb(224, 224, 224);
+            bMin.BackColor = Color.WhiteSmoke;
             bMin.BorderStyle = BorderStyle.FixedSingle;
             bMin.Location = new Point(154, 11);
             bMin.MaxLength = 2;
@@ -1149,7 +1199,7 @@
             // 
             // bMax
             // 
-            bMax.BackColor = Color.FromArgb(224, 224, 224);
+            bMax.BackColor = Color.WhiteSmoke;
             bMax.BorderStyle = BorderStyle.FixedSingle;
             bMax.Location = new Point(319, 11);
             bMax.MaxLength = 2;
@@ -1182,6 +1232,7 @@
             cyberGroupBox6.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox6.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox6.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox6.Controls.Add(label34);
             cyberGroupBox6.Controls.Add(pictureBox10);
             cyberGroupBox6.Controls.Add(label42);
             cyberGroupBox6.Controls.Add(label21);
@@ -1194,7 +1245,7 @@
             cyberGroupBox6.Lighting = false;
             cyberGroupBox6.LinearGradient_Background = false;
             cyberGroupBox6.LinearGradientPen = false;
-            cyberGroupBox6.Location = new Point(44, 354);
+            cyberGroupBox6.Location = new Point(44, 333);
             cyberGroupBox6.Name = "cyberGroupBox6";
             cyberGroupBox6.PenWidth = 15;
             cyberGroupBox6.RGB = false;
@@ -1206,6 +1257,17 @@
             cyberGroupBox6.Tag = "Cyber";
             cyberGroupBox6.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox6.Timer_RGB = 300;
+            // 
+            // label34
+            // 
+            label34.AutoSize = true;
+            label34.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label34.ForeColor = Color.Gray;
+            label34.Location = new Point(441, 5);
+            label34.Name = "label34";
+            label34.Size = new Size(48, 13);
+            label34.TabIndex = 38;
+            label34.Text = "formato";
             // 
             // pictureBox10
             // 
@@ -1223,7 +1285,7 @@
             label42.AutoSize = true;
             label42.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label42.ForeColor = Color.Gray;
-            label42.Location = new Point(445, 11);
+            label42.Location = new Point(445, 20);
             label42.Name = "label42";
             label42.Size = new Size(36, 19);
             label42.TabIndex = 20;
@@ -1251,7 +1313,7 @@
             // 
             // rdMin
             // 
-            rdMin.BackColor = Color.White;
+            rdMin.BackColor = Color.WhiteSmoke;
             rdMin.BorderStyle = BorderStyle.FixedSingle;
             rdMin.Location = new Point(154, 11);
             rdMin.MaxLength = 3;
@@ -1262,7 +1324,7 @@
             // 
             // rdMax
             // 
-            rdMax.BackColor = Color.White;
+            rdMax.BackColor = Color.WhiteSmoke;
             rdMax.BorderStyle = BorderStyle.FixedSingle;
             rdMax.Location = new Point(319, 11);
             rdMax.MaxLength = 3;
@@ -1295,6 +1357,7 @@
             cyberGroupBox4.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox4.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox4.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox4.Controls.Add(label29);
             cyberGroupBox4.Controls.Add(pictureBox8);
             cyberGroupBox4.Controls.Add(label40);
             cyberGroupBox4.Controls.Add(strMin);
@@ -1307,7 +1370,7 @@
             cyberGroupBox4.Lighting = false;
             cyberGroupBox4.LinearGradient_Background = false;
             cyberGroupBox4.LinearGradientPen = false;
-            cyberGroupBox4.Location = new Point(44, 217);
+            cyberGroupBox4.Location = new Point(44, 196);
             cyberGroupBox4.Name = "cyberGroupBox4";
             cyberGroupBox4.PenWidth = 15;
             cyberGroupBox4.RGB = false;
@@ -1319,6 +1382,17 @@
             cyberGroupBox4.Tag = "Cyber";
             cyberGroupBox4.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox4.Timer_RGB = 300;
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label29.ForeColor = Color.Gray;
+            label29.Location = new Point(441, 6);
+            label29.Name = "label29";
+            label29.Size = new Size(48, 13);
+            label29.TabIndex = 38;
+            label29.Text = "formato";
             // 
             // pictureBox8
             // 
@@ -1336,7 +1410,7 @@
             label40.AutoSize = true;
             label40.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label40.ForeColor = Color.Gray;
-            label40.Location = new Point(445, 12);
+            label40.Location = new Point(445, 19);
             label40.Name = "label40";
             label40.Size = new Size(36, 19);
             label40.TabIndex = 18;
@@ -1344,7 +1418,7 @@
             // 
             // strMin
             // 
-            strMin.BackColor = Color.White;
+            strMin.BackColor = Color.WhiteSmoke;
             strMin.BorderStyle = BorderStyle.FixedSingle;
             strMin.Location = new Point(154, 11);
             strMin.MaxLength = 3;
@@ -1375,7 +1449,7 @@
             // 
             // strMax
             // 
-            strMax.BackColor = Color.White;
+            strMax.BackColor = Color.WhiteSmoke;
             strMax.BorderStyle = BorderStyle.FixedSingle;
             strMax.Location = new Point(319, 11);
             strMax.MaxLength = 3;
@@ -1401,13 +1475,14 @@
             cyberGroupBox5.Background = true;
             cyberGroupBox5.Background_WidthPen = 3F;
             cyberGroupBox5.BackgroundPen = true;
-            cyberGroupBox5.ColorBackground = Color.FromArgb(224, 224, 224);
+            cyberGroupBox5.ColorBackground = Color.White;
             cyberGroupBox5.ColorBackground_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox5.ColorBackground_2 = Color.FromArgb(41, 63, 86);
             cyberGroupBox5.ColorBackground_Pen = Color.Gray;
             cyberGroupBox5.ColorLighting = Color.FromArgb(29, 200, 238);
             cyberGroupBox5.ColorPen_1 = Color.FromArgb(37, 52, 68);
             cyberGroupBox5.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox5.Controls.Add(label33);
             cyberGroupBox5.Controls.Add(pictureBox9);
             cyberGroupBox5.Controls.Add(label41);
             cyberGroupBox5.Controls.Add(label18);
@@ -1420,7 +1495,7 @@
             cyberGroupBox5.Lighting = false;
             cyberGroupBox5.LinearGradient_Background = false;
             cyberGroupBox5.LinearGradientPen = false;
-            cyberGroupBox5.Location = new Point(44, 286);
+            cyberGroupBox5.Location = new Point(44, 265);
             cyberGroupBox5.Name = "cyberGroupBox5";
             cyberGroupBox5.PenWidth = 15;
             cyberGroupBox5.RGB = false;
@@ -1432,6 +1507,17 @@
             cyberGroupBox5.Tag = "Cyber";
             cyberGroupBox5.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox5.Timer_RGB = 300;
+            // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label33.ForeColor = Color.Gray;
+            label33.Location = new Point(441, 6);
+            label33.Name = "label33";
+            label33.Size = new Size(48, 13);
+            label33.TabIndex = 39;
+            label33.Text = "formato";
             // 
             // pictureBox9
             // 
@@ -1449,7 +1535,7 @@
             label41.AutoSize = true;
             label41.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label41.ForeColor = Color.Gray;
-            label41.Location = new Point(445, 11);
+            label41.Location = new Point(445, 19);
             label41.Name = "label41";
             label41.Size = new Size(36, 19);
             label41.TabIndex = 19;
@@ -1477,7 +1563,7 @@
             // 
             // micMin
             // 
-            micMin.BackColor = Color.FromArgb(224, 224, 224);
+            micMin.BackColor = Color.WhiteSmoke;
             micMin.BorderStyle = BorderStyle.FixedSingle;
             micMin.Location = new Point(154, 11);
             micMin.MaxLength = 3;
@@ -1488,7 +1574,7 @@
             // 
             // micMax
             // 
-            micMax.BackColor = Color.FromArgb(224, 224, 224);
+            micMax.BackColor = Color.WhiteSmoke;
             micMax.BorderStyle = BorderStyle.FixedSingle;
             micMax.Location = new Point(319, 11);
             micMax.MaxLength = 3;
@@ -1507,11 +1593,69 @@
             label20.TabIndex = 16;
             label20.Text = "MIN:";
             // 
+            // groupBox6
+            // 
+            groupBox6.BackColor = Color.Transparent;
+            groupBox6.BackGColor = Color.FromArgb(231, 240, 245);
+            groupBox6.BaseColor = Color.Transparent;
+            groupBox6.BorderColorG = Color.FromArgb(159, 159, 161);
+            groupBox6.BorderColorH = Color.Transparent;
+            groupBox6.Controls.Add(button2);
+            groupBox6.Controls.Add(label14);
+            groupBox6.Controls.Add(password);
+            groupBox6.Font = new Font("Tahoma", 9F);
+            groupBox6.ForeColor = Color.FromArgb(53, 53, 53);
+            groupBox6.HeaderColor = Color.Transparent;
+            groupBox6.Location = new Point(310, 251);
+            groupBox6.MinimumSize = new Size(136, 50);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Padding = new Padding(5, 28, 5, 5);
+            groupBox6.Size = new Size(536, 283);
+            groupBox6.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            groupBox6.TabIndex = 4;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(12, 46, 65);
+            button2.BorderColor = Color.FromArgb(32, 34, 37);
+            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
+            button2.EnteredColor = Color.FromArgb(32, 34, 37);
+            button2.Font = new Font("Microsoft Sans Serif", 12F);
+            button2.Image = null;
+            button2.ImageAlign = ContentAlignment.MiddleLeft;
+            button2.InactiveColor = Color.FromArgb(12, 46, 65);
+            button2.Location = new Point(81, 179);
+            button2.Name = "button2";
+            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
+            button2.PressedColor = Color.FromArgb(165, 37, 37);
+            button2.Size = new Size(378, 40);
+            button2.TabIndex = 3;
+            button2.Text = "CONFIRM";
+            button2.TextAlignment = StringAlignment.Center;
+            button2.Click += UserLogin;
+            // 
+            // password
+            // 
+            password.BackColor = Color.Transparent;
+            password.BorderColor = Color.FromArgb(180, 180, 180);
+            password.EdgeColor = Color.Transparent;
+            password.Font = new Font("Tahoma", 11F);
+            password.ForeColor = Color.DimGray;
+            password.Location = new Point(164, 131);
+            password.MaxLength = 32767;
+            password.Multiline = false;
+            password.Name = "password";
+            password.ReadOnly = false;
+            password.Size = new Size(212, 28);
+            password.TabIndex = 0;
+            password.TextAlignment = HorizontalAlignment.Left;
+            password.UseSystemPasswordChar = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 247, 246);
+            BackColor = Color.FromArgb(230, 243, 251);
             ClientSize = new Size(1111, 747);
             Controls.Add(form);
             FormBorderStyle = FormBorderStyle.None;
@@ -1525,7 +1669,8 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             form.ResumeLayout(false);
             Loginacess.ResumeLayout(false);
-            Loginacess.PerformLayout();
+            groupBox5.ResumeLayout(false);
+            groupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             tags.ResumeLayout(false);
             tags.PerformLayout();
@@ -1536,7 +1681,6 @@
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
             metriLabel.ResumeLayout(false);
-            metriLabel.PerformLayout();
             groupBox1.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
@@ -1561,6 +1705,8 @@
             cyberGroupBox5.ResumeLayout(false);
             cyberGroupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
+            groupBox6.ResumeLayout(false);
+            groupBox6.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -1585,7 +1731,6 @@
         private Label label6;
         private ReaLTaiizor.Controls.DungeonRichTextBox dungeonRichTextBox1;
         private ReaLTaiizor.Controls.NightTextBox nightTextBox1;
-        private ReaLTaiizor.Controls.MoonTextBox moonTextBox1;
         private ReaLTaiizor.Controls.SkyTextBox skyTextBox1;
         private ReaLTaiizor.Controls.Button button3;
         private PictureBox pictureBox1;
@@ -1658,10 +1803,19 @@
         private ReaLTaiizor.Controls.GroupBox groupBox4;
         private ReaLTaiizor.Controls.GroupBox groupBox1;
         private ReaLTaiizor.Controls.CheckBox saveauto;
-        private ReaLTaiizor.Controls.CrownGroupBox Loginacess;
-        private ReaLTaiizor.Controls.AirButton airButton1;
+        private ReaLTaiizor.Controls.GroupBox groupBox5;
+        private Label label27;
+        private Label label38;
+        private Label label28;
+        private Label label35;
+        private Label label34;
+        private Label label29;
+        private Label label33;
+        private ReaLTaiizor.Controls.GroupBox Loginacess;
         private Label label14;
-        private ReaLTaiizor.Controls.DungeonTextBox password;
+        private ReaLTaiizor.Controls.ForeverClose foreverClose1;
+        private ReaLTaiizor.Controls.GroupBox groupBox6;
         private ReaLTaiizor.Controls.Button button2;
+        private ReaLTaiizor.Controls.DungeonTextBox password;
     }
 }

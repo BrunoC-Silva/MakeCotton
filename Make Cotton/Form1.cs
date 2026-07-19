@@ -391,18 +391,26 @@ namespace Make_Cotton
                                    $"\t{elg.ToString("F1")}\t{str.ToString("F1")}\t{mic.ToString("F")}" +
                                    $"\t{rd.ToString("F1")}\t{b.ToString("F1")}\t{cgres}" +
                                    $"\t{sfi.ToString("F1")}\t{leafgradeRes}\t{count.ToString("####")}\t0.{area.ToString("####")}\t{mat.ToString("F1")}";
-                resultadosPremier.Add(resultado);
                 //add result string to a list<string>
+                resultadosPremier.Add(resultado);
 
                 //------------------------------------USTER RESULT--------------------------
                 string datee = DATA.Text;
                 string os = OS.Text;
+
+                //Generate a median minutes 
                 string hour = hourBox.Text;
+                int minutes = int.Parse(hour.Substring(3));
+                int genMinutes = random.Next((minutes / 2), minutes);
+                hour = $"{hour.Substring(0,2)}:{genMinutes}";
+                //--------------------------------------------------
+
+                //Format date
                 string newDate = datee.Replace("/", "");
                 string day = newDate.Substring(0, 2);
                 string mounth = newDate.Substring(2);
                 string toShowFormatDate = formatDate(day, mounth);
-
+                //--------------------------------------------------
 
                 string resultUster = $"HVI1000@@05@Line1\t@{toShowFormatDate}@{hour}@{i + 1}@" + Environment.NewLine +
                                         $"HVI1000@L&S@02@Line1\t\t@{toShowFormatDate}@{hour}@{os}#0{i + 1}\t@{fardouster}\t" +
@@ -414,6 +422,7 @@ namespace Make_Cotton
                                         $"HVI1000@@06@Line1\t@{toShowFormatDate}@{hour}@{i + 2}@" + Environment.NewLine; // <-- IMPORTANTE: Quebra de linha no final do arquivo!;
 
                 resultadosUster.Add(resultUster);
+
             }
 
             //run in resultados string and recover line by line
@@ -492,13 +501,30 @@ namespace Make_Cotton
             else MessageBox.Show("Favor selecionar uma máquina.");
             //END USTER------------------------------------------------
 
+            Clean_Finish();
+            Finish.Enabled = false;
+            int segundos = 10;
+            while(segundos > 0)
+            {
+                Thread.Sleep(1000);
+                segundos--;
+
+                if(segundos == 0)
+                {
+                    Finish.Enabled = true;
+                }
+            }
+
+
         }
-        private void Clean_Click2(object sender ,EventArgs e)
+
+        private void Clean_Finish()
         {
-            numEtiquetas.Text = "";
-            numEtiquetas.Value = 0;
+            minhasetiquetas.Clear();
             pnlEtiquetas.Controls.Clear();
             quantidadeDeEtiquetas = 0;
+            numEtiquetas.Text = "";
+            numEtiquetas.Value = 0;
         }
 
         private void Clean_Click(object sender, EventArgs e)
