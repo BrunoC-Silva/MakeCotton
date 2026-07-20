@@ -37,15 +37,18 @@
             label2 = new Label();
             form = new ReaLTaiizor.Forms.AirForm();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
-            foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
+            groupBox6 = new ReaLTaiizor.Controls.GroupBox();
+            button2 = new ReaLTaiizor.Controls.Button();
             label14 = new Label();
+            password = new ReaLTaiizor.Controls.DungeonTextBox();
+            foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             groupBox5 = new ReaLTaiizor.Controls.GroupBox();
             label13 = new Label();
             OS = new TextBox();
             pictureBox1 = new PictureBox();
             tags = new ReaLTaiizor.Controls.GroupBox();
             pictureBox3 = new PictureBox();
-            button3 = new ReaLTaiizor.Controls.Button();
+            confirmar = new ReaLTaiizor.Controls.Button();
             label3 = new Label();
             numEtiquetas = new ReaLTaiizor.Controls.ForeverNumeric();
             pnlEtiquetas = new ReaLTaiizor.Controls.GroupBox();
@@ -127,13 +130,11 @@
             micMin = new TextBox();
             micMax = new TextBox();
             label20 = new Label();
-            groupBox6 = new ReaLTaiizor.Controls.GroupBox();
-            button2 = new ReaLTaiizor.Controls.Button();
-            password = new ReaLTaiizor.Controls.DungeonTextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
             Loginacess.SuspendLayout();
+            groupBox6.SuspendLayout();
             groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             tags.SuspendLayout();
@@ -158,7 +159,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             cyberGroupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
-            groupBox6.SuspendLayout();
             SuspendLayout();
             // 
             // label56
@@ -272,30 +272,54 @@
             Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
             Loginacess.HeaderColor = Color.Transparent;
             Loginacess.ImeMode = ImeMode.Off;
-            Loginacess.Location = new Point(-8, -22);
+            Loginacess.Location = new Point(-5, -13);
             Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
             Loginacess.Padding = new Padding(5, 28, 5, 5);
-            Loginacess.Size = new Size(1125, 777);
+            Loginacess.Size = new Size(1125, 770);
             Loginacess.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             Loginacess.TabIndex = 3;
             // 
-            // foreverClose1
+            // groupBox6
             // 
-            foreverClose1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            foreverClose1.BackColor = Color.Azure;
-            foreverClose1.BaseColor = Color.Transparent;
-            foreverClose1.DefaultLocation = true;
-            foreverClose1.DownColor = Color.FromArgb(30, 0, 0, 0);
-            foreverClose1.Font = new Font("Marlett", 10F);
-            foreverClose1.ForeColor = Color.Black;
-            foreverClose1.Location = new Point(1095, 26);
-            foreverClose1.Name = "foreverClose1";
-            foreverClose1.OverColor = Color.Black;
-            foreverClose1.Size = new Size(18, 18);
-            foreverClose1.TabIndex = 3;
-            foreverClose1.Text = "foreverClose1";
-            foreverClose1.TextColor = Color.Black;
+            groupBox6.BackColor = Color.Transparent;
+            groupBox6.BackGColor = Color.FromArgb(231, 240, 245);
+            groupBox6.BaseColor = Color.Transparent;
+            groupBox6.BorderColorG = Color.FromArgb(159, 159, 161);
+            groupBox6.BorderColorH = Color.Transparent;
+            groupBox6.Controls.Add(button2);
+            groupBox6.Controls.Add(label14);
+            groupBox6.Controls.Add(password);
+            groupBox6.Font = new Font("Tahoma", 9F);
+            groupBox6.ForeColor = Color.FromArgb(53, 53, 53);
+            groupBox6.HeaderColor = Color.Transparent;
+            groupBox6.Location = new Point(310, 251);
+            groupBox6.MinimumSize = new Size(136, 50);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Padding = new Padding(5, 28, 5, 5);
+            groupBox6.Size = new Size(536, 283);
+            groupBox6.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            groupBox6.TabIndex = 4;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(12, 46, 65);
+            button2.BorderColor = Color.FromArgb(32, 34, 37);
+            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
+            button2.EnteredColor = Color.FromArgb(32, 34, 37);
+            button2.Font = new Font("Microsoft Sans Serif", 12F);
+            button2.Image = null;
+            button2.ImageAlign = ContentAlignment.MiddleLeft;
+            button2.InactiveColor = Color.FromArgb(12, 46, 65);
+            button2.Location = new Point(81, 179);
+            button2.Name = "button2";
+            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
+            button2.PressedColor = Color.FromArgb(165, 37, 37);
+            button2.Size = new Size(378, 40);
+            button2.TabIndex = 3;
+            button2.Text = "CONFIRM";
+            button2.TextAlignment = StringAlignment.Center;
+            button2.Click += UserLogin;
             // 
             // label14
             // 
@@ -308,6 +332,40 @@
             label14.Size = new Size(337, 72);
             label14.TabIndex = 1;
             label14.Text = "Admin Acess";
+            // 
+            // password
+            // 
+            password.BackColor = Color.Transparent;
+            password.BorderColor = Color.FromArgb(180, 180, 180);
+            password.EdgeColor = Color.Transparent;
+            password.Font = new Font("Tahoma", 11F);
+            password.ForeColor = Color.DimGray;
+            password.Location = new Point(164, 131);
+            password.MaxLength = 32767;
+            password.Multiline = false;
+            password.Name = "password";
+            password.ReadOnly = false;
+            password.Size = new Size(212, 28);
+            password.TabIndex = 0;
+            password.TextAlignment = HorizontalAlignment.Left;
+            password.UseSystemPasswordChar = true;
+            // 
+            // foreverClose1
+            // 
+            foreverClose1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreverClose1.BackColor = Color.FromArgb(198, 216, 226);
+            foreverClose1.BaseColor = Color.Transparent;
+            foreverClose1.DefaultLocation = true;
+            foreverClose1.DownColor = Color.FromArgb(30, 0, 0, 0);
+            foreverClose1.Font = new Font("Marlett", 10F);
+            foreverClose1.ForeColor = Color.Black;
+            foreverClose1.Location = new Point(1090, 17);
+            foreverClose1.Name = "foreverClose1";
+            foreverClose1.OverColor = Color.FromArgb(255, 128, 128);
+            foreverClose1.Size = new Size(18, 18);
+            foreverClose1.TabIndex = 3;
+            foreverClose1.Text = "foreverClose1";
+            foreverClose1.TextColor = Color.Black;
             // 
             // groupBox5
             // 
@@ -347,6 +405,7 @@
             OS.Name = "OS";
             OS.Size = new Size(435, 22);
             OS.TabIndex = 52;
+            OS.Click += selectAll;
             OS.Leave += unlockDateandHour;
             // 
             // pictureBox1
@@ -368,7 +427,7 @@
             tags.BorderColorG = Color.FromArgb(159, 159, 161);
             tags.BorderColorH = Color.Transparent;
             tags.Controls.Add(pictureBox3);
-            tags.Controls.Add(button3);
+            tags.Controls.Add(confirmar);
             tags.Controls.Add(label3);
             tags.Controls.Add(numEtiquetas);
             tags.Controls.Add(pnlEtiquetas);
@@ -395,25 +454,25 @@
             pictureBox3.TabIndex = 12;
             pictureBox3.TabStop = false;
             // 
-            // button3
+            // confirmar
             // 
-            button3.BackColor = Color.Transparent;
-            button3.BorderColor = Color.FromArgb(32, 34, 37);
-            button3.EnteredBorderColor = Color.FromArgb(165, 37, 37);
-            button3.EnteredColor = Color.FromArgb(32, 34, 37);
-            button3.Font = new Font("Microsoft Sans Serif", 12F);
-            button3.Image = null;
-            button3.ImageAlign = ContentAlignment.MiddleLeft;
-            button3.InactiveColor = Color.FromArgb(52, 131, 153);
-            button3.Location = new Point(8, 341);
-            button3.Name = "button3";
-            button3.PressedBorderColor = Color.FromArgb(165, 37, 37);
-            button3.PressedColor = Color.FromArgb(165, 37, 37);
-            button3.Size = new Size(452, 45);
-            button3.TabIndex = 15;
-            button3.Text = "CONFIRMAR  ✓";
-            button3.TextAlignment = StringAlignment.Center;
-            button3.Click += sender_Click;
+            confirmar.BackColor = Color.Transparent;
+            confirmar.BorderColor = Color.FromArgb(32, 34, 37);
+            confirmar.EnteredBorderColor = Color.FromArgb(165, 37, 37);
+            confirmar.EnteredColor = Color.FromArgb(32, 34, 37);
+            confirmar.Font = new Font("Microsoft Sans Serif", 12F);
+            confirmar.Image = null;
+            confirmar.ImageAlign = ContentAlignment.MiddleLeft;
+            confirmar.InactiveColor = Color.FromArgb(52, 131, 153);
+            confirmar.Location = new Point(8, 341);
+            confirmar.Name = "confirmar";
+            confirmar.PressedBorderColor = Color.FromArgb(165, 37, 37);
+            confirmar.PressedColor = Color.FromArgb(165, 37, 37);
+            confirmar.Size = new Size(452, 45);
+            confirmar.TabIndex = 15;
+            confirmar.Text = "CONFIRMAR  ✓";
+            confirmar.TextAlignment = StringAlignment.Center;
+            confirmar.Click += sender_Click;
             // 
             // label3
             // 
@@ -645,6 +704,7 @@
             hourBox.Name = "hourBox";
             hourBox.Size = new Size(100, 22);
             hourBox.TabIndex = 51;
+            hourBox.Click += selectAll;
             hourBox.TextChanged += HourFormat;
             // 
             // DATA
@@ -657,6 +717,7 @@
             DATA.Name = "DATA";
             DATA.Size = new Size(100, 22);
             DATA.TabIndex = 21;
+            DATA.Click += selectAll;
             DATA.TextChanged += DateFormat;
             // 
             // label12
@@ -822,6 +883,7 @@
             uhmlMin.Name = "uhmlMin";
             uhmlMin.Size = new Size(100, 22);
             uhmlMin.TabIndex = 0;
+            uhmlMin.Click += selectAll;
             uhmlMin.TextChanged += ValidarTexto_4_1;
             // 
             // uhmlMax
@@ -833,6 +895,7 @@
             uhmlMax.Name = "uhmlMax";
             uhmlMax.Size = new Size(100, 22);
             uhmlMax.TabIndex = 1;
+            uhmlMax.Click += selectAll;
             uhmlMax.TextChanged += ValidarTexto_4_1;
             // 
             // label5
@@ -947,6 +1010,7 @@
             areaMin.Name = "areaMin";
             areaMin.Size = new Size(100, 22);
             areaMin.TabIndex = 19;
+            areaMin.Click += selectAll;
             // 
             // areaMax
             // 
@@ -957,6 +1021,7 @@
             areaMax.Name = "areaMax";
             areaMax.Size = new Size(100, 22);
             areaMax.TabIndex = 21;
+            areaMax.Click += selectAll;
             // 
             // label32
             // 
@@ -1070,6 +1135,7 @@
             uiMin.Name = "uiMin";
             uiMin.Size = new Size(100, 22);
             uiMin.TabIndex = 5;
+            uiMin.Click += selectAll;
             uiMin.TextChanged += ValidarTexto_3_1;
             // 
             // uiMax
@@ -1081,6 +1147,7 @@
             uiMax.Name = "uiMax";
             uiMax.Size = new Size(100, 22);
             uiMax.TabIndex = 6;
+            uiMax.Click += selectAll;
             uiMax.TextChanged += ValidarTexto_3_1;
             // 
             // label11
@@ -1195,6 +1262,7 @@
             bMin.Name = "bMin";
             bMin.Size = new Size(100, 22);
             bMin.TabIndex = 17;
+            bMin.Click += selectAll;
             bMin.Validated += ValidarTexto_2_1;
             // 
             // bMax
@@ -1206,6 +1274,7 @@
             bMax.Name = "bMax";
             bMax.Size = new Size(100, 22);
             bMax.TabIndex = 19;
+            bMax.Click += selectAll;
             bMax.Validated += ValidarTexto_2_1;
             // 
             // label26
@@ -1320,6 +1389,7 @@
             rdMin.Name = "rdMin";
             rdMin.Size = new Size(100, 22);
             rdMin.TabIndex = 16;
+            rdMin.Click += selectAll;
             rdMin.TextChanged += ValidarTexto_3_1;
             // 
             // rdMax
@@ -1331,6 +1401,7 @@
             rdMax.Name = "rdMax";
             rdMax.Size = new Size(100, 22);
             rdMax.TabIndex = 18;
+            rdMax.Click += selectAll;
             rdMax.TextChanged += ValidarTexto_3_1;
             // 
             // label23
@@ -1425,6 +1496,7 @@
             strMin.Name = "strMin";
             strMin.Size = new Size(100, 22);
             strMin.TabIndex = 7;
+            strMin.Click += selectAll;
             strMin.TextChanged += ValidarTexto_3_1;
             // 
             // label15
@@ -1456,6 +1528,7 @@
             strMax.Name = "strMax";
             strMax.Size = new Size(100, 22);
             strMax.TabIndex = 8;
+            strMax.Click += selectAll;
             strMax.TextChanged += ValidarTexto_3_1;
             // 
             // label17
@@ -1570,6 +1643,7 @@
             micMin.Name = "micMin";
             micMin.Size = new Size(100, 22);
             micMin.TabIndex = 15;
+            micMin.Click += selectAll;
             micMin.TextChanged += ValidarTexto_3_2;
             // 
             // micMax
@@ -1581,6 +1655,7 @@
             micMax.Name = "micMax";
             micMax.Size = new Size(100, 22);
             micMax.TabIndex = 17;
+            micMax.Click += selectAll;
             micMax.TextChanged += ValidarTexto_3_2;
             // 
             // label20
@@ -1592,64 +1667,6 @@
             label20.Size = new Size(39, 19);
             label20.TabIndex = 16;
             label20.Text = "MIN:";
-            // 
-            // groupBox6
-            // 
-            groupBox6.BackColor = Color.Transparent;
-            groupBox6.BackGColor = Color.FromArgb(231, 240, 245);
-            groupBox6.BaseColor = Color.Transparent;
-            groupBox6.BorderColorG = Color.FromArgb(159, 159, 161);
-            groupBox6.BorderColorH = Color.Transparent;
-            groupBox6.Controls.Add(button2);
-            groupBox6.Controls.Add(label14);
-            groupBox6.Controls.Add(password);
-            groupBox6.Font = new Font("Tahoma", 9F);
-            groupBox6.ForeColor = Color.FromArgb(53, 53, 53);
-            groupBox6.HeaderColor = Color.Transparent;
-            groupBox6.Location = new Point(310, 251);
-            groupBox6.MinimumSize = new Size(136, 50);
-            groupBox6.Name = "groupBox6";
-            groupBox6.Padding = new Padding(5, 28, 5, 5);
-            groupBox6.Size = new Size(536, 283);
-            groupBox6.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            groupBox6.TabIndex = 4;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.FromArgb(12, 46, 65);
-            button2.BorderColor = Color.FromArgb(32, 34, 37);
-            button2.EnteredBorderColor = Color.FromArgb(165, 37, 37);
-            button2.EnteredColor = Color.FromArgb(32, 34, 37);
-            button2.Font = new Font("Microsoft Sans Serif", 12F);
-            button2.Image = null;
-            button2.ImageAlign = ContentAlignment.MiddleLeft;
-            button2.InactiveColor = Color.FromArgb(12, 46, 65);
-            button2.Location = new Point(81, 179);
-            button2.Name = "button2";
-            button2.PressedBorderColor = Color.FromArgb(165, 37, 37);
-            button2.PressedColor = Color.FromArgb(165, 37, 37);
-            button2.Size = new Size(378, 40);
-            button2.TabIndex = 3;
-            button2.Text = "CONFIRM";
-            button2.TextAlignment = StringAlignment.Center;
-            button2.Click += UserLogin;
-            // 
-            // password
-            // 
-            password.BackColor = Color.Transparent;
-            password.BorderColor = Color.FromArgb(180, 180, 180);
-            password.EdgeColor = Color.Transparent;
-            password.Font = new Font("Tahoma", 11F);
-            password.ForeColor = Color.DimGray;
-            password.Location = new Point(164, 131);
-            password.MaxLength = 32767;
-            password.Multiline = false;
-            password.Name = "password";
-            password.ReadOnly = false;
-            password.Size = new Size(212, 28);
-            password.TabIndex = 0;
-            password.TextAlignment = HorizontalAlignment.Left;
-            password.UseSystemPasswordChar = true;
             // 
             // Form1
             // 
@@ -1669,6 +1686,8 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             form.ResumeLayout(false);
             Loginacess.ResumeLayout(false);
+            groupBox6.ResumeLayout(false);
+            groupBox6.PerformLayout();
             groupBox5.ResumeLayout(false);
             groupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -1705,8 +1724,6 @@
             cyberGroupBox5.ResumeLayout(false);
             cyberGroupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
-            groupBox6.ResumeLayout(false);
-            groupBox6.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -1732,7 +1749,7 @@
         private ReaLTaiizor.Controls.DungeonRichTextBox dungeonRichTextBox1;
         private ReaLTaiizor.Controls.NightTextBox nightTextBox1;
         private ReaLTaiizor.Controls.SkyTextBox skyTextBox1;
-        private ReaLTaiizor.Controls.Button button3;
+        private ReaLTaiizor.Controls.Button confirmar;
         private PictureBox pictureBox1;
         private ReaLTaiizor.Controls.CyberGroupBox cyberGroupBox1;
         private PictureBox pictureBox7;

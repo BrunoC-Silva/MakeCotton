@@ -13,6 +13,7 @@
     <PackageReference Include="Bunifu.UI.WinForms" Version="9.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="MaterialSkin.2" Version="2.3.1" />
+    <PackageReference Include="MySql.Data" Version="9.7.0" />
     <PackageReference Include="NuGet.Frameworks" Version="7.6.0" />
     <PackageReference Include="Obfuscar" Version="2.2.50">
       <PrivateAssets>all</PrivateAssets>

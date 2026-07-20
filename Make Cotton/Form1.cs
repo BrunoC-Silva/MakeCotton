@@ -239,19 +239,59 @@ namespace Make_Cotton
         {
             //returns the number of labels generated
             quantidadeDeEtiquetas = (int)numEtiquetas.Value;
+            bool duplicadas = false;
+            var color = pnlEtiquetas.BackColor;
+            var color2 = pnlEtiquetas.ForeColor;
+
             if (quantidadeDeEtiquetas <= 0)
             {
                 MessageBox.Show("Por favor, insira uma etiqueta válida!");
             }
             else
             {
-                MessageBox.Show($"Quantidade de Etiquetas Geradas {quantidadeDeEtiquetas}");
+                for (int i = 0; i < minhasetiquetas.Count; i++)
+                {
+                    for(int j = i+1; j < minhasetiquetas.Count; j++)
+                    {
+                        if (minhasetiquetas[i].Text == minhasetiquetas[j].Text)
+                        {
+                            pnlEtiquetas.Controls[i].BackColor = Color.Red;
+                            pnlEtiquetas.Controls[i].ForeColor = Color.Red;
+                            pnlEtiquetas.Controls[j].BackColor = Color.Blue;
+                            pnlEtiquetas.Controls[j].ForeColor = Color.Blue;
+                            duplicadas = true;
+                        }
+                        else
+                        {
+                            pnlEtiquetas.Controls[i].BackColor = color;
+                            pnlEtiquetas.Controls[i].ForeColor = color2;
+                            pnlEtiquetas.Controls[j].BackColor = color;
+                            pnlEtiquetas.Controls[j].ForeColor = color2;
+                        }
+                    }
+
+                }
+                if(duplicadas == true)
+                {
+                    MessageBox.Show("Etiqueta duplicada identificada!");
+                }
+                else
+                {
+                MessageBox.Show($"Quantidade de Etiquetas Geradas{quantidadeDeEtiquetas}");
                 unlockMetrics();
+                }
+
             }
 
 
         }
-
+        private void selectAll(object sender, EventArgs e)
+        {
+            if(sender is TextBox textbox)
+            {
+                textbox.SelectAll();
+            }
+        }
 
         // I DONT HAVE IDEA ON THE REASON OF BEING HERE
         private void uhmlMin_TextChanged(object sender, EventArgs e)
