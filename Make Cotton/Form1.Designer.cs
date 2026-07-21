@@ -280,11 +280,11 @@
             Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
             Loginacess.HeaderColor = Color.Transparent;
             Loginacess.ImeMode = ImeMode.Off;
-            Loginacess.Location = new Point(-6, -13);
+            Loginacess.Location = new Point(-4, -13);
             Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
             Loginacess.Padding = new Padding(5, 28, 5, 5);
-            Loginacess.Size = new Size(1286, 810);
+            Loginacess.Size = new Size(1294, 814);
             Loginacess.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             Loginacess.TabIndex = 3;
             // 
@@ -367,7 +367,7 @@
             foreverClose1.DownColor = Color.FromArgb(30, 0, 0, 0);
             foreverClose1.Font = new Font("Marlett", 10F);
             foreverClose1.ForeColor = Color.Black;
-            foreverClose1.Location = new Point(1256, 16);
+            foreverClose1.Location = new Point(1264, 16);
             foreverClose1.Name = "foreverClose1";
             foreverClose1.OverColor = Color.FromArgb(255, 128, 128);
             foreverClose1.Size = new Size(18, 18);
@@ -559,7 +559,6 @@
             metriLabel.Size = new Size(641, 746);
             metriLabel.TabIndex = 5;
             metriLabel.TabStop = false;
-            metriLabel.Enter += W;
             // 
             // groupBox8
             // 
@@ -628,7 +627,7 @@
             cyberGroupBox2.RoundingInt = 60;
             cyberGroupBox2.Size = new Size(624, 45);
             cyberGroupBox2.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox2.TabIndex = 31;
+            cyberGroupBox2.TabIndex = 3;
             cyberGroupBox2.Tag = "Cyber";
             cyberGroupBox2.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox2.Timer_RGB = 300;
@@ -705,9 +704,10 @@
             uiMin.MaxLength = 3;
             uiMin.Name = "uiMin";
             uiMin.Size = new Size(100, 22);
-            uiMin.TabIndex = 5;
+            uiMin.TabIndex = 0;
             uiMin.Click += selectAll;
             uiMin.TextChanged += ValidarTexto_3_1;
+            uiMin.KeyPress += txtDinamico_KeyPress;
             // 
             // uiMax
             // 
@@ -717,9 +717,10 @@
             uiMax.MaxLength = 3;
             uiMax.Name = "uiMax";
             uiMax.Size = new Size(100, 22);
-            uiMax.TabIndex = 6;
+            uiMax.TabIndex = 1;
             uiMax.Click += selectAll;
             uiMax.TextChanged += ValidarTexto_3_1;
+            uiMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label11
             // 
@@ -804,6 +805,7 @@
             hourBox.TabIndex = 51;
             hourBox.Click += selectAll;
             hourBox.TextChanged += HourFormat;
+            hourBox.KeyPress += txtDinamico_KeyPress;
             // 
             // DATA
             // 
@@ -817,6 +819,7 @@
             DATA.TabIndex = 21;
             DATA.Click += selectAll;
             DATA.TextChanged += DateFormat;
+            DATA.KeyPress += txtDinamico_KeyPress;
             // 
             // label12
             // 
@@ -915,7 +918,7 @@
             cyberGroupBox1.RoundingInt = 60;
             cyberGroupBox1.Size = new Size(624, 45);
             cyberGroupBox1.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox1.TabIndex = 29;
+            cyberGroupBox1.TabIndex = 2;
             cyberGroupBox1.Tag = "Cyber";
             cyberGroupBox1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox1.Timer_RGB = 300;
@@ -995,6 +998,7 @@
             uhmlMin.TabIndex = 0;
             uhmlMin.Click += selectAll;
             uhmlMin.TextChanged += ValidarTexto_4_1;
+            uhmlMin.KeyPress += txtDinamico_KeyPress;
             // 
             // uhmlMax
             // 
@@ -1007,6 +1011,7 @@
             uhmlMax.TabIndex = 1;
             uhmlMax.Click += selectAll;
             uhmlMax.TextChanged += ValidarTexto_4_1;
+            uhmlMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label5
             // 
@@ -1054,7 +1059,7 @@
             cyberGroupBox9.RoundingInt = 60;
             cyberGroupBox9.Size = new Size(624, 45);
             cyberGroupBox9.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox9.TabIndex = 36;
+            cyberGroupBox9.TabIndex = 7;
             cyberGroupBox9.Tag = "Cyber";
             cyberGroupBox9.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox9.Timer_RGB = 300;
@@ -1131,8 +1136,9 @@
             areaMin.MaxLength = 2;
             areaMin.Name = "areaMin";
             areaMin.Size = new Size(100, 22);
-            areaMin.TabIndex = 19;
+            areaMin.TabIndex = 0;
             areaMin.Click += selectAll;
+            areaMin.KeyPress += txtDinamico_KeyPress;
             // 
             // areaMax
             // 
@@ -1142,8 +1148,9 @@
             areaMax.MaxLength = 2;
             areaMax.Name = "areaMax";
             areaMax.Size = new Size(100, 22);
-            areaMax.TabIndex = 21;
+            areaMax.TabIndex = 1;
             areaMax.Click += selectAll;
+            areaMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label32
             // 
@@ -1191,7 +1198,7 @@
             cyberGroupBox5.RoundingInt = 60;
             cyberGroupBox5.Size = new Size(624, 45);
             cyberGroupBox5.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox5.TabIndex = 33;
+            cyberGroupBox5.TabIndex = 1;
             cyberGroupBox5.Tag = "Cyber";
             cyberGroupBox5.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox5.Timer_RGB = 300;
@@ -1247,7 +1254,7 @@
             label18.Location = new Point(10, 13);
             label18.Name = "label18";
             label18.Size = new Size(35, 19);
-            label18.TabIndex = 14;
+            label18.TabIndex = 0;
             label18.Text = "MIC";
             // 
             // label19
@@ -1268,9 +1275,10 @@
             micMin.MaxLength = 3;
             micMin.Name = "micMin";
             micMin.Size = new Size(100, 22);
-            micMin.TabIndex = 15;
+            micMin.TabIndex = 0;
             micMin.Click += selectAll;
             micMin.TextChanged += ValidarTexto_3_2;
+            micMin.KeyPress += txtDinamico_KeyPress;
             // 
             // micMax
             // 
@@ -1280,9 +1288,10 @@
             micMax.MaxLength = 3;
             micMax.Name = "micMax";
             micMax.Size = new Size(100, 22);
-            micMax.TabIndex = 17;
+            micMax.TabIndex = 1;
             micMax.Click += selectAll;
             micMax.TextChanged += ValidarTexto_3_2;
+            micMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label20
             // 
@@ -1291,7 +1300,7 @@
             label20.Location = new Point(118, 13);
             label20.Name = "label20";
             label20.Size = new Size(39, 19);
-            label20.TabIndex = 16;
+            label20.TabIndex = 5;
             label20.Text = "MIN:";
             // 
             // cyberGroupBox7
@@ -1330,7 +1339,7 @@
             cyberGroupBox7.RoundingInt = 60;
             cyberGroupBox7.Size = new Size(624, 45);
             cyberGroupBox7.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox7.TabIndex = 35;
+            cyberGroupBox7.TabIndex = 6;
             cyberGroupBox7.Tag = "Cyber";
             cyberGroupBox7.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox7.Timer_RGB = 300;
@@ -1407,8 +1416,9 @@
             bMin.MaxLength = 2;
             bMin.Name = "bMin";
             bMin.Size = new Size(100, 22);
-            bMin.TabIndex = 17;
+            bMin.TabIndex = 0;
             bMin.Click += selectAll;
+            bMin.KeyPress += txtDinamico_KeyPress;
             bMin.Validated += ValidarTexto_2_1;
             // 
             // bMax
@@ -1419,8 +1429,9 @@
             bMax.MaxLength = 2;
             bMax.Name = "bMax";
             bMax.Size = new Size(100, 22);
-            bMax.TabIndex = 19;
+            bMax.TabIndex = 1;
             bMax.Click += selectAll;
+            bMax.KeyPress += txtDinamico_KeyPress;
             bMax.Validated += ValidarTexto_2_1;
             // 
             // label26
@@ -1469,7 +1480,7 @@
             cyberGroupBox6.RoundingInt = 60;
             cyberGroupBox6.Size = new Size(624, 45);
             cyberGroupBox6.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox6.TabIndex = 34;
+            cyberGroupBox6.TabIndex = 5;
             cyberGroupBox6.Tag = "Cyber";
             cyberGroupBox6.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox6.Timer_RGB = 300;
@@ -1546,9 +1557,10 @@
             rdMin.MaxLength = 3;
             rdMin.Name = "rdMin";
             rdMin.Size = new Size(100, 22);
-            rdMin.TabIndex = 16;
+            rdMin.TabIndex = 0;
             rdMin.Click += selectAll;
             rdMin.TextChanged += ValidarTexto_3_1;
+            rdMin.KeyPress += txtDinamico_KeyPress;
             // 
             // rdMax
             // 
@@ -1558,9 +1570,10 @@
             rdMax.MaxLength = 3;
             rdMax.Name = "rdMax";
             rdMax.Size = new Size(100, 22);
-            rdMax.TabIndex = 18;
+            rdMax.TabIndex = 1;
             rdMax.Click += selectAll;
             rdMax.TextChanged += ValidarTexto_3_1;
+            rdMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label23
             // 
@@ -1608,7 +1621,7 @@
             cyberGroupBox4.RoundingInt = 60;
             cyberGroupBox4.Size = new Size(624, 45);
             cyberGroupBox4.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox4.TabIndex = 32;
+            cyberGroupBox4.TabIndex = 4;
             cyberGroupBox4.Tag = "Cyber";
             cyberGroupBox4.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             cyberGroupBox4.Timer_RGB = 300;
@@ -1665,9 +1678,10 @@
             strMin.MaxLength = 3;
             strMin.Name = "strMin";
             strMin.Size = new Size(100, 22);
-            strMin.TabIndex = 7;
+            strMin.TabIndex = 0;
             strMin.Click += selectAll;
             strMin.TextChanged += ValidarTexto_3_1;
+            strMin.KeyPress += txtDinamico_KeyPress;
             // 
             // label15
             // 
@@ -1697,9 +1711,10 @@
             strMax.MaxLength = 3;
             strMax.Name = "strMax";
             strMax.Size = new Size(100, 22);
-            strMax.TabIndex = 8;
+            strMax.TabIndex = 1;
             strMax.Click += selectAll;
             strMax.TextChanged += ValidarTexto_3_1;
+            strMax.KeyPress += txtDinamico_KeyPress;
             // 
             // label17
             // 
@@ -1768,6 +1783,7 @@
             OS.TextAlignment = HorizontalAlignment.Left;
             OS.UseSystemPasswordChar = false;
             OS.Click += selectAll;
+            OS.KeyPress += txtDinamico_KeyPress;
             OS.Leave += unlockDateandHour;
             // 
             // label39
@@ -1845,7 +1861,7 @@
             MaximizeBox = false;
             MinimumSize = new Size(112, 35);
             Name = "Form1";
-            Text = "Make Cotton";
+            Text = "1";
             TransparencyKey = Color.Fuchsia;
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();

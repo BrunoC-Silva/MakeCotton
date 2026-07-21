@@ -610,9 +610,5 @@ namespace Make_Cotton
             }
         }
 
-        private void W(object sender, EventArgs e)
-        {
-
-        }
     }
 }
