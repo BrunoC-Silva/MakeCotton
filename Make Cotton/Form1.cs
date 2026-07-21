@@ -275,10 +275,10 @@ namespace Make_Cotton
                     {
                         if (minhasetiquetas[i].Text == minhasetiquetas[j].Text && minhasetiquetas[i].Text != "")
                         {
-                            pnlEtiquetas.Controls[i].BackColor = Color.Red;
-                            pnlEtiquetas.Controls[i].ForeColor = Color.Red;
-                            pnlEtiquetas.Controls[j].BackColor = Color.Blue;
-                            pnlEtiquetas.Controls[j].ForeColor = Color.Blue;
+                            pnlEtiquetas.Controls[i].BackColor = Color.Blue;
+                            pnlEtiquetas.Controls[i].ForeColor = Color.Blue;
+                            pnlEtiquetas.Controls[j].BackColor = Color.Red;
+                            pnlEtiquetas.Controls[j].ForeColor = Color.Red;
                             duplicadas = true;
                         }
                     }
