@@ -211,6 +211,7 @@ namespace Make_Cotton
                 novotxtcustom.Name = "txtDinamico_" + i++;
                 novotxtcustom.Width = 180;
                 novotxtcustom.Height = 25;
+                novotxtcustom.Leave += textChanged;
 
                 posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
                 posicaoTop = (minhasetiquetas.Count / 3) * 35;
@@ -232,6 +233,43 @@ namespace Make_Cotton
             }
             quantidadeanterior = quantidade;
 
+        }
+
+        private void textChanged(object sender, EventArgs e)
+        {
+            if(sender is DungeonTextBox textbox)
+            {
+                var color = pnlEtiquetas.BackColor;
+                var color2 = pnlEtiquetas.ForeColor;
+
+                for (int i = 0; i < minhasetiquetas.Count; i++)
+                {
+                    pnlEtiquetas.Controls[i].BackColor = color;
+                    pnlEtiquetas.Controls[i].ForeColor = color2;
+                }
+                bool duplicadoEncontrado = false;
+                var a = textbox.Text;
+                for(int i = 0; i < minhasetiquetas.Count; i++)
+                {
+                    if(minhasetiquetas.Count != 1)
+                    {
+                        if (minhasetiquetas[i] != textbox && minhasetiquetas[i].Text == a)
+                        {
+                            pnlEtiquetas.Controls[i].BackColor = Color.Red;
+                            pnlEtiquetas.Controls[i].ForeColor = Color.Green;
+                            MessageBox.Show("[ERROR 1003-2] Etiqueta duplicada identificada!");
+                            duplicadoEncontrado = true;
+                        }
+                    }
+
+                }
+
+                if (duplicadoEncontrado)
+                {
+                    textbox.BackColor = Color.Red;
+                    textbox.ForeColor = Color.Green;
+                }
+            }
         }
 
         //CONFIRM BUTTON TO SEND TAG NUMBER
@@ -610,5 +648,9 @@ namespace Make_Cotton
             }
         }
 
+        private void form_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
