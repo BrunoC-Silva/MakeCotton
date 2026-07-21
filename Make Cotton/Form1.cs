@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using ZstdSharp.Unsafe;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace Make_Cotton
@@ -17,7 +18,7 @@ namespace Make_Cotton
         public Form1()
         {
             InitializeComponent();
-            
+
         }
 
         private void UserLogin(object sender, EventArgs e)
@@ -34,7 +35,7 @@ namespace Make_Cotton
         {
             tags.Enabled = true;
         }
-        
+
         private void unlockMetrics()
         {
             metriLabel.Enabled = true;
@@ -55,7 +56,7 @@ namespace Make_Cotton
 
         private void DateVerification(object sender, EventArgs e)
         {
-            if(DATA.Text.Length < 4)
+            if (DATA.Text.Length < 4)
             {
                 MessageBox.Show("Insira uma data válida!");
             }
@@ -73,10 +74,10 @@ namespace Make_Cotton
                 try
                 {
 
-                if (textbox.Text.Length == 4)
-                {
-                    textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}/{textbox.Text.Substring(mid / 2)}";
-                }
+                    if (textbox.Text.Length == 4)
+                    {
+                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}/{textbox.Text.Substring(mid / 2)}";
+                    }
                 }
                 catch
                 {
@@ -195,10 +196,10 @@ namespace Make_Cotton
         }
 
         //SELECT AND CREATE DETERMINATED NUMBER OF LABELS
-            int quantidadeanterior = 0;
-            int i = 0;
-            int posicaoTop = 0;
-            int posicaoLeft = 27;
+        int quantidadeanterior = 0;
+        int i = 0;
+        int posicaoTop = 0;
+        int posicaoLeft = 27;
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
         {
             int quantidade = (int)numEtiquetas.Value;
@@ -208,15 +209,14 @@ namespace Make_Cotton
                 DungeonTextBox novotxtcustom = new DungeonTextBox();
 
                 novotxtcustom.Name = "txtDinamico_" + i++;
-                novotxtcustom.Width = 200;
-                novotxtcustom.Height = 20;
+                novotxtcustom.Width = 180;
+                novotxtcustom.Height = 25;
 
-                posicaoLeft = (minhasetiquetas.Count % 2 == 0) ? 27 : 227;
-
-                posicaoTop = (minhasetiquetas.Count / 2) * 35;
+                posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
+                posicaoTop = (minhasetiquetas.Count / 3) * 35;
 
                 novotxtcustom.Left = posicaoLeft;
-                novotxtcustom.Top = 30 + posicaoTop;
+                novotxtcustom.Top = 40 + posicaoTop;
 
                 pnlEtiquetas.Controls.Add(novotxtcustom);
                 minhasetiquetas.Add(novotxtcustom);
@@ -240,20 +240,40 @@ namespace Make_Cotton
             //returns the number of labels generated
             quantidadeDeEtiquetas = (int)numEtiquetas.Value;
             bool duplicadas = false;
+            bool vazio = false;
             var color = pnlEtiquetas.BackColor;
             var color2 = pnlEtiquetas.ForeColor;
 
+            for (int i = 0; i < minhasetiquetas.Count; i++)
+            {
+                pnlEtiquetas.Controls[i].BackColor = color;
+                pnlEtiquetas.Controls[i].ForeColor = color2;
+            }
+
+            for (int i = 0; i < minhasetiquetas.Count; i++)
+            {
+                if (minhasetiquetas[i].Text == "")
+                {
+                    vazio = true;
+                }
+            }
+
+
             if (quantidadeDeEtiquetas <= 0)
             {
-                MessageBox.Show("Por favor, insira uma etiqueta válida!");
+                MessageBox.Show("[ERROR 1001] A Quantidade de etiquetas deve ser >= 1");
+            }
+            else if (vazio == true)
+            {
+                MessageBox.Show("[ERROR 1002] O Valor da etiqueta não pode ser NULO!");
             }
             else
             {
                 for (int i = 0; i < minhasetiquetas.Count; i++)
                 {
-                    for(int j = i+1; j < minhasetiquetas.Count; j++)
+                    for (int j = i + 1; j < minhasetiquetas.Count; j++)
                     {
-                        if (minhasetiquetas[i].Text == minhasetiquetas[j].Text)
+                        if (minhasetiquetas[i].Text == minhasetiquetas[j].Text && minhasetiquetas[i].Text != "")
                         {
                             pnlEtiquetas.Controls[i].BackColor = Color.Red;
                             pnlEtiquetas.Controls[i].ForeColor = Color.Red;
@@ -261,24 +281,17 @@ namespace Make_Cotton
                             pnlEtiquetas.Controls[j].ForeColor = Color.Blue;
                             duplicadas = true;
                         }
-                        else
-                        {
-                            pnlEtiquetas.Controls[i].BackColor = color;
-                            pnlEtiquetas.Controls[i].ForeColor = color2;
-                            pnlEtiquetas.Controls[j].BackColor = color;
-                            pnlEtiquetas.Controls[j].ForeColor = color2;
-                        }
                     }
 
                 }
-                if(duplicadas == true)
+                if (duplicadas == true)
                 {
-                    MessageBox.Show("Etiqueta duplicada identificada!");
+                    MessageBox.Show("[ERROR 1003] Etiqueta duplicada identificada!");
                 }
                 else
                 {
-                MessageBox.Show($"Quantidade de Etiquetas Geradas{quantidadeDeEtiquetas}");
-                unlockMetrics();
+                    MessageBox.Show($"Quantidade de Etiquetas Geradas{quantidadeDeEtiquetas}");
+                    unlockMetrics();
                 }
 
             }
@@ -287,7 +300,7 @@ namespace Make_Cotton
         }
         private void selectAll(object sender, EventArgs e)
         {
-            if(sender is TextBox textbox)
+            if (sender is TextBox textbox)
             {
                 textbox.SelectAll();
             }
@@ -442,7 +455,7 @@ namespace Make_Cotton
                 string hour = hourBox.Text;
                 int minutes = int.Parse(hour.Substring(3));
                 int genMinutes = random.Next((minutes / 2), minutes);
-                hour = $"{hour.Substring(0,2)}:{genMinutes}";
+                hour = $"{hour.Substring(0, 2)}:{genMinutes}";
                 //--------------------------------------------------
 
                 //Format date
@@ -498,7 +511,7 @@ namespace Make_Cotton
             else if (selectmaq.Text == "Uster")
             {
 
-                for(int i = 0; i < resultadosUster.Count; i++)
+                for (int i = 0; i < resultadosUster.Count; i++)
                 {
                     if (saveauto.Checked)
                     {
@@ -543,13 +556,13 @@ namespace Make_Cotton
 
             Clean_Finish();
             Finish.Enabled = false;
-            int segundos = 10;
-            while(segundos > 0)
+            int segundos = 3;
+            while (segundos > 0)
             {
                 Thread.Sleep(1000);
                 segundos--;
 
-                if(segundos == 0)
+                if (segundos == 0)
                 {
                     Finish.Enabled = true;
                 }
@@ -595,6 +608,11 @@ namespace Make_Cotton
                     }
                 }
             }
+        }
+
+        private void W(object sender, EventArgs e)
+        {
+
         }
     }
 }
