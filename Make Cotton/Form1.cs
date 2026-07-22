@@ -120,6 +120,7 @@ namespace Make_Cotton
                 novotxtcustom.Name = "txtDinamico_" + i++;
                 novotxtcustom.Width = 180;
                 novotxtcustom.Height = 25;
+                novotxtcustom.MaxLength = 35;
                 novotxtcustom.Leave += VerificarTagsDuplicada;
 
                 posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
