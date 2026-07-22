@@ -120,7 +120,6 @@ namespace Make_Cotton
                 novotxtcustom.Name = "txtDinamico_" + i++;
                 novotxtcustom.Width = 180;
                 novotxtcustom.Height = 25;
-                novotxtcustom.MaxLength = 35;
                 novotxtcustom.Leave += VerificarTagsDuplicada;
 
                 posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
@@ -488,8 +487,8 @@ namespace Make_Cotton
                 //format the label number and excludes point caracter
                 try
                 {
-                    fardouster = minhasetiquetas[i].Text.Replace(".", "");
                     fardo = $"""" "{(minhasetiquetas[i].Text).Replace(".", "")}" """";
+                    fardouster = minhasetiquetas[i].Text.Replace(".", "");
                 }
                 catch
                 {
@@ -503,10 +502,7 @@ namespace Make_Cotton
                 //add result string to a list<string>
                 resultadosPremier.Add(resultado);
 
-                foreach (string v in resultadosPremier)
-                {
-                    resultLine += $"{v}\n";
-                }
+
 
                 #endregion
 
@@ -551,6 +547,11 @@ namespace Make_Cotton
 
             if (selectmaq.Text == "Premier")
             {
+                foreach (string v in resultadosPremier)
+                {
+                    resultLine += $"{v}\n";
+                }
+
                 //save all data to txt archive in premier format on our machine
                 using (SaveFileDialog dialog = new SaveFileDialog())
                 {
