@@ -1,12 +1,4 @@
-using Firebase.Auth;
-using Firebase.Auth.Providers;
 using ReaLTaiizor.Controls;
-using System.Drawing.Drawing2D;
-using System.Globalization;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
-using ZstdSharp.Unsafe;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Make_Cotton
 {
@@ -14,10 +6,30 @@ namespace Make_Cotton
     {
         private Random random = new Random();
         private List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
+        private Dictionary<string,int> dadosArmazenados = new Dictionary<string, int>();
         int quantidadeDeEtiquetas = 0;
         public Form1()
         {
             InitializeComponent();
+
+        }
+
+        private void ArmazenarDados()
+        {
+            string numeroOS = OS.Text;
+            int numeroEtiquetas = minhasetiquetas.Count;
+            if (dadosArmazenados.ContainsKey(numeroOS))
+            {
+                int dadoAnterior = dadosArmazenados[numeroOS];
+                MessageBox.Show($"[ATENÇÃO] A OS {numeroOS} JÁ FOI MODIFICADA: {dadosArmazenados[numeroOS]} VEZES.");
+                dadoAnterior += numeroEtiquetas;
+                dadosArmazenados.Remove(numeroOS);
+                dadosArmazenados.Add(numeroOS, dadoAnterior);
+            }
+            else
+            {
+                dadosArmazenados.Add(numeroOS, numeroEtiquetas);
+            }
 
         }
 
@@ -30,95 +42,188 @@ namespace Make_Cotton
                 Loginacess.Dispose();
             }
         }
+        #region UNLOCK REGION
 
-        private void unlockTag(object sender, EventArgs e)
+        private void LockAll()
         {
-            tags.Enabled = true;
+            tags.Enabled = false;
+            metriLabel.Enabled = false;
         }
 
-        private void unlockMetrics()
+        private void UnlockTagGroup(object sender, EventArgs e)
+        {
+            if(OS.Text.Length == 6)
+            {
+                tags.Enabled = true;
+
+            }
+        }
+
+        private void UnlockMetricsGroup()
         {
             metriLabel.Enabled = true;
+            DATA.Enabled = true;
+            hourBox.Enabled = true;
         }
 
-        private void unlockDateandHour(object sender, EventArgs e)
+        private void UnlockDateandHour(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(OS.Text) || OS.Text.Length < 6)
             {
                 MessageBox.Show("Valor de OS Inválido!");
             }
-            else
-            {
-                DATA.Enabled = true;
-                hourBox.Enabled = true;
-            }
         }
 
-        private void DateVerification(object sender, EventArgs e)
-        {
-            if (DATA.Text.Length < 4)
-            {
-                MessageBox.Show("Insira uma data válida!");
-            }
-        }
-
-        private void unlockFinish()
+        private void UnlockFinishButton()
         {
             Finish.Enabled = true;
         }
-        private void DateFormat(object sender, EventArgs e)
+        #endregion
+        private void FormatarTextBox(object? sender, KeyPressEventArgs e)
         {
-            if (sender is TextBox textbox)
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)8)
             {
-                int mid = textbox.Text.Length;
-                try
-                {
+                e.Handled = true;
+            }
 
-                    if (textbox.Text.Length == 4)
+        }
+        #region GERAR ETIQUETAS
+
+        int quantidadeanterior = 0;
+        int i = 0;
+        int posicaoTop = 0;
+        int posicaoLeft = 27;
+
+        //SELECT AND CREATE DETERMINATED NUMBER OF LABELS
+        /// <summary>
+        /// Logica para geração de ETIQUETAS.
+        /// </summary>
+        /// <param name="sender">RECEBE O CLICK</param>
+        /// <param name="e"></param>
+        /// 
+        private void GerarEtiquetas(object sender, EventArgs e)
+        {
+            int quantidade = (int)numEtiquetas.Value;
+
+            if (sender is HopeNumeric numeric)
+            {
+
+                var a = numeric.Text;
+                int.TryParse(a, out int value);
+                quantidade = value;
+            }
+
+            if (quantidade > quantidadeanterior)
+            {
+                DungeonTextBox novotxtcustom = new DungeonTextBox();
+
+                novotxtcustom.Name = "txtDinamico_" + i++;
+                novotxtcustom.Width = 180;
+                novotxtcustom.Height = 25;
+                novotxtcustom.Leave += VerificarTagsDuplicada;
+
+                posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
+                posicaoTop = (minhasetiquetas.Count / 3) * 35;
+
+                novotxtcustom.Left = posicaoLeft;
+                novotxtcustom.Top = 40 + posicaoTop;
+
+                pnlEtiquetas.Controls.Add(novotxtcustom);
+                minhasetiquetas.Add(novotxtcustom);
+            }
+            else if (quantidade < quantidadeanterior)
+            {
+                if (minhasetiquetas.Count > 0)
+                {
+                    pnlEtiquetas.Controls.RemoveAt(pnlEtiquetas.Controls.Count - 1);
+                    minhasetiquetas.RemoveAt(minhasetiquetas.Count - 1);
+                    i--;
+                }
+            }
+            quantidadeanterior = quantidade;
+
+        }
+        #endregion  
+        //---------------------------------------------------------------------
+        private void VerificarTagsDuplicada(object sender, EventArgs e)
+        {
+            var color = pnlEtiquetas.BackColor;
+            var color2 = pnlEtiquetas.ForeColor;
+
+            for (int i = 0; i < pnlEtiquetas.Controls.Count; i++)
+            {
+                pnlEtiquetas.Controls[i].BackColor = color;
+                pnlEtiquetas.Controls[i].ForeColor = color2;
+            }
+
+            if (sender is DungeonTextBox textbox)
+            {
+                bool duplicadoEncontrado = false;
+                var a = textbox.Text;
+                for (int i = 0; i < minhasetiquetas.Count; i++)
+                {
+                    if (minhasetiquetas[i] != textbox && minhasetiquetas[i].Text == a && minhasetiquetas[i].Text != "")
                     {
-                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}/{textbox.Text.Substring(mid / 2)}";
+                        pnlEtiquetas.Controls[i].BackColor = Color.Red;
+                        pnlEtiquetas.Controls[i].ForeColor = Color.Green;
+                        MessageBox.Show(
+                        this,
+                        "[ERROR 1003] Etiqueta duplicada IDENTIFICADA!",
+                        "Atenção - Make Cotton",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                        );
+                        duplicadoEncontrado = true;
                     }
                 }
-                catch
+
+                if (duplicadoEncontrado)
                 {
-                    MessageBox.Show("Insira uma data válida");
+                    textbox.BackColor = Color.Red;
+                    textbox.ForeColor = Color.Green;
                 }
             }
         }
-        private void HourFormat(object sender, EventArgs e)
+        private void ConfirmarEnviodeEtiquetas(object sender, EventArgs e)
+        {
+            //returns the number of labels generated
+            quantidadeDeEtiquetas = (int)numEtiquetas.Value;
+            bool vazio = false;
+
+            for (int i = 0; i < minhasetiquetas.Count; i++)
+            {
+                if (minhasetiquetas[i].Text == "")
+                {
+                    vazio = true;
+                }
+            }
+            if(minhasetiquetas.Count < 1 || vazio == true)
+            {
+                MessageBox.Show(
+                this,                                           
+                "[ERROR 1002] O Valor da etiqueta não pode ser NULO!", 
+                "Atenção - Make Cotton",                      
+                MessageBoxButtons.OK,                            
+                MessageBoxIcon.Warning                           
+                );
+            }
+            else
+            {
+                MessageBox.Show(this,$"Quantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]");
+                UnlockMetricsGroup();
+            }
+
+        }
+        private void AutoSelecionarTodoTexto(object sender, EventArgs e)
         {
             if (sender is TextBox textbox)
             {
-                int mid = textbox.Text.Length;
-                try
-                {
-                    if (textbox.Text.Length == 4)
-                    {
-                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}:{textbox.Text.Substring(mid / 2)}";
-                        unlockFinish();
-
-                    }
-                }
-                catch
-                {
-                    MessageBox.Show("Insira uma hora válida!");
-                }
-
+                textbox.SelectAll();
             }
         }
 
-        private string formatDate(string dia, string mes)
-        {
-
-            int.TryParse(dia, out int Dia);
-            int.TryParse(mes, out int Mes);
-
-            DateTime date = new DateTime(DateTime.Today.Year, Mes, Dia);
-            string nomeMes = date.ToString("dd-MMM-yy").ToUpper();
-            string completeDateUster = $"{nomeMes}";
-            return completeDateUster;
-        }
-
+        //----------------------------MATH AND LOGIC REGION---------------------------------------------------
+        #region REGIAO DE CALCULOS PARA MÉTRICAS DO ALGODÃO
         //MATH BEHIND MAT
         static double matCalculate(double mic)
         {
@@ -187,196 +292,6 @@ namespace Make_Cotton
             };
         }
 
-        private void txtDinamico_KeyPress(object? sender, KeyPressEventArgs e)
-        {
-            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)8)
-            {
-                e.Handled = true;
-            }
-        }
-
-        //SELECT AND CREATE DETERMINATED NUMBER OF LABELS
-        int quantidadeanterior = 0;
-        int i = 0;
-        int posicaoTop = 0;
-        int posicaoLeft = 27;
-        private void numericUpDown1_ValueChanged(object sender, EventArgs e)
-        {
-            int quantidade = (int)numEtiquetas.Value;
-
-            if (quantidade > quantidadeanterior)
-            {
-                DungeonTextBox novotxtcustom = new DungeonTextBox();
-
-                novotxtcustom.Name = "txtDinamico_" + i++;
-                novotxtcustom.Width = 180;
-                novotxtcustom.Height = 25;
-                novotxtcustom.Leave += textChanged;
-
-                posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
-                posicaoTop = (minhasetiquetas.Count / 3) * 35;
-
-                novotxtcustom.Left = posicaoLeft;
-                novotxtcustom.Top = 40 + posicaoTop;
-
-                pnlEtiquetas.Controls.Add(novotxtcustom);
-                minhasetiquetas.Add(novotxtcustom);
-            }
-            else if (quantidade < quantidadeanterior)
-            {
-                if (minhasetiquetas.Count > 0)
-                {
-                    pnlEtiquetas.Controls.RemoveAt(pnlEtiquetas.Controls.Count - 1);
-                    minhasetiquetas.RemoveAt(minhasetiquetas.Count - 1);
-                    i--;
-                }
-            }
-            quantidadeanterior = quantidade;
-
-        }
-
-        private void textChanged(object sender, EventArgs e)
-        {
-            if(sender is DungeonTextBox textbox)
-            {
-                var color = pnlEtiquetas.BackColor;
-                var color2 = pnlEtiquetas.ForeColor;
-
-                for (int i = 0; i < minhasetiquetas.Count; i++)
-                {
-                    pnlEtiquetas.Controls[i].BackColor = color;
-                    pnlEtiquetas.Controls[i].ForeColor = color2;
-                }
-                bool duplicadoEncontrado = false;
-                var a = textbox.Text;
-                for(int i = 0; i < minhasetiquetas.Count; i++)
-                {
-                    if(minhasetiquetas.Count != 1)
-                    {
-                        if (minhasetiquetas[i] != textbox && minhasetiquetas[i].Text == a)
-                        {
-                            pnlEtiquetas.Controls[i].BackColor = Color.Red;
-                            pnlEtiquetas.Controls[i].ForeColor = Color.Green;
-                            MessageBox.Show("[ERROR 1003-2] Etiqueta duplicada identificada!");
-                            duplicadoEncontrado = true;
-                        }
-                    }
-
-                }
-
-                if (duplicadoEncontrado)
-                {
-                    textbox.BackColor = Color.Red;
-                    textbox.ForeColor = Color.Green;
-                }
-            }
-        }
-
-        //CONFIRM BUTTON TO SEND TAG NUMBER
-        private void sender_Click(object sender, EventArgs e)
-        {
-            //returns the number of labels generated
-            quantidadeDeEtiquetas = (int)numEtiquetas.Value;
-            bool duplicadas = false;
-            bool vazio = false;
-            var color = pnlEtiquetas.BackColor;
-            var color2 = pnlEtiquetas.ForeColor;
-
-            for (int i = 0; i < minhasetiquetas.Count; i++)
-            {
-                pnlEtiquetas.Controls[i].BackColor = color;
-                pnlEtiquetas.Controls[i].ForeColor = color2;
-            }
-
-            for (int i = 0; i < minhasetiquetas.Count; i++)
-            {
-                if (minhasetiquetas[i].Text == "")
-                {
-                    vazio = true;
-                }
-            }
-
-
-            if (quantidadeDeEtiquetas <= 0)
-            {
-                MessageBox.Show("[ERROR 1001] A Quantidade de etiquetas deve ser >= 1");
-            }
-            else if (vazio == true)
-            {
-                MessageBox.Show("[ERROR 1002] O Valor da etiqueta não pode ser NULO!");
-            }
-            else
-            {
-                for (int i = 0; i < minhasetiquetas.Count; i++)
-                {
-                    for (int j = i + 1; j < minhasetiquetas.Count; j++)
-                    {
-                        if (minhasetiquetas[i].Text == minhasetiquetas[j].Text && minhasetiquetas[i].Text != "")
-                        {
-                            pnlEtiquetas.Controls[i].BackColor = Color.Blue;
-                            pnlEtiquetas.Controls[i].ForeColor = Color.Blue;
-                            pnlEtiquetas.Controls[j].BackColor = Color.Red;
-                            pnlEtiquetas.Controls[j].ForeColor = Color.Red;
-                            duplicadas = true;
-                        }
-                    }
-
-                }
-                if (duplicadas == true)
-                {
-                    MessageBox.Show("[ERROR 1003] Etiqueta duplicada identificada!");
-                }
-                else
-                {
-                    MessageBox.Show($"Quantidade de Etiquetas Geradas{quantidadeDeEtiquetas}");
-                    unlockMetrics();
-                }
-
-            }
-
-
-        }
-        private void selectAll(object sender, EventArgs e)
-        {
-            if (sender is TextBox textbox)
-            {
-                textbox.SelectAll();
-            }
-        }
-
-        // I DONT HAVE IDEA ON THE REASON OF BEING HERE
-        private void uhmlMin_TextChanged(object sender, EventArgs e)
-        {
-            uhmlMin.Text = maxDefLength(uhmlMin.Text, uhmlMin.Text.Length, 4, 1);
-        }
-
-        //max length and formating label values of cotton
-        private string maxDefLength(string text, double textlen, double maxLen, int whatMethod)
-        {
-            double middle = Math.Round(textlen / 2);
-            int imiddle = (int)middle;
-            int toMicMiddle = (int)(textlen / 2);
-            if (whatMethod == 1)
-            {
-                if (textlen == maxLen)
-                {
-                    text = $"{text.Substring(0, imiddle)}.{text.Substring(imiddle)}";
-                }
-            }
-            else if (whatMethod == 2)
-            {
-                if (textlen == maxLen)
-                {
-                    text = $"{text.Substring(0, toMicMiddle)}.{text.Substring(toMicMiddle)}";
-                }
-            }
-
-
-            return text;
-        }
-
-
-
         //28.34
         private void ValidarTexto_4_1(object sender, EventArgs e)
         {
@@ -420,13 +335,114 @@ namespace Make_Cotton
             return valorDouble;
         }
 
+        //transform text to double
         private double obterMedia(string minText, string maxText)
         {
             double.TryParse(minText, out double min);
             double.TryParse(maxText, out double max);
             return (gerarMedia(min, max));
         }
+        private void HourFormat(object sender, EventArgs e)
+        {
+            if (sender is TextBox textbox)
+            {
+                int mid = textbox.Text.Length;
+                try
+                {
+                    if (textbox.Text.Length == 4)
+                    {
+                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}:{textbox.Text.Substring(mid / 2)}";
+                        UnlockFinishButton();
 
+                    }
+                }
+                catch
+                {
+                    MessageBox.Show("Insira uma hora válida!");
+                }
+
+            }
+        }
+        private string formatDate(string dia, string mes)
+        {
+            DateTime date = new DateTime();
+
+            int.TryParse(dia, out int Dia);
+            int.TryParse(mes, out int Mes);
+            try
+            {
+            date = new DateTime(DateTime.Today.Year, Mes, Dia);
+            }
+            catch
+            {
+                MessageBox.Show(
+                   this,
+                   "[ERROR 1005] DATA INVALIDA!",
+                   "Atenção - Make Cotton",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning
+                   );
+                 date = new DateTime(DateTime.Today.Year,DateTime.Today.Month,DateTime.Today.Day);
+            }
+            string nomeMes = date.ToString("dd-MMM-yy").ToUpper();
+            string completeDateUster = $"{nomeMes}";
+            return completeDateUster;
+        }
+
+        private void DateFormat(object sender, EventArgs e)
+        {
+            if (sender is TextBox textbox)
+            {
+                int mid = textbox.Text.Length;
+                try
+                {
+
+                    if (textbox.Text.Length == 4)
+                    {
+                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}/{textbox.Text.Substring(mid / 2)}";
+                    }
+                }
+                catch
+                {
+                    MessageBox.Show("Insira uma data válida");
+                }
+            }
+        }
+        private void DateVerification(object sender, EventArgs e)
+        {
+            if (DATA.Text.Length < 4)
+            {
+                MessageBox.Show("Insira uma data válida!");
+            }
+        }
+        private string maxDefLength(string text, double textlen, double maxLen, int whatMethod)
+        {
+            double middle = Math.Round(textlen / 2);
+            int imiddle = (int)middle;
+            int toMicMiddle = (int)(textlen / 2);
+            if (whatMethod == 1)
+            {
+                if (textlen == maxLen)
+                {
+                    text = $"{text.Substring(0, imiddle)}.{text.Substring(imiddle)}";
+                }
+            }
+            else if (whatMethod == 2)
+            {
+                if (textlen == maxLen)
+                {
+                    text = $"{text.Substring(0, toMicMiddle)}.{text.Substring(toMicMiddle)}";
+                }
+            }
+
+
+            return text;
+        }
+
+        #endregion
+        //----------------------------END LOGIC AND MATH REGION---------------------------------------------------
+        //----------------------------FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
+        #region FINALIZAR E ENVIAR ARQUIVOS
         //calculate and generates archive button
         private void btnGerarArquivo_Click(object sender, EventArgs e)
         {
@@ -437,6 +453,8 @@ namespace Make_Cotton
             //generates the median of min and max, create a new variable with the result.
             for (int i = 0; i < minhasetiquetas.Count; i++)
             {
+                #region REGIAO DE FORMATAÇÃO E OBTENÇÃO DE MÉDIA DOS PARAMETROS
+                //Generic forms
                 double uhml = obterMedia(uhmlMin.Text, uhmlMax.Text);
                 double ui = obterMedia(uiMin.Text, uiMax.Text);
                 double str = obterMedia(strMin.Text, strMax.Text);
@@ -444,7 +462,6 @@ namespace Make_Cotton
                 double rd = obterMedia(rdMin.Text, rdMax.Text);
                 double b = obterMedia(bMin.Text, bMax.Text);
                 double area = obterMedia(areaMin.Text, areaMax.Text);
-
 
                 //Specific forms
                 double ml = gerarMedia(28.0, 30.0);
@@ -456,15 +473,15 @@ namespace Make_Cotton
                 double mat = matCalculate(mic);
                 double leftgrade = obterLeaftGrrade(area);
 
-
-
                 //formated strings
                 string cguster = $"{cg}-{random.Next(1, 2)}";
                 string cgres = $""" "{cg}-{random.Next(1, 2)}" """;
                 string leafgradeRes = $""" "{leftgrade}" """;
+                #endregion
 
+                //--------------PREMIER RESULT---------------------------------------------------------------
 
-                //------------------------------------PREMIER RESULT--------------------------
+                #region CRIAÇÃO DO DOCUMENTO PARA ENVIAR A PARA PREMIER
                 var fardo = "";
                 var fardouster = "";
                 //format the label number and excludes point caracter
@@ -485,7 +502,18 @@ namespace Make_Cotton
                 //add result string to a list<string>
                 resultadosPremier.Add(resultado);
 
-                //------------------------------------USTER RESULT--------------------------
+                foreach (string v in resultadosPremier)
+                {
+                    resultLine += $"{v}\n";
+                }
+
+                #endregion
+
+
+                //---------------USTER RESULT---------------------------------------------------------------
+
+                #region CRIAÇÃO DO DOCUMENTO PARA ENVIAR PARA A USTER
+
                 string datee = DATA.Text;
                 string os = OS.Text;
 
@@ -513,16 +541,13 @@ namespace Make_Cotton
                                         $"HVI1000@@06@Line1\t@{toShowFormatDate}@{hour}@{i + 2}@" + Environment.NewLine; // <-- IMPORTANTE: Quebra de linha no final do arquivo!;
 
                 resultadosUster.Add(resultUster);
-
+                #endregion
             }
 
-            //run in resultados string and recover line by line
-            foreach (string v in resultadosPremier)
-            {
-                resultLine += $"{v}\n";
-            }
+            //------------------PREMIER SAVE ARCHIVE---------------------------------------------------------
 
-            //------------------PREMIER SAVE ARCHIVE--------------------------------------------------------
+            #region SALVAR O DOCUMENTO MANUALMENTE DA PREMIER
+
             if (selectmaq.Text == "Premier")
             {
                 //save all data to txt archive in premier format on our machine
@@ -531,6 +556,7 @@ namespace Make_Cotton
                     dialog.Filter = "Arquivos de Texto (*.txt)|*.txt|Todos os arquivos (*.*)|*.*";
                     dialog.FilterIndex = 1;
                     dialog.FileName = $"{OS.Text}.txt";
+
 
                     if (dialog.ShowDialog() == DialogResult.OK)
                     {
@@ -542,10 +568,15 @@ namespace Make_Cotton
                     }
                 }
             }
-            //END PREMIER------------------------------------------
+
+            #endregion
+            //------------------END PREMIER------------------------------------------------------------------
 
 
-            //------------------USTER SAVE ARCHIVE----------------------------------------------------
+            //------------------USTER SAVE ARCHIVE-----------------------------------------------------------
+
+            #region SALVAR MANUALMENTE E AUTOMATICAMENTE DOCUMENTO DA USTER
+
             else if (selectmaq.Text == "Uster")
             {
 
@@ -589,26 +620,19 @@ namespace Make_Cotton
                 }
 
             }
+
             else MessageBox.Show("Favor selecionar uma máquina.");
-            //END USTER------------------------------------------------
+            #endregion
 
+            //-----------------END USTER---------------------------------------------------------------------
+
+            ArmazenarDados();
             Clean_Finish();
-            Finish.Enabled = false;
-            int segundos = 3;
-            while (segundos > 0)
-            {
-                Thread.Sleep(1000);
-                segundos--;
-
-                if (segundos == 0)
-                {
-                    Finish.Enabled = true;
-                }
-            }
-
-
+            LockAll();
         }
-
+        #endregion
+        //----------------------------END FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
+        #region LIMPEZA LÓGICA
         private void Clean_Finish()
         {
             minhasetiquetas.Clear();
@@ -648,9 +672,6 @@ namespace Make_Cotton
             }
         }
 
-        private void form_Click(object sender, EventArgs e)
-        {
-
-        }
+        #endregion
     }
 }

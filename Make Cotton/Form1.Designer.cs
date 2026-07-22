@@ -35,26 +35,26 @@
             label37 = new Label();
             btnGerarArquivo = new MaterialSkin.Controls.MaterialButton();
             form = new ReaLTaiizor.Forms.AirForm();
-            pictureBox1 = new PictureBox();
-            groupBox7 = new ReaLTaiizor.Controls.GroupBox();
-            groupBox5 = new ReaLTaiizor.Controls.GroupBox();
-            OS = new ReaLTaiizor.Controls.DungeonTextBox();
-            label39 = new Label();
-            groupBox2 = new ReaLTaiizor.Controls.GroupBox();
-            selectmaq = new ReaLTaiizor.Controls.ComboBoxEdit();
-            label2 = new Label();
-            tags = new ReaLTaiizor.Controls.GroupBox();
-            pictureBox3 = new PictureBox();
-            confirmar = new ReaLTaiizor.Controls.Button();
-            label3 = new Label();
-            numEtiquetas = new ReaLTaiizor.Controls.ForeverNumeric();
-            pnlEtiquetas = new ReaLTaiizor.Controls.GroupBox();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
             groupBox6 = new ReaLTaiizor.Controls.GroupBox();
             button2 = new ReaLTaiizor.Controls.Button();
             label14 = new Label();
             password = new ReaLTaiizor.Controls.DungeonTextBox();
             foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
+            pictureBox1 = new PictureBox();
+            groupBox7 = new ReaLTaiizor.Controls.GroupBox();
+            groupBox5 = new ReaLTaiizor.Controls.GroupBox();
+            OS = new ReaLTaiizor.Controls.DungeonTextBox();
+            label39 = new Label();
+            Maquinas = new ReaLTaiizor.Controls.GroupBox();
+            selectmaq = new ReaLTaiizor.Controls.ComboBoxEdit();
+            label2 = new Label();
+            tags = new ReaLTaiizor.Controls.GroupBox();
+            numEtiquetas = new ReaLTaiizor.Controls.ForeverNumeric();
+            pictureBox3 = new PictureBox();
+            confirmar = new ReaLTaiizor.Controls.Button();
+            label3 = new Label();
+            pnlEtiquetas = new ReaLTaiizor.Controls.GroupBox();
             ss = new ReaLTaiizor.Controls.GroupBox();
             groupBox4 = new ReaLTaiizor.Controls.GroupBox();
             label6 = new Label();
@@ -143,14 +143,14 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
+            Loginacess.SuspendLayout();
+            groupBox6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox7.SuspendLayout();
             groupBox5.SuspendLayout();
-            groupBox2.SuspendLayout();
+            Maquinas.SuspendLayout();
             tags.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            Loginacess.SuspendLayout();
-            groupBox6.SuspendLayout();
             ss.SuspendLayout();
             groupBox4.SuspendLayout();
             metriLabel.SuspendLayout();
@@ -266,245 +266,6 @@
             form.Text = "Make Cotton";
             form.TransparencyKey = Color.Fuchsia;
             form.Transparent = false;
-            form.Click += form_Click;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.InitialImage = null;
-            pictureBox1.Location = new Point(7, 27);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(124, 51);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 6;
-            pictureBox1.TabStop = false;
-            // 
-            // groupBox7
-            // 
-            groupBox7.BackColor = Color.Transparent;
-            groupBox7.BackGColor = Color.FromArgb(245, 249, 252);
-            groupBox7.BaseColor = Color.Transparent;
-            groupBox7.BorderColorG = Color.Silver;
-            groupBox7.BorderColorH = Color.Transparent;
-            groupBox7.Controls.Add(groupBox5);
-            groupBox7.Controls.Add(groupBox2);
-            groupBox7.Font = new Font("Tahoma", 9F);
-            groupBox7.ForeColor = Color.White;
-            groupBox7.HeaderColor = Color.Transparent;
-            groupBox7.Location = new Point(7, 72);
-            groupBox7.MinimumSize = new Size(136, 50);
-            groupBox7.Name = "groupBox7";
-            groupBox7.Padding = new Padding(5, 28, 5, 5);
-            groupBox7.Size = new Size(618, 126);
-            groupBox7.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            groupBox7.TabIndex = 53;
-            // 
-            // groupBox5
-            // 
-            groupBox5.BackColor = Color.Transparent;
-            groupBox5.BackGColor = Color.White;
-            groupBox5.BaseColor = Color.Transparent;
-            groupBox5.BorderColorG = Color.Silver;
-            groupBox5.BorderColorH = Color.Transparent;
-            groupBox5.Controls.Add(OS);
-            groupBox5.Controls.Add(label39);
-            groupBox5.Font = new Font("Tahoma", 9F);
-            groupBox5.ForeColor = Color.Silver;
-            groupBox5.HeaderColor = Color.Transparent;
-            groupBox5.Location = new Point(7, 17);
-            groupBox5.MinimumSize = new Size(136, 50);
-            groupBox5.Name = "groupBox5";
-            groupBox5.Padding = new Padding(5, 28, 5, 5);
-            groupBox5.Size = new Size(310, 100);
-            groupBox5.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            groupBox5.TabIndex = 53;
-            // 
-            // OS
-            // 
-            OS.BackColor = Color.Transparent;
-            OS.BorderColor = Color.Black;
-            OS.EdgeColor = Color.Transparent;
-            OS.Font = new Font("Tahoma", 11F);
-            OS.ForeColor = Color.Black;
-            OS.Location = new Point(88, 56);
-            OS.MaxLength = 6;
-            OS.Multiline = false;
-            OS.Name = "OS";
-            OS.ReadOnly = false;
-            OS.Size = new Size(136, 28);
-            OS.TabIndex = 53;
-            OS.TextAlignment = HorizontalAlignment.Left;
-            OS.UseSystemPasswordChar = false;
-            OS.Click += selectAll;
-            OS.KeyPress += txtDinamico_KeyPress;
-            OS.Leave += unlockDateandHour;
-            // 
-            // label39
-            // 
-            label39.AutoSize = true;
-            label39.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label39.ForeColor = Color.FromArgb(53, 53, 53);
-            label39.Location = new Point(43, 21);
-            label39.Name = "label39";
-            label39.Size = new Size(234, 28);
-            label39.TabIndex = 2;
-            label39.Text = "ORDEM DE SERVIÇO (OS)";
-            label39.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // groupBox2
-            // 
-            groupBox2.BackColor = Color.Transparent;
-            groupBox2.BackGColor = Color.White;
-            groupBox2.BaseColor = Color.Transparent;
-            groupBox2.BorderColorG = Color.Silver;
-            groupBox2.BorderColorH = Color.Transparent;
-            groupBox2.Controls.Add(selectmaq);
-            groupBox2.Controls.Add(label2);
-            groupBox2.Font = new Font("Tahoma", 9F);
-            groupBox2.ForeColor = Color.FromArgb(53, 53, 53);
-            groupBox2.HeaderColor = Color.Transparent;
-            groupBox2.Location = new Point(323, 16);
-            groupBox2.MinimumSize = new Size(136, 50);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Padding = new Padding(5, 28, 5, 5);
-            groupBox2.Size = new Size(290, 100);
-            groupBox2.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            groupBox2.TabIndex = 9;
-            groupBox2.SizeChanged += numericUpDown1_ValueChanged;
-            // 
-            // selectmaq
-            // 
-            selectmaq.BackColor = Color.White;
-            selectmaq.DrawMode = DrawMode.OwnerDrawFixed;
-            selectmaq.DropDownHeight = 100;
-            selectmaq.DropDownStyle = ComboBoxStyle.DropDownList;
-            selectmaq.Font = new Font("Segoe UI", 10F);
-            selectmaq.ForeColor = Color.FromArgb(142, 142, 142);
-            selectmaq.FormattingEnabled = true;
-            selectmaq.HoverSelectionColor = Color.FromArgb(241, 241, 241);
-            selectmaq.IntegralHeight = false;
-            selectmaq.ItemHeight = 16;
-            selectmaq.Items.AddRange(new object[] { "Uster", "Premier" });
-            selectmaq.Location = new Point(57, 56);
-            selectmaq.Name = "selectmaq";
-            selectmaq.Size = new Size(180, 22);
-            selectmaq.StartIndex = -1;
-            selectmaq.TabIndex = 7;
-            selectmaq.TextChanged += unlockTag;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(82, 21);
-            label2.Name = "label2";
-            label2.Size = new Size(116, 28);
-            label2.TabIndex = 2;
-            label2.Text = "MÁQUINAS";
-            // 
-            // tags
-            // 
-            tags.BackColor = Color.Transparent;
-            tags.BackGColor = Color.White;
-            tags.BaseColor = Color.Transparent;
-            tags.BorderColorG = Color.FromArgb(159, 159, 161);
-            tags.BorderColorH = Color.Transparent;
-            tags.Controls.Add(pictureBox3);
-            tags.Controls.Add(confirmar);
-            tags.Controls.Add(label3);
-            tags.Controls.Add(numEtiquetas);
-            tags.Controls.Add(pnlEtiquetas);
-            tags.Enabled = false;
-            tags.Font = new Font("Tahoma", 9F);
-            tags.ForeColor = Color.FromArgb(53, 53, 53);
-            tags.HeaderColor = Color.Transparent;
-            tags.Location = new Point(7, 190);
-            tags.MinimumSize = new Size(136, 50);
-            tags.Name = "tags";
-            tags.Padding = new Padding(5, 28, 5, 5);
-            tags.Size = new Size(618, 521);
-            tags.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            tags.TabIndex = 11;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.InitialImage = null;
-            pictureBox3.Location = new Point(293, 21);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(28, 22);
-            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox3.TabIndex = 12;
-            pictureBox3.TabStop = false;
-            // 
-            // confirmar
-            // 
-            confirmar.BackColor = Color.Transparent;
-            confirmar.BorderColor = Color.FromArgb(32, 34, 37);
-            confirmar.EnteredBorderColor = Color.FromArgb(128, 255, 255);
-            confirmar.EnteredColor = Color.FromArgb(32, 34, 37);
-            confirmar.Font = new Font("Microsoft Sans Serif", 12F);
-            confirmar.Image = null;
-            confirmar.ImageAlign = ContentAlignment.MiddleLeft;
-            confirmar.InactiveColor = Color.FromArgb(52, 131, 153);
-            confirmar.Location = new Point(7, 468);
-            confirmar.Name = "confirmar";
-            confirmar.PressedBorderColor = Color.FromArgb(128, 255, 255);
-            confirmar.PressedColor = Color.FromArgb(128, 255, 255);
-            confirmar.Size = new Size(602, 45);
-            confirmar.TabIndex = 15;
-            confirmar.Text = "CONFIRMAR  ✓";
-            confirmar.TextAlignment = StringAlignment.Center;
-            confirmar.Click += sender_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.FromArgb(64, 64, 64);
-            label3.Location = new Point(103, 22);
-            label3.Name = "label3";
-            label3.Size = new Size(192, 19);
-            label3.TabIndex = 8;
-            label3.Text = "QUANTIDADE DE ETIQUETAS:";
-            // 
-            // numEtiquetas
-            // 
-            numEtiquetas.BaseColor = Color.FromArgb(237, 237, 237);
-            numEtiquetas.ButtonColorA = Color.White;
-            numEtiquetas.ButtonColorB = Color.Black;
-            numEtiquetas.ButtonColorC = Color.Black;
-            numEtiquetas.Cursor = Cursors.Hand;
-            numEtiquetas.Font = new Font("Segoe UI", 13F);
-            numEtiquetas.ForeColor = Color.Black;
-            numEtiquetas.Location = new Point(400, 17);
-            numEtiquetas.Maximum = 30L;
-            numEtiquetas.Minimum = 0L;
-            numEtiquetas.Name = "numEtiquetas";
-            numEtiquetas.Size = new Size(75, 30);
-            numEtiquetas.TabIndex = 12;
-            numEtiquetas.Text = "foreverNumeric1";
-            numEtiquetas.Value = 0L;
-            numEtiquetas.ValueChanged += numericUpDown1_ValueChanged;
-            // 
-            // pnlEtiquetas
-            // 
-            pnlEtiquetas.BackColor = Color.Transparent;
-            pnlEtiquetas.BackGColor = Color.FromArgb(241, 241, 241);
-            pnlEtiquetas.BaseColor = Color.Transparent;
-            pnlEtiquetas.BorderColorG = Color.FromArgb(159, 159, 161);
-            pnlEtiquetas.BorderColorH = Color.Transparent;
-            pnlEtiquetas.Font = new Font("Tahoma", 9F);
-            pnlEtiquetas.ForeColor = Color.FromArgb(53, 53, 53);
-            pnlEtiquetas.HeaderColor = Color.Transparent;
-            pnlEtiquetas.Location = new Point(8, 38);
-            pnlEtiquetas.Margin = new Padding(10);
-            pnlEtiquetas.MinimumSize = new Size(136, 50);
-            pnlEtiquetas.Name = "pnlEtiquetas";
-            pnlEtiquetas.Padding = new Padding(20);
-            pnlEtiquetas.Size = new Size(603, 425);
-            pnlEtiquetas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            pnlEtiquetas.TabIndex = 10;
             // 
             // Loginacess
             // 
@@ -519,11 +280,11 @@
             Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
             Loginacess.HeaderColor = Color.Transparent;
             Loginacess.ImeMode = ImeMode.Off;
-            Loginacess.Location = new Point(-9, -12);
+            Loginacess.Location = new Point(-4, -17);
             Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
             Loginacess.Padding = new Padding(5, 28, 5, 5);
-            Loginacess.Size = new Size(1296, 732);
+            Loginacess.Size = new Size(1296, 741);
             Loginacess.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             Loginacess.TabIndex = 3;
             // 
@@ -614,6 +375,243 @@
             foreverClose1.Text = "foreverClose1";
             foreverClose1.TextColor = Color.Black;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.InitialImage = null;
+            pictureBox1.Location = new Point(7, 27);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(143, 51);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 6;
+            pictureBox1.TabStop = false;
+            // 
+            // groupBox7
+            // 
+            groupBox7.BackColor = Color.Transparent;
+            groupBox7.BackGColor = Color.FromArgb(245, 249, 252);
+            groupBox7.BaseColor = Color.Transparent;
+            groupBox7.BorderColorG = Color.Silver;
+            groupBox7.BorderColorH = Color.Transparent;
+            groupBox7.Controls.Add(groupBox5);
+            groupBox7.Controls.Add(Maquinas);
+            groupBox7.Font = new Font("Tahoma", 9F);
+            groupBox7.ForeColor = Color.White;
+            groupBox7.HeaderColor = Color.Transparent;
+            groupBox7.Location = new Point(7, 72);
+            groupBox7.MinimumSize = new Size(136, 50);
+            groupBox7.Name = "groupBox7";
+            groupBox7.Padding = new Padding(5, 28, 5, 5);
+            groupBox7.Size = new Size(618, 126);
+            groupBox7.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            groupBox7.TabIndex = 53;
+            // 
+            // groupBox5
+            // 
+            groupBox5.BackColor = Color.Transparent;
+            groupBox5.BackGColor = Color.White;
+            groupBox5.BaseColor = Color.Transparent;
+            groupBox5.BorderColorG = Color.Silver;
+            groupBox5.BorderColorH = Color.Transparent;
+            groupBox5.Controls.Add(OS);
+            groupBox5.Controls.Add(label39);
+            groupBox5.Font = new Font("Tahoma", 9F);
+            groupBox5.ForeColor = Color.Silver;
+            groupBox5.HeaderColor = Color.Transparent;
+            groupBox5.Location = new Point(7, 17);
+            groupBox5.MinimumSize = new Size(136, 50);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Padding = new Padding(5, 28, 5, 5);
+            groupBox5.Size = new Size(310, 100);
+            groupBox5.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            groupBox5.TabIndex = 53;
+            // 
+            // OS
+            // 
+            OS.BackColor = Color.Transparent;
+            OS.BorderColor = Color.Black;
+            OS.EdgeColor = Color.Transparent;
+            OS.Font = new Font("Tahoma", 11F);
+            OS.ForeColor = Color.Black;
+            OS.Location = new Point(88, 56);
+            OS.MaxLength = 6;
+            OS.Multiline = false;
+            OS.Name = "OS";
+            OS.ReadOnly = false;
+            OS.Size = new Size(136, 28);
+            OS.TabIndex = 53;
+            OS.TextAlignment = HorizontalAlignment.Left;
+            OS.UseSystemPasswordChar = false;
+            OS.TextChanged += UnlockTagGroup;
+            OS.Click += AutoSelecionarTodoTexto;
+            OS.KeyPress += FormatarTextBox;
+            OS.Leave += UnlockTagGroup;
+            // 
+            // label39
+            // 
+            label39.AutoSize = true;
+            label39.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label39.ForeColor = Color.FromArgb(53, 53, 53);
+            label39.Location = new Point(43, 21);
+            label39.Name = "label39";
+            label39.Size = new Size(234, 28);
+            label39.TabIndex = 2;
+            label39.Text = "ORDEM DE SERVIÇO (OS)";
+            label39.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // Maquinas
+            // 
+            Maquinas.BackColor = Color.Transparent;
+            Maquinas.BackGColor = Color.White;
+            Maquinas.BaseColor = Color.Transparent;
+            Maquinas.BorderColorG = Color.Silver;
+            Maquinas.BorderColorH = Color.Transparent;
+            Maquinas.Controls.Add(selectmaq);
+            Maquinas.Controls.Add(label2);
+            Maquinas.Font = new Font("Tahoma", 9F);
+            Maquinas.ForeColor = Color.FromArgb(53, 53, 53);
+            Maquinas.HeaderColor = Color.Transparent;
+            Maquinas.Location = new Point(323, 16);
+            Maquinas.MinimumSize = new Size(136, 50);
+            Maquinas.Name = "Maquinas";
+            Maquinas.Padding = new Padding(5, 28, 5, 5);
+            Maquinas.Size = new Size(290, 100);
+            Maquinas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            Maquinas.TabIndex = 9;
+            Maquinas.SizeChanged += GerarEtiquetas;
+            // 
+            // selectmaq
+            // 
+            selectmaq.BackColor = Color.White;
+            selectmaq.DrawMode = DrawMode.OwnerDrawFixed;
+            selectmaq.DropDownHeight = 100;
+            selectmaq.DropDownStyle = ComboBoxStyle.DropDownList;
+            selectmaq.Font = new Font("Segoe UI", 10F);
+            selectmaq.ForeColor = Color.FromArgb(142, 142, 142);
+            selectmaq.FormattingEnabled = true;
+            selectmaq.HoverSelectionColor = Color.FromArgb(241, 241, 241);
+            selectmaq.IntegralHeight = false;
+            selectmaq.ItemHeight = 16;
+            selectmaq.Items.AddRange(new object[] { "Uster", "Premier" });
+            selectmaq.Location = new Point(57, 56);
+            selectmaq.Name = "selectmaq";
+            selectmaq.Size = new Size(180, 22);
+            selectmaq.StartIndex = -1;
+            selectmaq.TabIndex = 7;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(82, 21);
+            label2.Name = "label2";
+            label2.Size = new Size(116, 28);
+            label2.TabIndex = 2;
+            label2.Text = "MÁQUINAS";
+            // 
+            // tags
+            // 
+            tags.BackColor = Color.Transparent;
+            tags.BackGColor = Color.White;
+            tags.BaseColor = Color.Transparent;
+            tags.BorderColorG = Color.FromArgb(159, 159, 161);
+            tags.BorderColorH = Color.Transparent;
+            tags.Controls.Add(numEtiquetas);
+            tags.Controls.Add(pictureBox3);
+            tags.Controls.Add(confirmar);
+            tags.Controls.Add(label3);
+            tags.Controls.Add(pnlEtiquetas);
+            tags.Enabled = false;
+            tags.Font = new Font("Tahoma", 9F);
+            tags.ForeColor = Color.FromArgb(53, 53, 53);
+            tags.HeaderColor = Color.Transparent;
+            tags.Location = new Point(7, 190);
+            tags.MinimumSize = new Size(136, 50);
+            tags.Name = "tags";
+            tags.Padding = new Padding(5, 28, 5, 5);
+            tags.Size = new Size(618, 521);
+            tags.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            tags.TabIndex = 11;
+            // 
+            // numEtiquetas
+            // 
+            numEtiquetas.BaseColor = Color.FromArgb(224, 224, 224);
+            numEtiquetas.ButtonColorA = Color.Silver;
+            numEtiquetas.ButtonColorB = Color.White;
+            numEtiquetas.ButtonColorC = Color.White;
+            numEtiquetas.Font = new Font("Segoe UI", 10F);
+            numEtiquetas.ForeColor = Color.FromArgb(64, 64, 64);
+            numEtiquetas.Location = new Point(392, 17);
+            numEtiquetas.Maximum = 100L;
+            numEtiquetas.Minimum = 0L;
+            numEtiquetas.Name = "numEtiquetas";
+            numEtiquetas.Size = new Size(107, 30);
+            numEtiquetas.TabIndex = 16;
+            numEtiquetas.Text = "foreverNumeric1";
+            numEtiquetas.Value = 0L;
+            numEtiquetas.ValueChanged += GerarEtiquetas;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.InitialImage = null;
+            pictureBox3.Location = new Point(293, 21);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(28, 22);
+            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox3.TabIndex = 12;
+            pictureBox3.TabStop = false;
+            // 
+            // confirmar
+            // 
+            confirmar.BackColor = Color.Transparent;
+            confirmar.BorderColor = Color.FromArgb(32, 34, 37);
+            confirmar.EnteredBorderColor = Color.FromArgb(128, 255, 255);
+            confirmar.EnteredColor = Color.FromArgb(32, 34, 37);
+            confirmar.Font = new Font("Microsoft Sans Serif", 12F);
+            confirmar.Image = null;
+            confirmar.ImageAlign = ContentAlignment.MiddleLeft;
+            confirmar.InactiveColor = Color.FromArgb(52, 131, 153);
+            confirmar.Location = new Point(7, 468);
+            confirmar.Name = "confirmar";
+            confirmar.PressedBorderColor = Color.FromArgb(128, 255, 255);
+            confirmar.PressedColor = Color.FromArgb(128, 255, 255);
+            confirmar.Size = new Size(602, 45);
+            confirmar.TabIndex = 15;
+            confirmar.Text = "CONFIRMAR  ✓";
+            confirmar.TextAlignment = StringAlignment.Center;
+            confirmar.Click += ConfirmarEnviodeEtiquetas;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.ForeColor = Color.FromArgb(64, 64, 64);
+            label3.Location = new Point(101, 22);
+            label3.Name = "label3";
+            label3.Size = new Size(192, 19);
+            label3.TabIndex = 8;
+            label3.Text = "QUANTIDADE DE ETIQUETAS:";
+            // 
+            // pnlEtiquetas
+            // 
+            pnlEtiquetas.BackColor = Color.Transparent;
+            pnlEtiquetas.BackGColor = Color.FromArgb(241, 241, 241);
+            pnlEtiquetas.BaseColor = Color.Transparent;
+            pnlEtiquetas.BorderColorG = Color.FromArgb(159, 159, 161);
+            pnlEtiquetas.BorderColorH = Color.Transparent;
+            pnlEtiquetas.Font = new Font("Tahoma", 9F);
+            pnlEtiquetas.ForeColor = Color.FromArgb(53, 53, 53);
+            pnlEtiquetas.HeaderColor = Color.Transparent;
+            pnlEtiquetas.Location = new Point(8, 38);
+            pnlEtiquetas.Margin = new Padding(10);
+            pnlEtiquetas.MinimumSize = new Size(136, 50);
+            pnlEtiquetas.Name = "pnlEtiquetas";
+            pnlEtiquetas.Padding = new Padding(20);
+            pnlEtiquetas.Size = new Size(603, 425);
+            pnlEtiquetas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            pnlEtiquetas.TabIndex = 10;
+            // 
             // ss
             // 
             ss.BackColor = Color.Transparent;
@@ -680,7 +678,7 @@
             metriLabel.Enabled = false;
             metriLabel.Location = new Point(0, 0);
             metriLabel.Name = "metriLabel";
-            metriLabel.Size = new Size(641, 690);
+            metriLabel.Size = new Size(638, 690);
             metriLabel.TabIndex = 5;
             metriLabel.TabStop = false;
             // 
@@ -829,9 +827,9 @@
             uiMin.Name = "uiMin";
             uiMin.Size = new Size(100, 22);
             uiMin.TabIndex = 0;
-            uiMin.Click += selectAll;
+            uiMin.Click += AutoSelecionarTodoTexto;
             uiMin.TextChanged += ValidarTexto_3_1;
-            uiMin.KeyPress += txtDinamico_KeyPress;
+            uiMin.KeyPress += FormatarTextBox;
             // 
             // uiMax
             // 
@@ -842,9 +840,9 @@
             uiMax.Name = "uiMax";
             uiMax.Size = new Size(100, 22);
             uiMax.TabIndex = 1;
-            uiMax.Click += selectAll;
+            uiMax.Click += AutoSelecionarTodoTexto;
             uiMax.TextChanged += ValidarTexto_3_1;
-            uiMax.KeyPress += txtDinamico_KeyPress;
+            uiMax.KeyPress += FormatarTextBox;
             // 
             // label11
             // 
@@ -889,7 +887,7 @@
             saveauto.Enable = true;
             saveauto.Font = new Font("Microsoft Sans Serif", 9F);
             saveauto.ForeColor = Color.FromArgb(116, 125, 132);
-            saveauto.Location = new Point(325, 70);
+            saveauto.Location = new Point(336, 70);
             saveauto.Name = "saveauto";
             saveauto.Size = new Size(130, 16);
             saveauto.TabIndex = 12;
@@ -927,9 +925,9 @@
             hourBox.Name = "hourBox";
             hourBox.Size = new Size(100, 22);
             hourBox.TabIndex = 51;
-            hourBox.Click += selectAll;
+            hourBox.Click += AutoSelecionarTodoTexto;
             hourBox.TextChanged += HourFormat;
-            hourBox.KeyPress += txtDinamico_KeyPress;
+            hourBox.KeyPress += FormatarTextBox;
             // 
             // DATA
             // 
@@ -941,9 +939,9 @@
             DATA.Name = "DATA";
             DATA.Size = new Size(100, 22);
             DATA.TabIndex = 21;
-            DATA.Click += selectAll;
+            DATA.Click += AutoSelecionarTodoTexto;
             DATA.TextChanged += DateFormat;
-            DATA.KeyPress += txtDinamico_KeyPress;
+            DATA.KeyPress += FormatarTextBox;
             // 
             // label12
             // 
@@ -1120,9 +1118,9 @@
             uhmlMin.Name = "uhmlMin";
             uhmlMin.Size = new Size(100, 22);
             uhmlMin.TabIndex = 0;
-            uhmlMin.Click += selectAll;
+            uhmlMin.Click += AutoSelecionarTodoTexto;
             uhmlMin.TextChanged += ValidarTexto_4_1;
-            uhmlMin.KeyPress += txtDinamico_KeyPress;
+            uhmlMin.KeyPress += FormatarTextBox;
             // 
             // uhmlMax
             // 
@@ -1133,9 +1131,9 @@
             uhmlMax.Name = "uhmlMax";
             uhmlMax.Size = new Size(100, 22);
             uhmlMax.TabIndex = 1;
-            uhmlMax.Click += selectAll;
+            uhmlMax.Click += AutoSelecionarTodoTexto;
             uhmlMax.TextChanged += ValidarTexto_4_1;
-            uhmlMax.KeyPress += txtDinamico_KeyPress;
+            uhmlMax.KeyPress += FormatarTextBox;
             // 
             // label5
             // 
@@ -1261,8 +1259,8 @@
             areaMin.Name = "areaMin";
             areaMin.Size = new Size(100, 22);
             areaMin.TabIndex = 0;
-            areaMin.Click += selectAll;
-            areaMin.KeyPress += txtDinamico_KeyPress;
+            areaMin.Click += AutoSelecionarTodoTexto;
+            areaMin.KeyPress += FormatarTextBox;
             // 
             // areaMax
             // 
@@ -1273,8 +1271,8 @@
             areaMax.Name = "areaMax";
             areaMax.Size = new Size(100, 22);
             areaMax.TabIndex = 1;
-            areaMax.Click += selectAll;
-            areaMax.KeyPress += txtDinamico_KeyPress;
+            areaMax.Click += AutoSelecionarTodoTexto;
+            areaMax.KeyPress += FormatarTextBox;
             // 
             // label32
             // 
@@ -1400,9 +1398,9 @@
             micMin.Name = "micMin";
             micMin.Size = new Size(100, 22);
             micMin.TabIndex = 0;
-            micMin.Click += selectAll;
+            micMin.Click += AutoSelecionarTodoTexto;
             micMin.TextChanged += ValidarTexto_3_2;
-            micMin.KeyPress += txtDinamico_KeyPress;
+            micMin.KeyPress += FormatarTextBox;
             // 
             // micMax
             // 
@@ -1413,9 +1411,9 @@
             micMax.Name = "micMax";
             micMax.Size = new Size(100, 22);
             micMax.TabIndex = 1;
-            micMax.Click += selectAll;
+            micMax.Click += AutoSelecionarTodoTexto;
             micMax.TextChanged += ValidarTexto_3_2;
-            micMax.KeyPress += txtDinamico_KeyPress;
+            micMax.KeyPress += FormatarTextBox;
             // 
             // label20
             // 
@@ -1541,8 +1539,8 @@
             bMin.Name = "bMin";
             bMin.Size = new Size(100, 22);
             bMin.TabIndex = 0;
-            bMin.Click += selectAll;
-            bMin.KeyPress += txtDinamico_KeyPress;
+            bMin.Click += AutoSelecionarTodoTexto;
+            bMin.KeyPress += FormatarTextBox;
             bMin.Validated += ValidarTexto_2_1;
             // 
             // bMax
@@ -1554,8 +1552,8 @@
             bMax.Name = "bMax";
             bMax.Size = new Size(100, 22);
             bMax.TabIndex = 1;
-            bMax.Click += selectAll;
-            bMax.KeyPress += txtDinamico_KeyPress;
+            bMax.Click += AutoSelecionarTodoTexto;
+            bMax.KeyPress += FormatarTextBox;
             bMax.Validated += ValidarTexto_2_1;
             // 
             // label26
@@ -1682,9 +1680,9 @@
             rdMin.Name = "rdMin";
             rdMin.Size = new Size(100, 22);
             rdMin.TabIndex = 0;
-            rdMin.Click += selectAll;
+            rdMin.Click += AutoSelecionarTodoTexto;
             rdMin.TextChanged += ValidarTexto_3_1;
-            rdMin.KeyPress += txtDinamico_KeyPress;
+            rdMin.KeyPress += FormatarTextBox;
             // 
             // rdMax
             // 
@@ -1695,9 +1693,9 @@
             rdMax.Name = "rdMax";
             rdMax.Size = new Size(100, 22);
             rdMax.TabIndex = 1;
-            rdMax.Click += selectAll;
+            rdMax.Click += AutoSelecionarTodoTexto;
             rdMax.TextChanged += ValidarTexto_3_1;
-            rdMax.KeyPress += txtDinamico_KeyPress;
+            rdMax.KeyPress += FormatarTextBox;
             // 
             // label23
             // 
@@ -1803,9 +1801,9 @@
             strMin.Name = "strMin";
             strMin.Size = new Size(100, 22);
             strMin.TabIndex = 0;
-            strMin.Click += selectAll;
+            strMin.Click += AutoSelecionarTodoTexto;
             strMin.TextChanged += ValidarTexto_3_1;
-            strMin.KeyPress += txtDinamico_KeyPress;
+            strMin.KeyPress += FormatarTextBox;
             // 
             // label15
             // 
@@ -1836,9 +1834,9 @@
             strMax.Name = "strMax";
             strMax.Size = new Size(100, 22);
             strMax.TabIndex = 1;
-            strMax.Click += selectAll;
+            strMax.Click += AutoSelecionarTodoTexto;
             strMax.TextChanged += ValidarTexto_3_1;
-            strMax.KeyPress += txtDinamico_KeyPress;
+            strMax.KeyPress += FormatarTextBox;
             // 
             // label17
             // 
@@ -1867,18 +1865,18 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             form.ResumeLayout(false);
+            Loginacess.ResumeLayout(false);
+            groupBox6.ResumeLayout(false);
+            groupBox6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox7.ResumeLayout(false);
             groupBox5.ResumeLayout(false);
             groupBox5.PerformLayout();
-            groupBox2.ResumeLayout(false);
-            groupBox2.PerformLayout();
+            Maquinas.ResumeLayout(false);
+            Maquinas.PerformLayout();
             tags.ResumeLayout(false);
             tags.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            Loginacess.ResumeLayout(false);
-            groupBox6.ResumeLayout(false);
-            groupBox6.PerformLayout();
             ss.ResumeLayout(false);
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
@@ -1924,30 +1922,32 @@
         private PictureBox pictureBox2;
         private PictureBox pictureBox4;
         private Label label56;
-        private Panel panel2;
         private MaterialSkin.Controls.MaterialButton btnGerarArquivo;
-        private MaterialSkin.Controls.MaterialButton sender;
-        private ReaLTaiizor.Controls.DungeonRichTextBox dungeonRichTextBox1;
-        private ReaLTaiizor.Controls.NightTextBox nightTextBox1;
-        private ReaLTaiizor.Controls.SkyTextBox skyTextBox1;
         private ReaLTaiizor.Forms.AirForm form;
+        private PictureBox pictureBox1;
+        private ReaLTaiizor.Controls.GroupBox tags;
+        private PictureBox pictureBox3;
+        private ReaLTaiizor.Controls.Button confirmar;
+        private Label label3;
+        private ReaLTaiizor.Controls.GroupBox pnlEtiquetas;
+        private ReaLTaiizor.Controls.GroupBox ss;
+        private ReaLTaiizor.Controls.GroupBox groupBox4;
+        private Label label6;
+        private ReaLTaiizor.Controls.GroupBox groupBox7;
+        private ReaLTaiizor.Controls.GroupBox groupBox5;
+        private ReaLTaiizor.Controls.DungeonTextBox OS;
+        private Label label39;
+        private ReaLTaiizor.Controls.GroupBox Maquinas;
+        private ReaLTaiizor.Controls.ComboBoxEdit selectmaq;
+        private Label label2;
+        private ReaLTaiizor.Controls.ForeverNumeric numEtiquetas;
+        private GroupBox metriLabel;
         private ReaLTaiizor.Controls.GroupBox Loginacess;
         private ReaLTaiizor.Controls.GroupBox groupBox6;
         private ReaLTaiizor.Controls.Button button2;
         private Label label14;
         private ReaLTaiizor.Controls.DungeonTextBox password;
         private ReaLTaiizor.Controls.ForeverClose foreverClose1;
-        private PictureBox pictureBox1;
-        private ReaLTaiizor.Controls.GroupBox tags;
-        private PictureBox pictureBox3;
-        private ReaLTaiizor.Controls.Button confirmar;
-        private Label label3;
-        private ReaLTaiizor.Controls.ForeverNumeric numEtiquetas;
-        private ReaLTaiizor.Controls.GroupBox pnlEtiquetas;
-        private ReaLTaiizor.Controls.GroupBox ss;
-        private ReaLTaiizor.Controls.GroupBox groupBox4;
-        private Label label6;
-        private GroupBox metriLabel;
         private ReaLTaiizor.Controls.GroupBox groupBox8;
         private Label label13;
         private ReaLTaiizor.Controls.CyberGroupBox cyberGroupBox2;
@@ -2029,12 +2029,5 @@
         private Label label16;
         private TextBox strMax;
         private Label label17;
-        private ReaLTaiizor.Controls.GroupBox groupBox7;
-        private ReaLTaiizor.Controls.GroupBox groupBox5;
-        private ReaLTaiizor.Controls.DungeonTextBox OS;
-        private Label label39;
-        private ReaLTaiizor.Controls.GroupBox groupBox2;
-        private ReaLTaiizor.Controls.ComboBoxEdit selectmaq;
-        private Label label2;
     }
 }
