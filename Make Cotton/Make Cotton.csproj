@@ -7,7 +7,14 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+
+	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	  <ApplicationIcon>cotton (4).ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="cotton (4).ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Bunifu.UI.WinForms" Version="9.1.0" />
