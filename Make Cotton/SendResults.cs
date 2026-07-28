@@ -84,10 +84,19 @@ namespace Make_Cotton
 
                 string datee = form.DATA.Text;
                 string os = form.OS.Text;
+                int minutes = 0;
 
                 //Generate a median minutes 
                 string hour = form.hourBox.Text;
-                int minutes = int.Parse(hour.Substring(3));
+                try
+                {
+                minutes = int.Parse(hour.Substring(3));
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Insira uma data válida!");
+                    break;
+                }
                 int genMinutes = random.Next((minutes / 2), minutes);
                 hour = $"{hour.Substring(0, 2)}:{genMinutes}";
                 //--------------------------------------------------
@@ -177,7 +186,6 @@ namespace Make_Cotton
                             File.WriteAllText(caminho, resultadosUster[i], new System.Text.UTF8Encoding(false));
 
                             MessageBox.Show($"[USTER] | Arquivo Salvo!");
-                            break;
                         }
                         else
                         {
