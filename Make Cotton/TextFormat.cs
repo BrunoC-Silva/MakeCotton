@@ -3,8 +3,10 @@ using System.Windows.Forms;
 
 namespace Make_Cotton
 {
-    internal class TextFormat
+
+    internal static class TextFormat
     {
+
         public static string MaxDefLength(string text, double textlen, double maxLen, int whatMethod)
         {
             double middle = Math.Round(textlen / 2);
@@ -72,10 +74,9 @@ namespace Make_Cotton
                     {
                         textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}:{textbox.Text.Substring(mid / 2)}";
 
-                        // Opcional: Se precisar desbloquear o botão, chame a partir da janela pai
                         if (textbox.FindForm() is Form1 formPrincipal)
                         {
-                            formPrincipal.UnlockFinishButton();
+                            formPrincipal.Finish.Enabled = true;
                         }
                     }
                 }
@@ -86,7 +87,7 @@ namespace Make_Cotton
             }
         }
 
-        public string FormatDate(string dia, string mes)
+        public static string FormatDate(string dia, string mes)
         {
             int.TryParse(dia, out int intDia);
             int.TryParse(mes, out int intMes);
@@ -98,12 +99,7 @@ namespace Make_Cotton
             }
             catch
             {
-                MessageBox.Show(
-                   "[ERROR 1005] DATA INVÁLIDA!",
-                   "Atenção - Make Cotton",
-                   MessageBoxButtons.OK,
-                   MessageBoxIcon.Warning
-                );
+                Warning.Error1005();
                 date = DateTime.Today;
             }
 
@@ -129,7 +125,7 @@ namespace Make_Cotton
             }
         }
 
-        public void DateVerification(object sender, EventArgs e)
+        public static void DateVerification(object sender, EventArgs e)
         {
             if (sender is TextBox textbox)
             {

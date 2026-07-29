@@ -8,14 +8,10 @@ namespace Make_Cotton
     public partial class Form1 : Form
     {
         #region Variaveis e Instancias
-        MathHVI mathHVI = new MathHVI();
-        TextFormat formatText = new TextFormat();
         SendResults sendResults = new SendResults();
-        Warning warn = new Warning();
         private Random random = new Random();
-
         public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
-        private Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
+        public Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
         public int maquinaSelecionada = 1;
         private int quantidadeDeEtiquetas = 0;
         #endregion
@@ -24,9 +20,17 @@ namespace Make_Cotton
         {
 
             Clipboard.Clear();
-            AddClipboardFormatListener(this.Handle); // Registra na hora que o Form cria
+            AddClipboardFormatListener(this.Handle);
             InitializeComponent();
-            duvidaAuto.Click += warn.duvidaAuto;
+            LoginScreen.Loginscreen(this);
+
+            //Events
+            selectmaq.Click += LockAndUnlockMethods.SelectMaqCLick;
+            OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
+            loginButton.Click += LoginScreen.UserLogin;
+            duvidaAuto.Click += Warning.duvidaAuto;
+
+            //Validated
             micMin.Validated += TextFormat.ValidarTexto_3_2;
             micMax.Validated += TextFormat.ValidarTexto_3_2;
             uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
@@ -41,8 +45,6 @@ namespace Make_Cotton
             rdMax.Validated += TextFormat.ValidarTexto_3_1;
             DATA.Validated += TextFormat.DateFormat;
             hourBox.Validated += TextFormat.HourFormat;
-
-
         }
         #region COPY LOGIC
 
@@ -71,72 +73,7 @@ namespace Make_Cotton
             }
         }
         #endregion
-        private void UserLogin(object sender, EventArgs e)
-        {
-            if (password.Text == "myuseradminpassword")
-            {
-                Loginacess.Visible = false;
-                Loginacess.Enabled = false;
-                Loginacess.Dispose();
-            }
-        }
-        public void ArmazenarDados()
-        {
-            string numeroOS = OS.Text;
-            int numeroEtiquetas = minhasetiquetas.Count;
-            if (dadosArmazenados.ContainsKey(numeroOS))
-            {
-                int dadoAnterior = dadosArmazenados[numeroOS];
-                MessageBox.Show($"[ATENÇÃO] A OS {numeroOS} JÁ FOI MODIFICADA: {dadosArmazenados[numeroOS]} VEZES.");
-                dadoAnterior += numeroEtiquetas;
-                dadosArmazenados.Remove(numeroOS);
-                dadosArmazenados.Add(numeroOS, dadoAnterior);
-            }
-            else
-            {
-                dadosArmazenados.Add(numeroOS, numeroEtiquetas);
-            }
-
-        }
-        #region UNLOCK REGION
-
-        public void LockAll()
-        {
-            TagsGroupBox.Enabled = false;
-            metriLabel.Enabled = false;
-            insertBox.Enabled = false;
-            saveauto.Checked = false;
-        }
-
-        public void OSUnlockMachines(object sender, EventArgs e)
-        {
-            if (OS.Text.Length == 6)
-            {
-                maquinasGroupBox.Enabled = true;
-            }
-        }
-
-        private void SelectMaqCLick(object sender, EventArgs e)
-        {
-            MachineUnlockInsertandTagGroup();
-        }
-
-        public void MachineUnlockInsertandTagGroup()
-        {
-            insertBox.Enabled = true;
-            TagsGroupBox.Enabled = true;
-        }
-
-        public void ConfirmUnlockMetriLabel()
-        {
-            metriLabel.Enabled = true;
-        }
-
-        public void UnlockFinishButton()
-        {
-            Finish.Enabled = true;
-        }
-        #endregion
+        
         public void FormatarTextBox(object? sender, KeyPressEventArgs e)
         {
             if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)8)
@@ -161,8 +98,6 @@ namespace Make_Cotton
         /// 
         private void GerarEtiquetas(object sender, EventArgs e)
         {
-            autoInsert.Enabled = false;
-
             int quantidade = (int)numEtiquetas.Value;
 
             if (sender is HopeNumeric numeric)
@@ -213,7 +148,7 @@ namespace Make_Cotton
 
             for (int i = 0; i < HistoricoCopias.Count; i++)
             {
-                if (HistoricoCopias[i].Length > 15)
+                if (HistoricoCopias[i].Length > 20)
                 {
                     DungeonTextBox novotxtcustom = new DungeonTextBox();
                     novotxtcustom.Name = "txtDinamico_" + i;
@@ -261,13 +196,9 @@ namespace Make_Cotton
                     {
                         pnlEtiquetas.Controls[i].BackColor = Color.Red;
                         pnlEtiquetas.Controls[i].ForeColor = Color.Green;
-                        MessageBox.Show(
-                        this,
-                        "[ERROR 1003] Etiqueta duplicada IDENTIFICADA!",
-                        "Atenção - Make Cotton",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning
-                        );
+
+                        Warning.Error1003();
+
                         duplicadoEncontrado = true;
                     }
                 }
@@ -294,18 +225,12 @@ namespace Make_Cotton
             }
             if (minhasetiquetas.Count < 1 || vazio == true)
             {
-                MessageBox.Show(
-                this,
-                "[ERROR 1002] O Valor da etiqueta não pode ser NULO!",
-                "Atenção - Make Cotton",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning
-                );
+                Warning.Error1002();
             }
             else
             {
                 MessageBox.Show(this, $"Quantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]");
-                ConfirmUnlockMetriLabel();
+                LockAndUnlockMethods.ConfirmUnlockMetriLabel(this);
                 maquinaSelecionada = SaveAutoMaquinas(selectmaq.Text);
                 saveChecked();
             }
@@ -357,6 +282,28 @@ namespace Make_Cotton
             numEtiquetas.Enabled = true;
 
         }
+        private void ResetButtonClick(object sender, EventArgs e)
+        {
+            Clipboard.Clear();
+            HistoricoCopias.Clear();
+            minhasetiquetas.Clear();
+            pnlEtiquetas.Controls.Clear();
+
+            quantidadeDeEtiquetas = 0;
+            numEtiquetas.Text = "";
+            OS.Text = "";
+            numEtiquetas.Value = 0;
+
+            maquinaSelecionada = 0;
+
+            selectmaq.SelectedIndex = -1;
+            selectmaq.SelectedValue = -1;
+
+            MessageBox.Show("Dados resetados.");
+
+            numEtiquetas.Enabled = true;
+            autoInsert.Enabled = true;
+        }
         #endregion
         //----------------------------END FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
         #region LIMPEZA LÓGICA
@@ -364,27 +311,33 @@ namespace Make_Cotton
         {
             minhasetiquetas.Clear();
             pnlEtiquetas.Controls.Clear();
+            HistoricoCopias.Clear();
             quantidadeDeEtiquetas = 0;
             numEtiquetas.Text = "";
             numEtiquetas.Value = 0;
             saveauto.Checked = false;
             maquinaSelecionada = 0;
         }
-
+        
         public void Clean_Click(object sender, EventArgs e)
         {
-            LockAll();
+
+            autoInsert.Enabled = true;
+            numEtiquetas.Enabled = true;
+
             minhasetiquetas.Clear();
             pnlEtiquetas.Controls.Clear();
             HistoricoCopias.Clear();
-            quantidadeDeEtiquetas = 0;
+
             numEtiquetas.Text = "";
+            quantidadeDeEtiquetas = 0;
             numEtiquetas.Value = 0;
             maquinaSelecionada = 0;
 
             OS.Text = "";
             DATA.Text = "";
             hourBox.Text = "";
+
             selectmaq.SelectedIndex = -1;
             selectmaq.SelectedValue = -1;
 
@@ -404,6 +357,7 @@ namespace Make_Cotton
                     }
                 }
             }
+            LockAndUnlockMethods.LockAll(this);
         }
 
         #endregion

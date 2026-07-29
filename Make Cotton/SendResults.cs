@@ -12,9 +12,8 @@ namespace Make_Cotton
     
     internal class SendResults
     {
-        MathHVI mathHVI = new MathHVI();
+ 
         Random random = new Random();
-        TextFormat formatText = new TextFormat();
         public void btnGerarArquivo_Click(Form1 form)
         {
             List<string> resultadosPremier = new List<string>();
@@ -26,23 +25,23 @@ namespace Make_Cotton
             {
                 #region REGIAO DE FORMATAÇÃO E OBTENÇÃO DE MÉDIA DOS PARAMETROS
                 //Generic forms
-                double uhml = mathHVI.obterMedia(form.uhmlMin.Text, form.uhmlMax.Text);
-                double ui = mathHVI.obterMedia(form.uiMin.Text, form.uiMax.Text);
-                double str = mathHVI.obterMedia(form.strMin.Text, form.strMax.Text);
-                double mic = mathHVI.obterMedia(form.micMin.Text, form.micMax.Text);
-                double rd = mathHVI.obterMedia(form.rdMin.Text, form.rdMax.Text);
-                double b = mathHVI.obterMedia(form.bMin.Text, form.bMax.Text);
-                double area = mathHVI.obterMedia(form.areaMin.Text, form.areaMax.Text);
+                double uhml = MathHVI.obterMedia(form.uhmlMin.Text, form.uhmlMax.Text);
+                double ui = MathHVI.obterMedia(form.uiMin.Text, form.uiMax.Text);
+                double str = MathHVI.obterMedia(form.strMin.Text, form.strMax.Text);
+                double mic = MathHVI.obterMedia(form.micMin.Text, form.micMax.Text);
+                double rd = MathHVI.obterMedia(form.rdMin.Text, form.rdMax.Text);
+                double b = MathHVI.obterMedia(form.bMin.Text, form.bMax.Text);
+                double area = MathHVI.obterMedia(form.areaMin.Text, form.areaMax.Text);
 
                 //Specific forms
-                double ml = mathHVI.gerarMedia(28.0, 30.0);
-                double elg = mathHVI.gerarMedia(6.3, 6.7);
-                double count = mathHVI.gerarMedia(10, 40);
-                double mr = mathHVI.gerarMedia(20, 80);
-                double cg = mathHVI.ObterColorGrade(rd, b);
-                double sfi = mathHVI.sfiCalculate(ui);
-                double mat = mathHVI.matCalculate(mic);
-                double leftgrade = mathHVI.obterLeafGrade(area);
+                double ml = MathHVI.gerarMedia(28.0, 30.0);
+                double elg = MathHVI.gerarMedia(6.3, 6.7);
+                double count = MathHVI.gerarMedia(10, 40);
+                double mr = MathHVI.gerarMedia(20, 80);
+                double cg = MathHVI.ObterColorGrade(rd, b);
+                double sfi = MathHVI.sfiCalculate(ui);
+                double mat = MathHVI.matCalculate(mic);
+                double leftgrade = MathHVI.obterLeafGrade(area);
 
                 //formated strings
                 string cguster = $"{cg}-{random.Next(1, 2)}";
@@ -105,7 +104,7 @@ namespace Make_Cotton
                 string newDate = datee.Replace("/", "");
                 string day = newDate.Substring(0, 2);
                 string mounth = newDate.Substring(2);
-                string toShowFormatDate = formatText.FormatDate(day, mounth);
+                string toShowFormatDate = TextFormat.FormatDate(day, mounth);
                 //--------------------------------------------------
 
                 string resultUster = $"HVI1000@@05@Line{form.maquinaSelecionada}\t@{toShowFormatDate}@{hour}@{i + 1}@" + Environment.NewLine +
@@ -210,7 +209,7 @@ namespace Make_Cotton
                     {
                         if (i == 0)
                         {
-                            MessageBox.Show("Caminho Inválido! Selecioone manualmente o destino.");
+                            MessageBox.Show("Caminho Inválido! Selecione manualmente o destino.");
                         }
                         using (SaveFileDialog dialog = new SaveFileDialog())
                         {
@@ -235,9 +234,9 @@ namespace Make_Cotton
 
             //-----------------END USTER---------------------------------------------------------------------
 
-            form.ArmazenarDados();
+            HistoricoDeOs.ArmazenarDados(form);
             form.Clean_Finish();
-            form.LockAll();
+            LockAndUnlockMethods.LockAll(form);
         }
 
     }

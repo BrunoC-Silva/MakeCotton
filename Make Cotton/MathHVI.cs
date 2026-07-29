@@ -2,14 +2,14 @@
 
 namespace Make_Cotton
 {
-    internal class MathHVI
+        internal static class MathHVI
     {
-        private readonly Random _random = new Random();
+        private static readonly Random _random = Random.Shared;
 
         #region REGIAO DE CALCULOS PARA MÉTRICAS DO ALGODÃO
 
         // MATH BEHIND MAT
-        public double matCalculate(double mic)
+        public static double matCalculate(double mic)
         {
             return mic switch
             {
@@ -22,13 +22,13 @@ namespace Make_Cotton
         }
 
         // MATH BEHIND SFI
-        public double sfiCalculate(double ui)
+        public static double sfiCalculate(double ui)
         {
             return 50.5 - (0.5 * ui);
         }
 
         // MATH BEHIND LEAF (LEAF GRADE)
-        public double obterLeafGrade(double area)
+        public static double obterLeafGrade(double area)
         {
             return area switch
             {
@@ -44,7 +44,7 @@ namespace Make_Cotton
         }
 
         // MATH BEHIND CG (COLOR GRADE)
-        public double ObterColorGrade(double rd, double b)
+        public static double ObterColorGrade(double rd, double b)
         {
             return (rd, b) switch
             {
@@ -73,13 +73,13 @@ namespace Make_Cotton
         }
 
         // Gera um número aleatório no intervalo
-        public double gerarMedia(double min, double max)
+        public static double gerarMedia(double min, double max)
         {
             return _random.NextDouble() * (max - min) + min;
         }
 
         // Converte os textos e obtém o valor aleatório
-        public double obterMedia(string minText, string maxText)
+        public static double obterMedia(string minText, string maxText)
         {
             double.TryParse(minText, out double min);
             double.TryParse(maxText, out double max);
