@@ -37,6 +37,7 @@
             label37 = new Label();
             btnGerarArquivo = new MaterialSkin.Controls.MaterialButton();
             form = new ReaLTaiizor.Forms.AirForm();
+            foreverMaximize2 = new ReaLTaiizor.Controls.ForeverMaximize();
             insertBox = new ReaLTaiizor.Controls.GroupBox();
             autoInsert = new Button();
             duvidaAuto = new Button();
@@ -59,6 +60,7 @@
             label6 = new Label();
             metriLabel = new GroupBox();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
+            foreverMaximize1 = new ReaLTaiizor.Controls.ForeverMaximize();
             groupBox6 = new ReaLTaiizor.Controls.GroupBox();
             loginButton = new ReaLTaiizor.Controls.Button();
             label14 = new Label();
@@ -145,6 +147,7 @@
             label16 = new Label();
             strMax = new TextBox();
             label17 = new Label();
+            splitContainer1 = new SplitContainer();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             form.SuspendLayout();
@@ -183,6 +186,10 @@
             cyberGroupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox15).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
+            splitContainer1.Panel1.SuspendLayout();
+            splitContainer1.Panel2.SuspendLayout();
+            splitContainer1.SuspendLayout();
             SuspendLayout();
             // 
             // label56
@@ -249,11 +256,10 @@
             // 
             form.BackColor = Color.FromArgb(230, 243, 251);
             form.BorderStyle = FormBorderStyle.None;
-            form.Controls.Add(Loginacess);
+            form.Controls.Add(foreverMaximize2);
             form.Controls.Add(insertBox);
             form.Controls.Add(groupBox7);
             form.Controls.Add(TagsGroupBox);
-            form.Controls.Add(ss);
             form.Customization = "AAAA/1paWv9ycnL/";
             form.Dock = DockStyle.Fill;
             form.Font = new Font("Segoe UI", 9F);
@@ -264,13 +270,29 @@
             form.Name = "form";
             form.NoRounding = false;
             form.Sizable = false;
-            form.Size = new Size(1280, 720);
+            form.Size = new Size(600, 720);
             form.SmartBounds = true;
             form.StartPosition = FormStartPosition.WindowsDefaultLocation;
             form.TabIndex = 0;
             form.Text = "Make Cotton";
             form.TransparencyKey = Color.Fuchsia;
             form.Transparent = false;
+            // 
+            // foreverMaximize2
+            // 
+            foreverMaximize2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreverMaximize2.BackColor = Color.White;
+            foreverMaximize2.BaseColor = Color.FromArgb(45, 47, 49);
+            foreverMaximize2.DefaultLocation = true;
+            foreverMaximize2.DownColor = Color.FromArgb(30, 0, 0, 0);
+            foreverMaximize2.Font = new Font("Marlett", 12F);
+            foreverMaximize2.Location = new Point(546, 16);
+            foreverMaximize2.Name = "foreverMaximize2";
+            foreverMaximize2.OverColor = Color.FromArgb(30, 255, 255, 255);
+            foreverMaximize2.Size = new Size(18, 18);
+            foreverMaximize2.TabIndex = 54;
+            foreverMaximize2.Text = "foreverMaximize2";
+            foreverMaximize2.TextColor = Color.FromArgb(243, 243, 243);
             // 
             // insertBox
             // 
@@ -562,6 +584,7 @@
             // 
             // ss
             // 
+            ss.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             ss.BackColor = Color.Transparent;
             ss.BackGColor = Color.FromArgb(243, 243, 245);
             ss.BaseColor = Color.Transparent;
@@ -572,7 +595,7 @@
             ss.Font = new Font("Tahoma", 9F);
             ss.ForeColor = Color.FromArgb(53, 53, 53);
             ss.HeaderColor = Color.Transparent;
-            ss.Location = new Point(630, 21);
+            ss.Location = new Point(27, 12);
             ss.MinimumSize = new Size(136, 50);
             ss.Name = "ss";
             ss.Padding = new Padding(5, 28, 5, 5);
@@ -614,6 +637,7 @@
             // metriLabel
             // 
             metriLabel.BackColor = Color.FromArgb(245, 249, 252);
+            metriLabel.Controls.Add(Loginacess);
             metriLabel.Controls.Add(groupBox8);
             metriLabel.Controls.Add(cyberGroupBox2);
             metriLabel.Controls.Add(groupBox1);
@@ -632,11 +656,13 @@
             // 
             // Loginacess
             // 
+            Loginacess.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Loginacess.BackColor = Color.Transparent;
             Loginacess.BackGColor = Color.FromArgb(198, 216, 226);
             Loginacess.BaseColor = Color.Transparent;
             Loginacess.BorderColorG = Color.FromArgb(159, 159, 161);
             Loginacess.BorderColorH = Color.Transparent;
+            Loginacess.Controls.Add(foreverMaximize1);
             Loginacess.Controls.Add(groupBox6);
             Loginacess.Controls.Add(foreverClose1);
             Loginacess.Enabled = false;
@@ -644,7 +670,7 @@
             Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
             Loginacess.HeaderColor = Color.Transparent;
             Loginacess.ImeMode = ImeMode.Off;
-            Loginacess.Location = new Point(-9, -13);
+            Loginacess.Location = new Point(638, 397);
             Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
             Loginacess.Padding = new Padding(5, 28, 5, 5);
@@ -653,8 +679,25 @@
             Loginacess.TabIndex = 3;
             Loginacess.Visible = false;
             // 
+            // foreverMaximize1
+            // 
+            foreverMaximize1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreverMaximize1.BackColor = Color.White;
+            foreverMaximize1.BaseColor = Color.FromArgb(45, 47, 49);
+            foreverMaximize1.DefaultLocation = true;
+            foreverMaximize1.DownColor = Color.FromArgb(30, 0, 0, 0);
+            foreverMaximize1.Font = new Font("Marlett", 12F);
+            foreverMaximize1.Location = new Point(1242, 16);
+            foreverMaximize1.Name = "foreverMaximize1";
+            foreverMaximize1.OverColor = Color.FromArgb(30, 255, 255, 255);
+            foreverMaximize1.Size = new Size(18, 18);
+            foreverMaximize1.TabIndex = 5;
+            foreverMaximize1.Text = "foreverMaximize1";
+            foreverMaximize1.TextColor = Color.FromArgb(243, 243, 243);
+            // 
             // groupBox6
             // 
+            groupBox6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox6.BackColor = Color.Transparent;
             groupBox6.BackGColor = Color.FromArgb(231, 240, 245);
             groupBox6.BaseColor = Color.Transparent;
@@ -676,6 +719,7 @@
             // 
             // loginButton
             // 
+            loginButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             loginButton.BackColor = Color.FromArgb(12, 46, 65);
             loginButton.BorderColor = Color.FromArgb(32, 34, 37);
             loginButton.EnteredBorderColor = Color.FromArgb(165, 37, 37);
@@ -695,6 +739,7 @@
             // 
             // label14
             // 
+            label14.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label14.AutoSize = true;
             label14.BackColor = Color.Transparent;
             label14.Font = new Font("Segoe UI", 40F);
@@ -707,6 +752,7 @@
             // 
             // password
             // 
+            password.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             password.BackColor = Color.Transparent;
             password.BorderColor = Color.FromArgb(180, 180, 180);
             password.EdgeColor = Color.Transparent;
@@ -1888,16 +1934,33 @@
             label17.TabIndex = 14;
             label17.Text = "MIN:";
             // 
+            // splitContainer1
+            // 
+            splitContainer1.Dock = DockStyle.Fill;
+            splitContainer1.Location = new Point(0, 0);
+            splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel1
+            // 
+            splitContainer1.Panel1.BackColor = Color.FromArgb(230, 243, 251);
+            splitContainer1.Panel1.Controls.Add(form);
+            // 
+            // splitContainer1.Panel2
+            // 
+            splitContainer1.Panel2.Controls.Add(ss);
+            splitContainer1.Size = new Size(1280, 720);
+            splitContainer1.SplitterDistance = 600;
+            splitContainer1.TabIndex = 54;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(230, 243, 251);
             ClientSize = new Size(1280, 720);
-            Controls.Add(form);
+            Controls.Add(splitContainer1);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            MaximizeBox = false;
             MinimumSize = new Size(112, 35);
             Name = "Form1";
             Text = "1";
@@ -1954,6 +2017,10 @@
             cyberGroupBox4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox15).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
+            splitContainer1.Panel1.ResumeLayout(false);
+            splitContainer1.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
+            splitContainer1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -2073,5 +2140,8 @@
         public Button autoInsert;
         public ReaLTaiizor.Controls.Button RESET;
         public ReaLTaiizor.Controls.CheckBox saveauto;
+        private ReaLTaiizor.Controls.ForeverMaximize foreverMaximize1;
+        private ReaLTaiizor.Controls.ForeverMaximize foreverMaximize2;
+        private SplitContainer splitContainer1;
     }
 }

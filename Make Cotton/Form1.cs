@@ -1,6 +1,7 @@
 using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Make_Cotton
@@ -64,7 +65,7 @@ namespace Make_Cotton
                 {
                     string txt = Clipboard.GetText();
 
-                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt))
+                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter))
                     {
                         HistoricoCopias.Add(txt);
                     }
@@ -74,11 +75,16 @@ namespace Make_Cotton
         }
         #endregion
         
-        public void FormatarTextBox(object? sender, KeyPressEventArgs e)
+        private void FormatarTextBox(object sender, EventArgs e)
         {
-            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)8)
+            if (sender is Control control)
             {
-                e.Handled = true;
+                string textoLimpo = Regex.Replace(control.Text, @"[^0-9.]", "");
+
+                if (control.Text != textoLimpo)
+                {
+                    control.Text = textoLimpo;
+                }
             }
 
         }
@@ -116,7 +122,7 @@ namespace Make_Cotton
                 novotxtcustom.Width = 180;
                 novotxtcustom.Height = 25;
                 novotxtcustom.Leave += VerificarTagsDuplicada;
-
+                novotxtcustom.TextChanged += FormatarTextBox;
                 posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
                 posicaoTop = (minhasetiquetas.Count / 3) * 35;
 
