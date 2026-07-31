@@ -19,7 +19,6 @@ namespace Make_Cotton
 
         public Form1()
         {
-
             Clipboard.Clear();
             AddClipboardFormatListener(this.Handle);
             InitializeComponent();
@@ -47,6 +46,7 @@ namespace Make_Cotton
             DATA.Validated += TextFormat.DateFormat;
             hourBox.Validated += TextFormat.HourFormat;
         }
+
         #region COPY LOGIC
 
         [DllImport("user32.dll")]
@@ -74,7 +74,7 @@ namespace Make_Cotton
             }
         }
         #endregion
-        
+
         private void FormatarTextBox(object sender, EventArgs e)
         {
             if (sender is Control control)
@@ -324,7 +324,7 @@ namespace Make_Cotton
             saveauto.Checked = false;
             maquinaSelecionada = 0;
         }
-        
+
         public void Clean_Click(object sender, EventArgs e)
         {
 
@@ -367,5 +367,10 @@ namespace Make_Cotton
         }
 
         #endregion
+
+        private void groupBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
