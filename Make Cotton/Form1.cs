@@ -16,7 +16,6 @@ namespace Make_Cotton
         public int maquinaSelecionada = 1;
         private int quantidadeDeEtiquetas = 0;
         #endregion
-
         public Form1()
         {
             Clipboard.Clear();
