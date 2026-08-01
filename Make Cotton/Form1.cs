@@ -1,5 +1,6 @@
 using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
+using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -14,7 +15,12 @@ namespace Make_Cotton
         public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
         public Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
         public int maquinaSelecionada = 1;
+        private List<string> dadosExportados = new List<string>();
         private int quantidadeDeEtiquetas = 0;
+        private string arquivo;
+        private string mensagem;
+
+
         #endregion
         public Form1()
         {
@@ -44,6 +50,110 @@ namespace Make_Cotton
             rdMax.Validated += TextFormat.ValidarTexto_3_1;
             DATA.Validated += TextFormat.DateFormat;
             hourBox.Validated += TextFormat.HourFormat;
+        }
+
+        private void importarDadosParam(object sender, EventArgs e)
+        {
+            List<string> mensagemLinha = new List<string>();
+            List<string> minhaoutralista = new List<string>();
+            using (OpenFileDialog openFile = new OpenFileDialog())
+            {
+                openFile.Filter = "All files (*.*)|*.*|All files (*.*)|*.*";
+                openFile.FilterIndex = 2;
+                openFile.RestoreDirectory = true;
+                if (openFile.ShowDialog() == DialogResult.OK)
+                {
+                    arquivo = openFile.FileName;
+                }
+
+                if (String.IsNullOrEmpty(arquivo))
+                {
+                    MessageBox.Show("Arquivo Inválido!");
+                }
+                else
+                {
+                    using (StreamReader texto = new StreamReader(arquivo))
+                    {
+                        while ((mensagem = texto.ReadLine()) != null)
+                        {
+                            mensagemLinha.Add(mensagem);
+                        }
+                    }
+                }
+
+
+                List<string> novaLista = new List<string>();
+
+                foreach (string linha in mensagemLinha)
+                {
+                    // Divide a string atual onde houver vírgula
+                    string[] partes = linha.Split(',');
+
+                    foreach (string parte in partes)
+                    {
+                        // .Trim() remove espaços em branco sobressalentes
+                        novaLista.Add(parte.Trim());
+                    }
+
+                    micMin.Text = novaLista[0];
+                    micMax.Text = novaLista[1];
+                    uhmlMin.Text = novaLista[2];
+                    uhmlMax.Text = novaLista[3];
+                    uiMin.Text = novaLista[4];
+                    uiMax.Text = novaLista[5];
+                    strMin.Text = novaLista[6];
+                    strMax.Text = novaLista[7];
+                    rdMin.Text = novaLista[8];
+                    rdMax.Text = novaLista[9];
+                    bMin.Text = novaLista[10];
+                    bMax.Text = novaLista[11];
+                    areaMin.Text = novaLista[12];
+                    areaMax.Text = novaLista[13];
+
+                }
+            }
+            MessageBox.Show($"[IMPORTAÇÃO] | Arquivos importados!");
+        }
+
+        private void exportarDadosParam(object sender, EventArgs e)
+        {
+            string dadosEnviados = "";
+
+            dadosExportados.Add(micMin.Text);
+            dadosExportados.Add(micMax.Text);
+            dadosExportados.Add(uhmlMin.Text);
+            dadosExportados.Add(uhmlMax.Text);
+            dadosExportados.Add(uiMin.Text);
+            dadosExportados.Add(uiMax.Text);
+            dadosExportados.Add(strMin.Text);
+            dadosExportados.Add(strMax.Text);
+            dadosExportados.Add(rdMin.Text);
+            dadosExportados.Add(rdMax.Text);
+            dadosExportados.Add(bMin.Text);
+            dadosExportados.Add(bMax.Text);
+            dadosExportados.Add(areaMin.Text);
+            dadosExportados.Add(areaMax.Text);
+
+            foreach(string i in dadosExportados)
+            {
+                dadosEnviados += $"{i},";
+            }
+
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "Arquivos de Texto (*.txt)|*.txt|Todos os arquivos (*.*)|*.*";
+                dialog.FilterIndex = 1;
+                dialog.FileName = $"";
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    string caminho = dialog.FileName;
+
+                    File.WriteAllText(caminho, dadosEnviados, new System.Text.UTF8Encoding(false));
+
+                    MessageBox.Show($"[EXPORTAÇÃO] | Arquivo Salvo!");
+                }
+            }
         }
 
         #region COPY LOGIC

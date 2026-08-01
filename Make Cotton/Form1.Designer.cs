@@ -39,14 +39,16 @@
             form = new ReaLTaiizor.Forms.AirForm();
             ss = new ReaLTaiizor.Controls.GroupBox();
             groupBox4 = new ReaLTaiizor.Controls.GroupBox();
+            label6 = new Label();
+            metriLabel = new GroupBox();
+            exportar = new Button();
+            importarDados = new Button();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
             groupBox6 = new ReaLTaiizor.Controls.GroupBox();
             loginButton = new ReaLTaiizor.Controls.Button();
             label14 = new Label();
             password = new ReaLTaiizor.Controls.DungeonTextBox();
             foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
-            label6 = new Label();
-            metriLabel = new GroupBox();
             pictureBox19 = new PictureBox();
             pictureBox1 = new PictureBox();
             DATA = new TextBox();
@@ -150,9 +152,9 @@
             form.SuspendLayout();
             ss.SuspendLayout();
             groupBox4.SuspendLayout();
+            metriLabel.SuspendLayout();
             Loginacess.SuspendLayout();
             groupBox6.SuspendLayout();
-            metriLabel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox19).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox8.SuspendLayout();
@@ -249,7 +251,6 @@
             // 
             form.BackColor = Color.FromArgb(230, 243, 251);
             form.BorderStyle = FormBorderStyle.None;
-            form.Controls.Add(Loginacess);
             form.Controls.Add(ss);
             form.Controls.Add(insertBox);
             form.Controls.Add(groupBox7);
@@ -312,6 +313,70 @@
             groupBox4.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             groupBox4.TabIndex = 52;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.ForeColor = Color.White;
+            label6.Location = new Point(129, 23);
+            label6.Name = "label6";
+            label6.Size = new Size(378, 28);
+            label6.TabIndex = 2;
+            label6.Text = "MÉTRICAS DE PARAMETROS DA FIBRA";
+            label6.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // metriLabel
+            // 
+            metriLabel.BackColor = Color.FromArgb(245, 249, 252);
+            metriLabel.Controls.Add(exportar);
+            metriLabel.Controls.Add(importarDados);
+            metriLabel.Controls.Add(Loginacess);
+            metriLabel.Controls.Add(pictureBox19);
+            metriLabel.Controls.Add(pictureBox1);
+            metriLabel.Controls.Add(DATA);
+            metriLabel.Controls.Add(hourBox);
+            metriLabel.Controls.Add(label44);
+            metriLabel.Controls.Add(label4);
+            metriLabel.Controls.Add(saveauto);
+            metriLabel.Controls.Add(groupBox8);
+            metriLabel.Controls.Add(Finish);
+            metriLabel.Controls.Add(button1);
+            metriLabel.Controls.Add(cyberGroupBox2);
+            metriLabel.Controls.Add(cyberGroupBox1);
+            metriLabel.Controls.Add(cyberGroupBox9);
+            metriLabel.Controls.Add(cyberGroupBox5);
+            metriLabel.Controls.Add(cyberGroupBox7);
+            metriLabel.Controls.Add(cyberGroupBox6);
+            metriLabel.Controls.Add(cyberGroupBox4);
+            metriLabel.Enabled = false;
+            metriLabel.Location = new Point(0, 0);
+            metriLabel.Name = "metriLabel";
+            metriLabel.Size = new Size(638, 690);
+            metriLabel.TabIndex = 5;
+            metriLabel.TabStop = false;
+            // 
+            // exportar
+            // 
+            exportar.ForeColor = Color.Black;
+            exportar.Location = new Point(18, 574);
+            exportar.Name = "exportar";
+            exportar.Size = new Size(66, 28);
+            exportar.TabIndex = 64;
+            exportar.Text = "Exportar";
+            exportar.UseVisualStyleBackColor = true;
+            exportar.Click += exportarDadosParam;
+            // 
+            // importarDados
+            // 
+            importarDados.ForeColor = Color.Black;
+            importarDados.Location = new Point(18, 613);
+            importarDados.Name = "importarDados";
+            importarDados.Size = new Size(66, 28);
+            importarDados.TabIndex = 63;
+            importarDados.Text = "Importar";
+            importarDados.UseVisualStyleBackColor = true;
+            importarDados.Click += importarDadosParam;
+            // 
             // Loginacess
             // 
             Loginacess.BackColor = Color.Transparent;
@@ -326,7 +391,7 @@
             Loginacess.ForeColor = Color.FromArgb(53, 53, 53);
             Loginacess.HeaderColor = Color.Transparent;
             Loginacess.ImeMode = ImeMode.Off;
-            Loginacess.Location = new Point(-9, -13);
+            Loginacess.Location = new Point(618, 118);
             Loginacess.MinimumSize = new Size(136, 50);
             Loginacess.Name = "Loginacess";
             Loginacess.Padding = new Padding(5, 28, 5, 5);
@@ -422,45 +487,6 @@
             foreverClose1.TabIndex = 3;
             foreverClose1.Text = "foreverClose1";
             foreverClose1.TextColor = Color.Black;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.ForeColor = Color.White;
-            label6.Location = new Point(129, 23);
-            label6.Name = "label6";
-            label6.Size = new Size(378, 28);
-            label6.TabIndex = 2;
-            label6.Text = "MÉTRICAS DE PARAMETROS DA FIBRA";
-            label6.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // metriLabel
-            // 
-            metriLabel.BackColor = Color.FromArgb(245, 249, 252);
-            metriLabel.Controls.Add(pictureBox19);
-            metriLabel.Controls.Add(pictureBox1);
-            metriLabel.Controls.Add(DATA);
-            metriLabel.Controls.Add(hourBox);
-            metriLabel.Controls.Add(label44);
-            metriLabel.Controls.Add(label4);
-            metriLabel.Controls.Add(saveauto);
-            metriLabel.Controls.Add(groupBox8);
-            metriLabel.Controls.Add(Finish);
-            metriLabel.Controls.Add(button1);
-            metriLabel.Controls.Add(cyberGroupBox2);
-            metriLabel.Controls.Add(cyberGroupBox1);
-            metriLabel.Controls.Add(cyberGroupBox9);
-            metriLabel.Controls.Add(cyberGroupBox5);
-            metriLabel.Controls.Add(cyberGroupBox7);
-            metriLabel.Controls.Add(cyberGroupBox6);
-            metriLabel.Controls.Add(cyberGroupBox4);
-            metriLabel.Enabled = false;
-            metriLabel.Location = new Point(0, 0);
-            metriLabel.Name = "metriLabel";
-            metriLabel.Size = new Size(638, 690);
-            metriLabel.TabIndex = 5;
-            metriLabel.TabStop = false;
             // 
             // pictureBox19
             // 
@@ -1898,11 +1924,11 @@
             ss.ResumeLayout(false);
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
+            metriLabel.ResumeLayout(false);
+            metriLabel.PerformLayout();
             Loginacess.ResumeLayout(false);
             groupBox6.ResumeLayout(false);
             groupBox6.PerformLayout();
-            metriLabel.ResumeLayout(false);
-            metriLabel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox19).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox8.ResumeLayout(false);
@@ -2063,5 +2089,7 @@
         private Label label44;
         private PictureBox pictureBox19;
         private PictureBox pictureBox1;
+        private Button exportar;
+        private Button importarDados;
     }
 }
