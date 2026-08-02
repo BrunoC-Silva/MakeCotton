@@ -6,10 +6,6 @@ namespace Make_Cotton
 {
     public static class Warning
     {
-        public static void duvidaAuto(object sender, EventArgs e)
-        {
-            MessageBox.Show("[Auto Inserir] << Opção de autoinserção de dados baseada no CLIPBOARD da MAQUINA.\n Certifique de Copiar corretamente as Etiquetas. \n[ATENÇÃO] SELECIONAR MANUAL APENAS APÓS FINALIZAR!");
-        }
 
         public static void Error1002()
         {

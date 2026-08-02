@@ -9,6 +9,7 @@ namespace Make_Cotton
         private static Form1 formPrincipal;
         public static void Loginscreen(Form1 form)
         {
+            TextFormat.ativarForm(form);
             formPrincipal = form;
             form.Loginacess.Enabled = true;
             form.Loginacess.Visible = true;
@@ -16,7 +17,7 @@ namespace Make_Cotton
 
         public static void UserLogin(object sender, EventArgs e)
         {
-            if (formPrincipal.password.Text == "myuseradminpassword")
+            if (formPrincipal.password.Text == "unlockadminscreen")
             {
                 formPrincipal.Loginacess.Visible = false;
                 formPrincipal.Loginacess.Enabled = false;

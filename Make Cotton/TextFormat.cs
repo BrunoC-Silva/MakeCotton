@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace Make_Cotton
@@ -6,6 +7,13 @@ namespace Make_Cotton
 
     internal static class TextFormat
     {
+        static bool faixasNaoDefinidas = false;
+        static Form1 form;
+
+        public static void ativarForm(Form1 formInside)
+        {
+            form = formInside;
+        }
 
         public static string MaxDefLength(string text, double textlen, double maxLen, int whatMethod)
         {
@@ -31,16 +39,37 @@ namespace Make_Cotton
             return text;
         }
 
+        private static void ChangeFaixas()
+        {
+            form.avisoFaixasNaoDefinidas.Text = "• Faixas ainda definidas — etiquetas serão marcadas fora do padrão automaticamente";
+            form.avisoFaixasNaoDefinidas.ForeColor = Color.Green;
+        }
+
         public static void ValidarTexto_4_1(object sender, EventArgs e)
         {
+            if (faixasNaoDefinidas == false)
+            {
+                faixasNaoDefinidas = true;
+                ChangeFaixas();
+            }
+
             if (sender is TextBox textBox)
             {
                 textBox.Text = MaxDefLength(textBox.Text, textBox.Text.Length, 4, 1);
             }
+
+
         }
 
         public static void ValidarTexto_3_1(object sender, EventArgs e)
         {
+
+            if (faixasNaoDefinidas == false)
+            {
+                faixasNaoDefinidas = true;
+                ChangeFaixas();
+            }
+
             if (sender is TextBox textBox)
             {
                 textBox.Text = MaxDefLength(textBox.Text, textBox.Text.Length, 3, 1);
@@ -49,6 +78,12 @@ namespace Make_Cotton
 
         public static void ValidarTexto_3_2(object sender, EventArgs e)
         {
+            if (faixasNaoDefinidas == false)
+            {
+                faixasNaoDefinidas = true;
+                ChangeFaixas();
+            }
+
             if (sender is TextBox textBox)
             {
                 textBox.Text = MaxDefLength(textBox.Text, textBox.Text.Length, 3, 2);
@@ -57,6 +92,12 @@ namespace Make_Cotton
 
         public static void ValidarTexto_2_1(object sender, EventArgs e)
         {
+            if (faixasNaoDefinidas == false)
+            {
+                faixasNaoDefinidas = true;
+                ChangeFaixas();
+            }
+
             if (sender is TextBox textBox)
             {
                 textBox.Text = MaxDefLength(textBox.Text, textBox.Text.Length, 2, 1);
@@ -103,7 +144,7 @@ namespace Make_Cotton
                 date = DateTime.Today;
             }
 
-            return date.ToString("dd-MMM-yy").ToUpper();
+            return date.ToString("dd-MMM-yy", new CultureInfo("en-US")).ToUpper();
         }
 
         public static void DateFormat(object sender, EventArgs e)

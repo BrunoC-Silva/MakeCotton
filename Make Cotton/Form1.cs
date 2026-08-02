@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace Make_Cotton
 {
@@ -27,13 +28,34 @@ namespace Make_Cotton
             Clipboard.Clear();
             AddClipboardFormatListener(this.Handle);
             InitializeComponent();
+            termos.Text = "📌 O projeto Make Cotton é um software autoral desenvolvido de forma independente para " +
+                "otimizar o gerenciamento, classificação e fechamento de métricas de parâmetros de " +
+                "fibras e gestão de fardos de algodão.\r\n\n📜 Termos de Serviço\r\n1-Licença de Uso: A utilização deste software concede ao " +
+                "usuário uma licença limitada, não exclusiva e intransferível para uso das funcionalidades disponibilizadas.\r\n\r\n2-Propriedade e Direitos: " +
+                "Fica expressamente proibida a cópia, engenharia reversa, " +
+                "descompilação, distribuição não autorizada ou comercialização de qualquer parte deste sistema" +
+                " sem a prévia autorização por escrito do titular dos direitos (Bruno Correia).\r\n\r\n3-Atualizações: " +
+                "O desenvolvedor reserva-se o direito de implementar melhorias, modificações no layout ou atualizações " +
+                "de segurança sem aviso prévio para garantir o bom funcionamento do sistema.\r\n\n" +
+                "✍️ Termo de Responsabilidade do Usuário\r\nAo utilizar o Make Cotton, o usuário declara estar ciente e " +
+                "concordar integralmente com as seguintes condições:\r\n\r\n1-Inserção de Dados: O usuário é o único responsável" +
+                " pela exatidão, precisão e integridade de todos os dados inseridos no sistema (incluindo Ordens de Serviço, " +
+                "identificação de máquinas, quantidades de etiquetas e parâmetros de fibra).\r\n\r\n2-Conferência das Métricas: " +
+                "Recomenda-se a conferência prévia dos valores de mínimo e máximo inseridos nas métricas (MIC, LEN, UNF, STR, RD, +B, AREA) " +
+                "antes da realização do fechamento definitivo e emissão/exportação de relatórios.\r\n\r\n3-Uso Adequado: " +
+                "O usuário compromete-se a utilizar o software estritamente para os fins operacionais previstos, isentando " +
+                "o desenvolvedor de quaisquer danos indiretos, perdas de dados por mau uso da máquina do usuário ou paralisações " +
+                "causadas por uso indevido do sistema. \r\n\n 📄 Propriedade Intelectual: Todos os direitos reservados. Este software, " +
+                "seu código-fonte, interface visual e marca são de propriedade exclusiva do desenvolvedor Bruno Correia. \r\n\n Suporte e " +
+                "Contato\r\nTeve alguma dúvida, encontrou um problema ou precisa de suporte técnico? Entre em contato diretamente " +
+                "com o desenvolvedor:\r\n\r\n📧 E-mail de Suporte: brunocorreiasilvaa@gmail.com";
             LoginScreen.Loginscreen(this);
 
             //Events
-            selectmaq.Click += LockAndUnlockMethods.SelectMaqCLick;
             OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
             loginButton.Click += LoginScreen.UserLogin;
-            duvidaAuto.Click += Warning.duvidaAuto;
+
+            autoInsert.ForeColor = Color.Black;
 
             //Validated
             micMin.Validated += TextFormat.ValidarTexto_3_2;
@@ -50,6 +72,45 @@ namespace Make_Cotton
             rdMax.Validated += TextFormat.ValidarTexto_3_1;
             DATA.Validated += TextFormat.DateFormat;
             hourBox.Validated += TextFormat.HourFormat;
+        }
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private static extern void ReleaseCapture();
+
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private static extern void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
+
+        private void MoverForm()
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+
+        private void barraTopo_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                MoverForm();
+            }
+        }
+        private void termosDeResponsabilidade(object sender, EventArgs e)
+        {
+            if(sender is ReaLTaiizor.Controls.AirCheckBox checkbox)
+            {
+                if(checkbox.Checked == true)
+                {
+                    telaDeAjuda.Enabled = false;
+                    telaDeAjuda.Visible = false;
+                    checkbox.Checked = false;
+                }
+                termosResponsabilidade.Checked = false;
+            }
+        }
+
+        private void telaDeTermos(object sender, EventArgs e)
+        {
+            termosResponsabilidade.Checked = false;
+            telaDeAjuda.Enabled = true;
+            telaDeAjuda.Visible = true;
         }
 
         private void importarDadosParam(object sender, EventArgs e)
@@ -134,7 +195,7 @@ namespace Make_Cotton
             dadosExportados.Add(areaMin.Text);
             dadosExportados.Add(areaMax.Text);
 
-            foreach(string i in dadosExportados)
+            foreach (string i in dadosExportados)
             {
                 dadosEnviados += $"{i},";
             }
@@ -214,6 +275,10 @@ namespace Make_Cotton
         private void GerarEtiquetas(object sender, EventArgs e)
         {
             int quantidade = (int)numEtiquetas.Value;
+            if(quantidade is > 0 and < 2)
+            {
+                textoEtiquetasNaoGeradas.Visible = false;
+            }
 
             if (sender is HopeNumeric numeric)
             {
@@ -257,6 +322,8 @@ namespace Make_Cotton
         //---------------------------------------------------------------------
         private void AutoInsertTags(object sender, EventArgs e)
         {
+            textoEtiquetasNaoGeradas.Visible = false;
+
             //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
             numEtiquetas.Enabled = false;
             int quantidade = 0;
@@ -477,9 +544,6 @@ namespace Make_Cotton
 
         #endregion
 
-        private void groupBox1_Click(object sender, EventArgs e)
-        {
 
-        }
     }
 }
