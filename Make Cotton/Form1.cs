@@ -1,8 +1,10 @@
 using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
+using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace Make_Cotton
 {
@@ -14,36 +16,276 @@ namespace Make_Cotton
         public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
         public Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
         public int maquinaSelecionada = 1;
+        private List<string> dadosExportados = new List<string>();
         private int quantidadeDeEtiquetas = 0;
+        private string arquivo;
+        private string mensagem;
+        public int fardosAnalisados = 0;
+
+
         #endregion
         public Form1()
         {
+            this.AutoSize = true;
+            this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Clipboard.Clear();
             AddClipboardFormatListener(this.Handle);
-            InitializeComponent();
-            LoginScreen.Loginscreen(this);
 
-            //Events
-            selectmaq.Click += LockAndUnlockMethods.SelectMaqCLick;
-            OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
-            loginButton.Click += LoginScreen.UserLogin;
-            duvidaAuto.Click += Warning.duvidaAuto;
 
-            //Validated
-            micMin.Validated += TextFormat.ValidarTexto_3_2;
-            micMax.Validated += TextFormat.ValidarTexto_3_2;
-            uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
-            uhmlMax.Validated += TextFormat.ValidarTexto_4_1;
-            bMin.Validated += TextFormat.ValidarTexto_2_1;
-            bMax.Validated += TextFormat.ValidarTexto_2_1;
-            uiMin.Validated += TextFormat.ValidarTexto_3_1;
-            uiMax.Validated += TextFormat.ValidarTexto_3_1;
-            strMin.Validated += TextFormat.ValidarTexto_3_1;
-            strMax.Validated += TextFormat.ValidarTexto_3_1;
-            rdMin.Validated += TextFormat.ValidarTexto_3_1;
-            rdMax.Validated += TextFormat.ValidarTexto_3_1;
-            DATA.Validated += TextFormat.DateFormat;
-            hourBox.Validated += TextFormat.HourFormat;
+            using (var loginForm = new LoginForm())
+            {
+                // Exibe como diálogo modal
+                var result = loginForm.ShowDialog();
+
+                if (result == DialogResult.OK)
+                {
+                    // Usuário logou com sucesso
+                }
+            }
+
+            if (TextFormat.logar == true)
+            {
+                InitializeComponent();
+
+                TextFormat.ativarForm(this);
+
+
+                //Events
+                OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
+
+                //Param
+                micMax.Leave += DuplicarValor;
+                uhmlMax.Leave += DuplicarValor;
+                uiMax.Leave += DuplicarValor;
+                strMax.Leave += DuplicarValor;
+                rdMax.Leave += DuplicarValor;
+                bMax.Leave += DuplicarValor;
+                areaMax.Leave += DuplicarValor;
+
+                selectmaq.SelectedIndex = -1;
+                autoInsert.ForeColor = Color.Black;
+                RESET.ForeColor = Color.Black;
+
+                //Validated
+                micMin.Validated += TextFormat.ValidarTexto_3_2;
+                micMax.Validated += TextFormat.ValidarTexto_3_2;
+                uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
+                uhmlMax.Validated += TextFormat.ValidarTexto_4_1;
+                bMin.Validated += TextFormat.ValidarTexto_2_1;
+                bMax.Validated += TextFormat.ValidarTexto_2_1;
+                uiMin.Validated += TextFormat.ValidarTexto_3_1;
+                uiMax.Validated += TextFormat.ValidarTexto_3_1;
+                strMin.Validated += TextFormat.ValidarTexto_3_1;
+                strMax.Validated += TextFormat.ValidarTexto_3_1;
+                rdMin.Validated += TextFormat.ValidarTexto_3_1;
+                rdMax.Validated += TextFormat.ValidarTexto_3_1;
+                DATA.Validated += TextFormat.DateFormat;
+                hourBox.Validated += TextFormat.HourFormat;
+            }
+        }
+
+
+
+        private void DuplicarValor(object sender, EventArgs e)
+        {
+            if (sender is TextBox textbox)
+            {
+                if (String.IsNullOrEmpty(textbox.Text))
+                {
+                    switch (textbox.Name)
+                    {
+                        case "micMax": micDuplicate.ForeColor = Color.Red; micDefinidatext.Text = "● Não definida"; micDefinidatext.ForeColor = Color.Red; micMax.Text = micMin.Text; break;
+                        case "uhmlMax": lenDuplicate.ForeColor = Color.Red; lenDefinidatext.Text = "● Não definida"; lenDefinidatext.ForeColor = Color.Red; uhmlMax.Text = uhmlMin.Text; break;
+                        case "uiMax": unfDuplicate.ForeColor = Color.Red; unfDefinidatext.Text = "● Não definida"; unfDefinidatext.ForeColor = Color.Red; uiMax.Text = uiMin.Text; break;
+                        case "strMax": strDuplicate.ForeColor = Color.Red; strDefinidatext.Text = "● Não definida"; strDefinidatext.ForeColor = Color.Red; strMax.Text = strMin.Text; break;
+                        case "rdMax": rdDuplicate.ForeColor = Color.Red; rdDefinidatext.Text = "● Não definida"; rdDefinidatext.ForeColor = Color.Red; rdMax.Text = rdMin.Text; break;
+                        case "bMax": bDuplicate.ForeColor = Color.Red; bDefinidatext.Text = "● Não definida"; bDefinidatext.ForeColor = Color.Red; bMax.Text = bMin.Text; break;
+                        case "areaMax": areaDuplicate.ForeColor = Color.Red; areaDefinidatext.Text = "● Não definida"; areaDefinidatext.ForeColor = Color.Red; areaMax.Text = areaMin.Text; break;
+                    }
+                }
+                else
+                {
+                    switch (textbox.Name)
+                    {
+                        case "micMax": micDefinidatext.ForeColor = Color.Green; micDefinidatext.Text = "● Definido"; micDuplicate.ForeColor = Color.Green; break;
+                        case "uhmlMax": lenDefinidatext.ForeColor = Color.Green; lenDefinidatext.Text = "● Definido"; lenDuplicate.ForeColor = Color.Green; break;
+                        case "uiMax": unfDefinidatext.ForeColor = Color.Green; unfDefinidatext.Text = "● Definido"; unfDuplicate.ForeColor = Color.Green; break;
+                        case "strMax": strDefinidatext.ForeColor = Color.Green; strDefinidatext.Text = "● Definido"; strDuplicate.ForeColor = Color.Green; break;
+                        case "rdMax": rdDefinidatext.ForeColor = Color.Green; rdDefinidatext.Text = "● Definido"; rdDuplicate.ForeColor = Color.Green; break;
+                        case "bMax": bDefinidatext.ForeColor = Color.Green; bDefinidatext.Text = "● Definido"; bDuplicate.ForeColor = Color.Green; break;
+                        case "areaMax": areaDefinidatext.ForeColor = Color.Green; areaDefinidatext.Text = "● Definido"; areaDuplicate.ForeColor = Color.Green; break;
+                    }
+                }
+
+            }
+        }
+
+        private void DeletFilesButton(object sender, EventArgs e)
+        {
+            int filesDeletedcount = 0;
+            string directoryPath = @"Z:\Uster\Log";
+
+            string[] txtFiles = Directory.GetFiles(directoryPath, "*.txt");
+            string[] h1Files = Directory.GetFiles(directoryPath, "*.H1");
+
+            foreach (string files in txtFiles)
+            {
+                File.Delete(files);
+                filesDeletedcount++;
+            }
+
+            foreach (string files in h1Files)
+            {
+                File.Delete(files);
+                filesDeletedcount++;
+            }
+
+            MessageBox.Show(
+            $"Arquivos limpos! : [{filesDeletedcount}]",
+            "Atenção - Make Cotton",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information
+            );
+        }
+
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private static extern void ReleaseCapture();
+
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private static extern void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
+
+        private void MoverForm()
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+
+        private void barraTopo_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                MoverForm();
+            }
+        }
+
+        /* BOTAO DE AJUDA DESATIVADOSSS
+        private void telaDeTermos(object sender, EventArgs e)
+        {
+            LoginForm tela = new LoginForm();
+
+            // Configura os GroupBoxes no LoginForm que vai abrir
+            tela.Loginacess.Visible = false;
+            tela.telaDeAjuda.Enabled = true;
+            tela.telaDeAjuda.Visible = true;
+            tela.telaDeAjuda.BringToFront();
+
+            // Abre a janela de ajuda em cima do Form1
+            tela.ShowDialog();
+        }
+        */
+
+        private void importarDadosParam(object sender, EventArgs e)
+        {
+            List<string> mensagemLinha = new List<string>();
+            List<string> minhaoutralista = new List<string>();
+            using (OpenFileDialog openFile = new OpenFileDialog())
+            {
+                openFile.Filter = "All files (*.*)|*.*|All files (*.*)|*.*";
+                openFile.FilterIndex = 2;
+                openFile.RestoreDirectory = true;
+                if (openFile.ShowDialog() == DialogResult.OK)
+                {
+                    arquivo = openFile.FileName;
+                }
+
+                if (String.IsNullOrEmpty(arquivo))
+                {
+                    MessageBox.Show("Arquivo Inválido!");
+                }
+                else
+                {
+                    using (StreamReader texto = new StreamReader(arquivo))
+                    {
+                        while ((mensagem = texto.ReadLine()) != null)
+                        {
+                            mensagemLinha.Add(mensagem);
+                        }
+                    }
+                }
+
+
+                List<string> novaLista = new List<string>();
+
+                foreach (string linha in mensagemLinha)
+                {
+                    // Divide a string atual onde houver vírgula
+                    string[] partes = linha.Split(',');
+
+                    foreach (string parte in partes)
+                    {
+                        // .Trim() remove espaços em branco sobressalentes
+                        novaLista.Add(parte.Trim());
+                    }
+
+                    micMin.Text = novaLista[0];
+                    micMax.Text = novaLista[1];
+                    uhmlMin.Text = novaLista[2];
+                    uhmlMax.Text = novaLista[3];
+                    uiMin.Text = novaLista[4];
+                    uiMax.Text = novaLista[5];
+                    strMin.Text = novaLista[6];
+                    strMax.Text = novaLista[7];
+                    rdMin.Text = novaLista[8];
+                    rdMax.Text = novaLista[9];
+                    bMin.Text = novaLista[10];
+                    bMax.Text = novaLista[11];
+                    areaMin.Text = novaLista[12];
+                    areaMax.Text = novaLista[13];
+
+                }
+            }
+            MessageBox.Show($"[IMPORTAÇÃO] | Arquivos importados!");
+        }
+
+        private void exportarDadosParam(object sender, EventArgs e)
+        {
+            string dadosEnviados = "";
+
+            dadosExportados.Add(micMin.Text);
+            dadosExportados.Add(micMax.Text);
+            dadosExportados.Add(uhmlMin.Text);
+            dadosExportados.Add(uhmlMax.Text);
+            dadosExportados.Add(uiMin.Text);
+            dadosExportados.Add(uiMax.Text);
+            dadosExportados.Add(strMin.Text);
+            dadosExportados.Add(strMax.Text);
+            dadosExportados.Add(rdMin.Text);
+            dadosExportados.Add(rdMax.Text);
+            dadosExportados.Add(bMin.Text);
+            dadosExportados.Add(bMax.Text);
+            dadosExportados.Add(areaMin.Text);
+            dadosExportados.Add(areaMax.Text);
+
+            foreach (string i in dadosExportados)
+            {
+                dadosEnviados += $"{i},";
+            }
+
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "Arquivos de Texto (*.txt)|*.txt|Todos os arquivos (*.*)|*.*";
+                dialog.FilterIndex = 1;
+                dialog.FileName = $"";
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    string caminho = dialog.FileName;
+
+                    File.WriteAllText(caminho, dadosEnviados, new System.Text.UTF8Encoding(false));
+
+                    MessageBox.Show($"[EXPORTAÇÃO] | Arquivo Salvo!");
+                }
+            }
         }
 
         #region COPY LOGIC
@@ -92,7 +334,7 @@ namespace Make_Cotton
         int quantidadeanterior = 0;
         int i = 0;
         int posicaoTop = 0;
-        int posicaoLeft = 27;
+        int posicaoLeft = 17;
 
         //SELECT AND CREATE DETERMINATED NUMBER OF LABELS
         /// <summary>
@@ -104,6 +346,10 @@ namespace Make_Cotton
         private void GerarEtiquetas(object sender, EventArgs e)
         {
             int quantidade = (int)numEtiquetas.Value;
+            if (quantidade is > 0 and < 2)
+            {
+                textoEtiquetasNaoGeradas.Visible = false;
+            }
 
             if (sender is HopeNumeric numeric)
             {
@@ -118,12 +364,12 @@ namespace Make_Cotton
                 DungeonTextBox novotxtcustom = new DungeonTextBox();
 
                 novotxtcustom.Name = "txtDinamico_" + i++;
-                novotxtcustom.Width = 180;
-                novotxtcustom.Height = 25;
+                novotxtcustom.Width = 220;
+                novotxtcustom.Height = 35;
                 novotxtcustom.Leave += VerificarTagsDuplicada;
                 novotxtcustom.TextChanged += FormatarTextBox;
-                posicaoLeft = 7 + (minhasetiquetas.Count % 3) * 200;
-                posicaoTop = (minhasetiquetas.Count / 3) * 35;
+                posicaoLeft = 12 + (minhasetiquetas.Count % 2) * 230;
+                posicaoTop = (minhasetiquetas.Count / 2) * 35;
 
                 novotxtcustom.Left = posicaoLeft;
                 novotxtcustom.Top = 40 + posicaoTop;
@@ -147,6 +393,8 @@ namespace Make_Cotton
         //---------------------------------------------------------------------
         private void AutoInsertTags(object sender, EventArgs e)
         {
+            textoEtiquetasNaoGeradas.Visible = false;
+
             //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
             numEtiquetas.Enabled = false;
             int quantidade = 0;
@@ -230,11 +478,11 @@ namespace Make_Cotton
             }
             if (minhasetiquetas.Count < 1 || vazio == true)
             {
+                quantidadeDeEtiquetas = 0;
                 Warning.Error1002();
             }
             else
             {
-                MessageBox.Show(this, $"Quantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]");
                 LockAndUnlockMethods.ConfirmUnlockMetriLabel(this);
                 maquinaSelecionada = SaveAutoMaquinas(selectmaq.Text);
                 saveChecked();
@@ -261,13 +509,25 @@ namespace Make_Cotton
             {
                 saveauto.Checked = true;
                 saveauto.Enable = false;
-                MessageBox.Show("Selecionado: [Save Automatico]");
+                MessageBox.Show(
+                $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                "Atenção - Make Cotton",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+                );
+                fardosAnalisados += quantidadeDeEtiquetas;
             }
             else
             {
                 saveauto.Checked = false;
                 saveauto.Enable = false;
-                MessageBox.Show("Selecionado: [Save Manual]");
+                MessageBox.Show(
+                $"Selecionado: [Save Manual]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                "Atenção - Make Cotton",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+                );
+                fardosAnalisados += quantidadeDeEtiquetas;
             }
         }
         private void AutoSelecionarTodoTexto(object sender, EventArgs e)
@@ -282,7 +542,23 @@ namespace Make_Cotton
         //calculate and generates archive button
         private void btnGerarArquivo_Click(object sender, EventArgs e)
         {
+            foreach (Control ctrl in metriLabel.Controls)
+            {
+                foreach (Control tx in ctrl.Controls)
+                {
+                    if (tx is TextBox textbox)
+                    {
+                        if (String.IsNullOrEmpty(textbox.Text))
+                        {
+                            MessageBox.Show("Insira todos os parametros!");
+                        }
+                    }
+                }
+
+            }
             resultsSend.btnGerarArquivo_Click(this);
+            textoEtiquetasNaoGeradas.Visible = true;
+            textoEtiquetasNaoGeradas.BringToFront();
             autoInsert.Enabled = true;
             numEtiquetas.Enabled = true;
 
@@ -312,6 +588,26 @@ namespace Make_Cotton
         #endregion
         //----------------------------END FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
         #region LIMPEZA LÓGICA
+
+        private void DefinirEstados()
+        {
+            micDefinidatext.ForeColor = Color.Gray;
+            lenDefinidatext.ForeColor = Color.Gray;
+            unfDefinidatext.ForeColor = Color.Gray;
+            strDefinidatext.ForeColor = Color.Gray;
+            rdDefinidatext.ForeColor = Color.Gray;
+            bDefinidatext.ForeColor = Color.Gray;
+            areaDefinidatext.ForeColor = Color.Gray;
+
+            micDefinidatext.Text = "● Pendente";
+            lenDefinidatext.Text = "● Pendente";
+            unfDefinidatext.Text = "● Pendente";
+            strDefinidatext.Text = "● Pendente";
+            rdDefinidatext.Text = "● Pendente";
+            bDefinidatext.Text = "● Pendente";
+            areaDefinidatext.Text = "● Pendente";
+        }
+
         public void Clean_Finish()
         {
             minhasetiquetas.Clear();
@@ -322,6 +618,8 @@ namespace Make_Cotton
             numEtiquetas.Value = 0;
             saveauto.Checked = false;
             maquinaSelecionada = 0;
+
+            DefinirEstados();
         }
 
         public void Clean_Click(object sender, EventArgs e)
@@ -348,26 +646,22 @@ namespace Make_Cotton
 
             MessageBox.Show("Controles Limpos.");
 
+
             //Clean Metrics Cotton Parameter
             foreach (Control ctrl in metriLabel.Controls)
             {
-                if (ctrl is CyberGroupBox)
+                if (ctrl is TextBox textbox)
                 {
-                    foreach (Control tx in ctrl.Controls)
-                    {
-                        if (tx is TextBox)
-                        {
-                            tx.Text = string.Empty;
-                        }
-                    }
+                    textbox.Text = String.Empty;
                 }
             }
+            DefinirEstados();
             LockAndUnlockMethods.LockAll(this);
         }
 
         #endregion
 
-        private void groupBox1_Click(object sender, EventArgs e)
+        private void TopMenu_Click(object sender, EventArgs e)
         {
 
         }

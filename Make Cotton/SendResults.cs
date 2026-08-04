@@ -237,6 +237,8 @@ namespace Make_Cotton
 
             HistoricoDeOs.ArmazenarDados(form);
             form.Clean_Finish();
+            form.fardosText.Text = $"Fardos analisados {form.fardosAnalisados}";
+            form.textoEtiquetasNaoGeradas.Visible = true ;
             LockAndUnlockMethods.LockAll(form);
         }
 

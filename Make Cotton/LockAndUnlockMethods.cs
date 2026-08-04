@@ -14,8 +14,10 @@ namespace Make_Cotton
 
             form.TagsGroupBox.Enabled = false;
             form.metriLabel.Enabled = false;
-            form.insertBox.Enabled = false;
+            //form.insertBox.Enabled = false;
             form.saveauto.Checked = false;
+            form.finalizarFardo.Enabled = false;
+            form.gestaoDados.Enabled = false;
         }
 
         public static void OSUnlockMachines(object sender, EventArgs e)
@@ -24,25 +26,10 @@ namespace Make_Cotton
             {
                 if (form.OS.Text.Length == 6)
                 {
-                    form.maquinasGroupBox.Enabled = true;
+                    //form.insertBox.Enabled = true;
+                    form.TagsGroupBox.Enabled = true;
                 }
             }
-        }
-
-        public static void SelectMaqCLick(object sender, EventArgs e)
-        {
-            if (sender is Control control && control.FindForm() is Form1 form)
-            {
-                MachineUnlockInsertandTagGroup(form);
-            }
-        }
-
-        public static void MachineUnlockInsertandTagGroup(Form1 form)
-        {
-            if (form == null) return;
-
-            form.insertBox.Enabled = true;
-            form.TagsGroupBox.Enabled = true;
         }
 
         public static void ConfirmUnlockMetriLabel(Form1 form)
@@ -50,6 +37,8 @@ namespace Make_Cotton
             if (form == null) return;
 
             form.metriLabel.Enabled = true;
+            form.finalizarFardo.Enabled = true;
+            form.gestaoDados.Enabled = true;
         }
 
         public static void UnlockFinishButton(Form1 form)
