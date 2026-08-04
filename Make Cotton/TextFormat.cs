@@ -9,6 +9,19 @@ namespace Make_Cotton
     {
         static bool faixasNaoDefinidas = false;
         static Form1 form;
+        static LoginForm form2;
+        public static bool logar = false;
+        public static void ativarForm2(LoginForm newform)
+        {
+            form2 = newform;
+        }
+
+
+        public static bool LoginLiberado(bool value)
+        {
+            logar = true;
+            return value;
+        }
 
         public static void ativarForm(Form1 formInside)
         {
@@ -41,7 +54,7 @@ namespace Make_Cotton
 
         private static void ChangeFaixas()
         {
-            form.avisoFaixasNaoDefinidas.Text = "• Faixas ainda definidas — etiquetas serão marcadas fora do padrão automaticamente";
+            form.avisoFaixasNaoDefinidas.Text = "• Faixas definidas — etiquetas serão marcadas fora do padrão automaticamente";
             form.avisoFaixasNaoDefinidas.ForeColor = Color.Green;
         }
 
@@ -106,7 +119,7 @@ namespace Make_Cotton
 
         public static void HourFormat(object sender, EventArgs e)
         {
-            if (sender is TextBox textbox)
+            if (sender is ReaLTaiizor.Controls.DungeonTextBox textbox)
             {
                 int mid = textbox.Text.Length;
                 try
@@ -130,38 +143,47 @@ namespace Make_Cotton
 
         public static string FormatDate(string dia, string mes)
         {
-            int.TryParse(dia, out int intDia);
-            int.TryParse(mes, out int intMes);
+            // 1. Limpa qualquer barra ou caractere não numérico que venha nas variáveis dia e mes
+            string diaLimpado = new string(dia.Where(char.IsDigit).ToArray());
+            string mesLimpado = new string(mes.Where(char.IsDigit).ToArray());
 
-            DateTime date;
-            try
+            // Se a pessoa digitou apenas 1 dígito (ex: dia "1" ou mês "8"), adiciona o zero à esquerda
+            if (diaLimpado.Length == 1) diaLimpado = "0" + diaLimpado;
+            if (mesLimpado.Length == 1) mesLimpado = "0" + mesLimpado;
+
+            // 2. Junta os dois para formar exatamente 4 dígitos (ex: "0108")
+            string apenasNumeros = diaLimpado + mesLimpado;
+
+            // 3. Tenta converter a data no formato "ddMM"
+            if (apenasNumeros.Length == 4 &&
+                DateTime.TryParseExact(apenasNumeros, "ddMM", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime dataConvertida))
             {
-                date = new DateTime(DateTime.Today.Year, intMes, intDia);
+                // Se for válida, constrói a data com o ano atual
+                DateTime dataFinal = new DateTime(DateTime.Today.Year, dataConvertida.Month, dataConvertida.Day);
+                return dataFinal.ToString("dd-MMM-yy", new System.Globalization.CultureInfo("en-US")).ToUpper();
             }
-            catch
+            else
             {
+                // Se a data for inválida (ex: dia 31 no mês 02)
                 Warning.Error1005();
-                date = DateTime.Today;
+                return DateTime.Today.ToString("dd-MMM-yy", new System.Globalization.CultureInfo("en-US")).ToUpper();
             }
-
-            return date.ToString("dd-MMM-yy", new CultureInfo("en-US")).ToUpper();
         }
 
         public static void DateFormat(object sender, EventArgs e)
         {
-            if (sender is TextBox textbox)
+            if (sender is ReaLTaiizor.Controls.DungeonTextBox textbox)
             {
-                int mid = textbox.Text.Length;
-                try
+                // Limpa o texto mantendo apenas os números
+                string textoLimpo = textbox.Text.Replace("/", "").Trim();
+
+                // Só aplica a barra se a pessoa digitou exatamente 4 números (ex: 0108)
+                if (textoLimpo.Length == 4)
                 {
-                    if (textbox.Text.Length == 4)
-                    {
-                        textbox.Text = $"{textbox.Text.Substring(0, mid / 2)}/{textbox.Text.Substring(mid / 2)}";
-                    }
-                }
-                catch
-                {
-                    MessageBox.Show("Insira uma data válida");
+                    string dia = textoLimpo.Substring(0, 2);
+                    string mes = textoLimpo.Substring(2, 2);
+
+                    textbox.Text = $"{dia}/{mes}";
                 }
             }
         }

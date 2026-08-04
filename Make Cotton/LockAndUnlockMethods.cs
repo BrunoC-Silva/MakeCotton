@@ -14,10 +14,9 @@ namespace Make_Cotton
 
             form.TagsGroupBox.Enabled = false;
             form.metriLabel.Enabled = false;
-            form.insertBox.Enabled = false;
+            //form.insertBox.Enabled = false;
             form.saveauto.Checked = false;
             form.finalizarFardo.Enabled = false;
-            form.dadosFechamento.Enabled = false;
             form.gestaoDados.Enabled = false;
         }
 
@@ -27,7 +26,7 @@ namespace Make_Cotton
             {
                 if (form.OS.Text.Length == 6)
                 {
-                    form.insertBox.Enabled = true;
+                    //form.insertBox.Enabled = true;
                     form.TagsGroupBox.Enabled = true;
                 }
             }
@@ -39,7 +38,6 @@ namespace Make_Cotton
 
             form.metriLabel.Enabled = true;
             form.finalizarFardo.Enabled = true;
-            form.dadosFechamento.Enabled = true;
             form.gestaoDados.Enabled = true;
         }
 
