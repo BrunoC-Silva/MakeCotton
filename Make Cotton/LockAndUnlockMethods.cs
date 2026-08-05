@@ -7,17 +7,45 @@ namespace Make_Cotton
     internal static class LockAndUnlockMethods
     {
         #region UNLOCK REGION
+        static Form1 formPrincipal;
 
         public static void LockAll(Form1 form)
         {
             if (form == null) return;
 
+            form.OS.Text = "";
+
             form.TagsGroupBox.Enabled = false;
+            form.numEtiquetas.Enabled = false;
+            form.autoInsert.Enabled = false;
+
             form.metriLabel.Enabled = false;
-            //form.insertBox.Enabled = false;
+
             form.saveauto.Checked = false;
             form.finalizarFardo.Enabled = false;
-            form.gestaoDados.Enabled = false;
+
+        }
+
+        public static void LockOs(Form1 form)
+        {
+            form.autoInsert.Enabled = false;
+            form.numEtiquetas.Enabled = false;
+        }
+
+        public static void UnlockOs()
+        {
+            Form1.Instance.TagsGroupBox.Enabled = true;
+            Form1.Instance.numEtiquetas.Enabled = true;
+            Form1.Instance.autoInsert.Enabled = true;
+        }
+
+
+        public static void leaveOS(object sender, EventArgs e)
+        {
+            if(Form1.Instance.OS.Text.Length != 6)
+            {
+                Warning.Error1001();
+            }
         }
 
         public static void OSUnlockMachines(object sender, EventArgs e)
@@ -26,8 +54,22 @@ namespace Make_Cotton
             {
                 if (form.OS.Text.Length == 6)
                 {
-                    //form.insertBox.Enabled = true;
-                    form.TagsGroupBox.Enabled = true;
+                    //SE AS OSCADASTRADAS NAO CONTEREM A OS DIGITADA...
+                    if (form.dadosArmazenados.ContainsKey(form.OS.Text) && form.dadosArmazenados.TryGetValue(form.OS.Text, out int qtd) && qtd > 20)
+                    {
+                        form.autoInsert.Enabled = false;
+                        form.numEtiquetas.Enabled = false;
+                        Warning.Error1000();
+                    }
+                    else
+                    {
+                        UnlockOs();
+                    }
+                }
+                else
+                {
+                    form.autoInsert.Enabled = false;
+                    form.numEtiquetas.Enabled = false; 
                 }
             }
         }
@@ -38,7 +80,6 @@ namespace Make_Cotton
 
             form.metriLabel.Enabled = true;
             form.finalizarFardo.Enabled = true;
-            form.gestaoDados.Enabled = true;
         }
 
         public static void UnlockFinishButton(Form1 form)

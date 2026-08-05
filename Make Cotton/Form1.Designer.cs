@@ -185,7 +185,6 @@
             TopMenu.Size = new Size(1377, 55);
             TopMenu.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             TopMenu.TabIndex = 55;
-            TopMenu.Click += TopMenu_Click;
             TopMenu.MouseDown += barraTopo_MouseDown;
             // 
             // foreverMaximize1
@@ -196,7 +195,7 @@
             foreverMaximize1.DefaultLocation = true;
             foreverMaximize1.DownColor = Color.FromArgb(30, 0, 0, 0);
             foreverMaximize1.Font = new Font("Marlett", 12F);
-            foreverMaximize1.Location = new Point(1317, 23);
+            foreverMaximize1.Location = new Point(1323, 16);
             foreverMaximize1.Name = "foreverMaximize1";
             foreverMaximize1.OverColor = Color.FromArgb(30, 255, 255, 255);
             foreverMaximize1.Size = new Size(18, 18);
@@ -243,7 +242,7 @@
             foreverClose2.DefaultLocation = true;
             foreverClose2.DownColor = Color.FromArgb(30, 0, 0, 0);
             foreverClose2.Font = new Font("Marlett", 10F);
-            foreverClose2.Location = new Point(1344, 23);
+            foreverClose2.Location = new Point(1347, 16);
             foreverClose2.Name = "foreverClose2";
             foreverClose2.OverColor = Color.FromArgb(30, 255, 255, 255);
             foreverClose2.Size = new Size(18, 18);
@@ -473,6 +472,7 @@
             numEtiquetas.ButtonColorA = Color.WhiteSmoke;
             numEtiquetas.ButtonColorB = Color.Black;
             numEtiquetas.ButtonColorC = Color.Black;
+            numEtiquetas.Enabled = false;
             numEtiquetas.Font = new Font("Segoe UI", 10F);
             numEtiquetas.ForeColor = Color.FromArgb(64, 64, 64);
             numEtiquetas.Location = new Point(13, 8);
@@ -481,7 +481,6 @@
             numEtiquetas.Name = "numEtiquetas";
             numEtiquetas.Size = new Size(440, 30);
             numEtiquetas.TabIndex = 16;
-            numEtiquetas.Text = "foreverNumeric1";
             numEtiquetas.Value = 0L;
             numEtiquetas.ValueChanged += GerarEtiquetas;
             // 
@@ -543,6 +542,7 @@
             // 
             autoInsert.BackColor = Color.Transparent;
             autoInsert.BorderColor = Color.Silver;
+            autoInsert.Enabled = false;
             autoInsert.EnteredBorderColor = Color.Gray;
             autoInsert.EnteredColor = Color.WhiteSmoke;
             autoInsert.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
@@ -1353,7 +1353,6 @@
             gestaoDados.Controls.Add(cyberGroupBox17);
             gestaoDados.Controls.Add(cyberGroupBox16);
             gestaoDados.Controls.Add(label18);
-            gestaoDados.Enabled = false;
             gestaoDados.Font = new Font("Tahoma", 9F);
             gestaoDados.ForeColor = Color.FromArgb(53, 53, 53);
             gestaoDados.HeaderColor = Color.Transparent;

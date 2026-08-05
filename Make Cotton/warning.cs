@@ -7,6 +7,24 @@ namespace Make_Cotton
     public static class Warning
     {
 
+        public static void Error1000()
+        {
+            MessageBox.Show(
+                "[ERROR 1002] OS já ANALISADA!",
+                "Atenção - Make Cotton",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+        }
+        public static void Error1001()
+        {
+            MessageBox.Show(
+                "[ERROR 1002] O Valor da OS não pode ser menor que [6] ou NULO!",
+                "Atenção - Make Cotton",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+        }
         public static void Error1002()
         {
             MessageBox.Show(

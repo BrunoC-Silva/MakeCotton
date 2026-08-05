@@ -10,6 +10,8 @@ namespace Make_Cotton
 {
     public partial class Form1 : Form
     {
+        public static Form1 Instance { get; private set; }
+
         #region Variaveis e Instancias
         SendResults sendResults = new SendResults();
         private Random random = new Random();
@@ -17,11 +19,11 @@ namespace Make_Cotton
         public Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
         public int maquinaSelecionada = 1;
         private List<string> dadosExportados = new List<string>();
-        private int quantidadeDeEtiquetas = 0;
+        public int quantidadeDeEtiquetas = 0;
         private string arquivo;
         private string mensagem;
         public int fardosAnalisados = 0;
-
+        private bool historicoCopiasCompleto = true;
 
         #endregion
         public Form1()
@@ -47,8 +49,9 @@ namespace Make_Cotton
             {
                 InitializeComponent();
 
-                TextFormat.ativarForm(this);
+                Instance = this;
 
+                TextFormat.ativarForm(this);
 
                 //Events
                 OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
@@ -61,6 +64,7 @@ namespace Make_Cotton
                 rdMax.Leave += DuplicarValor;
                 bMax.Leave += DuplicarValor;
                 areaMax.Leave += DuplicarValor;
+                OS.Leave += LockAndUnlockMethods.leaveOS;
 
                 selectmaq.SelectedIndex = -1;
                 autoInsert.ForeColor = Color.Black;
@@ -83,8 +87,6 @@ namespace Make_Cotton
                 hourBox.Validated += TextFormat.HourFormat;
             }
         }
-
-
 
         private void DuplicarValor(object sender, EventArgs e)
         {
@@ -153,13 +155,11 @@ namespace Make_Cotton
 
         [DllImport("user32.DLL", EntryPoint = "SendMessage")]
         private static extern void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
-
         private void MoverForm()
         {
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
-
         private void barraTopo_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -246,7 +246,6 @@ namespace Make_Cotton
             }
             MessageBox.Show($"[IMPORTAÇÃO] | Arquivos importados!");
         }
-
         private void exportarDadosParam(object sender, EventArgs e)
         {
             string dadosEnviados = "";
@@ -287,35 +286,75 @@ namespace Make_Cotton
                 }
             }
         }
-
         #region COPY LOGIC
-
         [DllImport("user32.dll")]
         private static extern bool AddClipboardFormatListener(IntPtr hwnd);
         public List<string> HistoricoCopias { get; } = new();
-
-        // Receptor de mensagens do Windows
         protected override void WndProc(ref Message m)
         {
             base.WndProc(ref m);
 
-            // 0x031D = Mensagem de Ctrl+C do Windows
             if (m.Msg == 0x031D && Clipboard.ContainsText())
             {
                 try
                 {
                     string txt = Clipboard.GetText();
 
-                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter))
+                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter) && HistoricoCopias.Count < 20)
                     {
                         HistoricoCopias.Add(txt);
                     }
                 }
-                catch { /* Ignora se a clipboard estiver ocupada */ }
+                catch {  }
             }
         }
         #endregion
+        private void AutoInsertTags(object sender, EventArgs e)
+        {
 
+                textoEtiquetasNaoGeradas.Visible = false;
+
+                //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
+                numEtiquetas.Enabled = false;
+                int quantidade = 0;
+
+            for (int i = 0; i < HistoricoCopias.Count; i++)
+            {
+                if (HistoricoCopias[i].Length > 20)
+                {
+                    DungeonTextBox novotxtcustom = new DungeonTextBox();
+                    novotxtcustom.Name = "txtDinamico_" + i;
+                    novotxtcustom.Width = 220;
+                    novotxtcustom.Height = 35;
+                    novotxtcustom.Leave += VerificarTagsDuplicada;
+                    novotxtcustom.Text = HistoricoCopias[i];
+
+                    int indexAtual = minhasetiquetas.Count;
+
+                    posicaoLeft = 12 + (indexAtual % 2) * 230;
+                    posicaoTop = (indexAtual / 2) * 35;
+
+                    novotxtcustom.Left = posicaoLeft;
+                    novotxtcustom.Top = 40 + posicaoTop;
+                    pnlEtiquetas.Controls.Add(novotxtcustom);
+                    minhasetiquetas.Add(novotxtcustom);
+
+                    quantidade++;
+
+                    if(HistoricoCopias.Count > 20)
+                    {
+                        autoInsert.Enabled = false;
+                    }
+                }
+            }
+                // Limpar Clipboard e Historico de Copias
+                HistoricoCopias.Clear();
+                Clipboard.Clear();
+                //adiciona a quantidadedeetiquetas a quantidade de etiquetas geradas.
+                quantidadeDeEtiquetas = quantidade;
+
+          
+        }
         private void FormatarTextBox(object sender, EventArgs e)
         {
             if (sender is Control control)
@@ -391,43 +430,6 @@ namespace Make_Cotton
         }
         #endregion  
         //---------------------------------------------------------------------
-        private void AutoInsertTags(object sender, EventArgs e)
-        {
-            textoEtiquetasNaoGeradas.Visible = false;
-
-            //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
-            numEtiquetas.Enabled = false;
-            int quantidade = 0;
-
-            for (int i = 0; i < HistoricoCopias.Count; i++)
-            {
-                if (HistoricoCopias[i].Length > 20)
-                {
-                    DungeonTextBox novotxtcustom = new DungeonTextBox();
-                    novotxtcustom.Name = "txtDinamico_" + i;
-                    novotxtcustom.Width = 180;
-                    novotxtcustom.Height = 25;
-                    novotxtcustom.Leave += VerificarTagsDuplicada;
-                    novotxtcustom.Text = HistoricoCopias[i];
-
-                    int indexAtual = minhasetiquetas.Count;
-                    posicaoLeft = 7 + (indexAtual % 3) * 200;
-                    posicaoTop = (indexAtual / 3) * 35;
-
-                    novotxtcustom.Left = posicaoLeft;
-                    novotxtcustom.Top = 40 + posicaoTop;
-                    pnlEtiquetas.Controls.Add(novotxtcustom);
-                    minhasetiquetas.Add(novotxtcustom);
-
-                    quantidade++;
-                }
-            }
-
-            // Limpar Clipboard e Historico de Copias
-            HistoricoCopias.Clear();
-            Clipboard.Clear();
-            quantidadeDeEtiquetas = quantidade;
-        }
         private void VerificarTagsDuplicada(object sender, EventArgs e)
         {
             var color = pnlEtiquetas.BackColor;
@@ -488,6 +490,7 @@ namespace Make_Cotton
                 saveChecked();
             }
 
+            LockAndUnlockMethods.LockOs(this);
         }
         private int SaveAutoMaquinas(string text)
         {
@@ -537,30 +540,38 @@ namespace Make_Cotton
                 textbox.SelectAll();
             }
         }
-
         #region FINALIZAR E ENVIAR ARQUIVOS
         //calculate and generates archive button
         private void btnGerarArquivo_Click(object sender, EventArgs e)
         {
+            bool todosPreenchidos = true;
+
             foreach (Control ctrl in metriLabel.Controls)
             {
-                foreach (Control tx in ctrl.Controls)
+                if (ctrl is TextBox textbox)
                 {
-                    if (tx is TextBox textbox)
+                    if (string.IsNullOrEmpty(textbox.Text))
                     {
-                        if (String.IsNullOrEmpty(textbox.Text))
-                        {
-                            MessageBox.Show("Insira todos os parametros!");
-                        }
+                        textbox.BackColor = Color.Red;
+                        todosPreenchidos = false;
+                    }
+                    else
+                    {
+                        textbox.BackColor = SystemColors.Window;
                     }
                 }
-
             }
+
+            if (!todosPreenchidos)
+            {
+                MessageBox.Show("Insira todos os parâmetros!");
+                return; 
+            }
+
             resultsSend.btnGerarArquivo_Click(this);
+
             textoEtiquetasNaoGeradas.Visible = true;
             textoEtiquetasNaoGeradas.BringToFront();
-            autoInsert.Enabled = true;
-            numEtiquetas.Enabled = true;
 
         }
         private void ResetButtonClick(object sender, EventArgs e)
@@ -588,7 +599,6 @@ namespace Make_Cotton
         #endregion
         //----------------------------END FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
         #region LIMPEZA LÓGICA
-
         private void DefinirEstados()
         {
             micDefinidatext.ForeColor = Color.Gray;
@@ -607,7 +617,6 @@ namespace Make_Cotton
             bDefinidatext.Text = "● Pendente";
             areaDefinidatext.Text = "● Pendente";
         }
-
         public void Clean_Finish()
         {
             minhasetiquetas.Clear();
@@ -621,7 +630,6 @@ namespace Make_Cotton
 
             DefinirEstados();
         }
-
         public void Clean_Click(object sender, EventArgs e)
         {
 
@@ -658,12 +666,7 @@ namespace Make_Cotton
             DefinirEstados();
             LockAndUnlockMethods.LockAll(this);
         }
-
         #endregion
 
-        private void TopMenu_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
