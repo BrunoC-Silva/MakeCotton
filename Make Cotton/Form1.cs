@@ -74,23 +74,9 @@ namespace Make_Cotton
                 micMax.Validated += TextFormat.ValidarTexto_3_2;
                 uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
                 uhmlMax.Validated += TextFormat.ValidarTexto_4_1;
-                if(bMin.Text.Length <= 2)
-                {
-                    bMin.MaxLength = 2;
-                    bMax.MaxLength = 2;
 
-                bMin.Validated += TextFormat.ValidarTexto_2_1;
-                bMax.Validated += TextFormat.ValidarTexto_2_1;
-                }
-                if(bMin.Text.Length <= 3)
-                {
-                    bMin.MaxLength = 3;
-                    bMax.MaxLength = 3;
+                bMin.Leave += b;
 
-                bMin.Validated += TextFormat.ValidarTexto_3_1;
-                bMax.Validated += TextFormat.ValidarTexto_3_1;
-
-                }
                 uiMin.Validated += TextFormat.ValidarTexto_3_1;
                 uiMax.Validated += TextFormat.ValidarTexto_3_1;
                 strMin.Validated += TextFormat.ValidarTexto_3_1;
@@ -99,6 +85,26 @@ namespace Make_Cotton
                 rdMax.Validated += TextFormat.ValidarTexto_3_1;
                 DATA.Validated += TextFormat.DateFormat;
                 hourBox.Validated += TextFormat.HourFormat;
+            }
+        }
+        private void b(object sender, EventArgs e)
+        {
+            if (bMin.Text.Length <= 2)
+            {
+                bMin.MaxLength = 2;
+                bMax.MaxLength = 2;
+
+                bMin.Validated += TextFormat.ValidarTexto_2_1;
+                bMax.Validated += TextFormat.ValidarTexto_2_1;
+            }
+            if (bMin.Text.Length == 3)
+            {
+                bMin.MaxLength = 3;
+                bMax.MaxLength = 3;
+
+                bMin.Validated += TextFormat.ValidarTexto_3_1;
+                bMax.Validated += TextFormat.ValidarTexto_3_1;
+
             }
         }
         //VERIFIY DUPLICATED, DEFINED OR NOT
@@ -140,30 +146,30 @@ namespace Make_Cotton
         {
             try
             {
-            int filesDeletedcount = 0;
-            string directoryPath = @"Z:\Uster\Log";
+                int filesDeletedcount = 0;
+                string directoryPath = @"Z:\Uster\Log";
 
-            string[] txtFiles = Directory.GetFiles(directoryPath, "*.txt");
-            string[] h1Files = Directory.GetFiles(directoryPath, "*.H1");
+                string[] txtFiles = Directory.GetFiles(directoryPath, "*.txt");
+                string[] h1Files = Directory.GetFiles(directoryPath, "*.H1");
 
-            foreach (string files in txtFiles)
-            {
-                File.Delete(files);
-                filesDeletedcount++;
-            }
+                foreach (string files in txtFiles)
+                {
+                    File.Delete(files);
+                    filesDeletedcount++;
+                }
 
-            foreach (string files in h1Files)
-            {
-                File.Delete(files);
-                filesDeletedcount++;
-            }
+                foreach (string files in h1Files)
+                {
+                    File.Delete(files);
+                    filesDeletedcount++;
+                }
 
-            MessageBox.Show(
-            $"Arquivos limpos! : [{filesDeletedcount}]",
-            "Atenção - Make Cotton",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Information
-            );
+                MessageBox.Show(
+                $"Arquivos limpos! : [{filesDeletedcount}]",
+                "Atenção - Make Cotton",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+                );
 
             }
             catch
@@ -329,7 +335,7 @@ namespace Make_Cotton
                         HistoricoCopias.Add(txt);
                     }
                 }
-                catch (Exception e){ MessageBox.Show(e.Message); }
+                catch (Exception e) { MessageBox.Show(e.Message); }
             }
         }
         #endregion
@@ -337,11 +343,11 @@ namespace Make_Cotton
         private void AutoInsertTags(object sender, EventArgs e)
         {
 
-                textoEtiquetasNaoGeradas.Visible = false;
+            textoEtiquetasNaoGeradas.Visible = false;
 
-                //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
-                numEtiquetas.Enabled = false;
-                int quantidade = 0;
+            //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
+            numEtiquetas.Enabled = false;
+            int quantidade = 0;
 
             for (int i = 0; i < HistoricoCopias.Count; i++)
             {
@@ -366,18 +372,18 @@ namespace Make_Cotton
 
                     quantidade++;
 
-                    if(HistoricoCopias.Count > 20)
+                    if (HistoricoCopias.Count > 20)
                     {
                         autoInsert.Enabled = false;
                     }
                 }
             }
-                // Limpar Clipboard e Historico de Copias
-                HistoricoCopias.Clear();
-                Clipboard.Clear();
-                //adiciona a quantidadedeetiquetas a quantidade de etiquetas geradas.
-                quantidadeDeEtiquetas = quantidade;
-                contadorDeEtiquetas.Text = $"{contarEtiquetas += quantidade}";
+            // Limpar Clipboard e Historico de Copias
+            HistoricoCopias.Clear();
+            Clipboard.Clear();
+            //adiciona a quantidadedeetiquetas a quantidade de etiquetas geradas.
+            quantidadeDeEtiquetas = quantidade;
+            contadorDeEtiquetas.Text = $"{contarEtiquetas += quantidade}";
 
         }
         private void FormatarTextBox(object sender, EventArgs e)
@@ -562,7 +568,7 @@ namespace Make_Cotton
 
         private void SelecionarMaq(object sender, EventArgs e)
         {
-            if(selectmaq.Items.Count == 9)
+            if (selectmaq.Items.Count == 9)
             {
                 selectmaq.Items.RemoveAt(0);
             }
@@ -592,7 +598,7 @@ namespace Make_Cotton
             if (!todosPreenchidos)
             {
                 MessageBox.Show("Insira todos os parâmetros!");
-                return; 
+                return;
             }
 
             resultsSend.btnGerarArquivo_Click(this);
@@ -645,9 +651,17 @@ namespace Make_Cotton
         }
         public void Clean_Finish()
         {
-            contadorDeEtiquetas.Text = "";
+            contadorDeEtiquetas.Text = "0";
             minhasetiquetas.Clear();
-            pnlEtiquetas.Controls.Clear();
+            
+            for(int i = pnlEtiquetas.Controls.Count - 1; i >= 0; i--)
+            {
+                if (pnlEtiquetas.Controls[i] is DungeonTextBox textbox)
+                {
+                    textbox.Dispose();
+                }
+            }
+
             HistoricoCopias.Clear();
             quantidadeDeEtiquetas = 0;
             numEtiquetas.Text = "";
@@ -694,6 +708,7 @@ namespace Make_Cotton
             LockAndUnlockMethods.LockAll(this);
         }
         #endregion
+
 
     }
 }

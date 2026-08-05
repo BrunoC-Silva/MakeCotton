@@ -59,7 +59,8 @@
             RESET = new ReaLTaiizor.Controls.Button();
             confirmar = new ReaLTaiizor.Controls.Button();
             pnlEtiquetas = new ReaLTaiizor.Controls.GroupBox();
-            cyberGroupBox1 = new ReaLTaiizor.Controls.CyberGroupBox();
+            contadorBox = new ReaLTaiizor.Controls.CyberGroupBox();
+            contadorDeEtiquetas = new Label();
             textoEtiquetasNaoGeradas = new Label();
             ss = new ReaLTaiizor.Controls.GroupBox();
             metriLabel = new GroupBox();
@@ -140,7 +141,6 @@
             finalizarFardo = new ReaLTaiizor.Controls.GroupBox();
             label1 = new Label();
             Finish = new ReaLTaiizor.Controls.Button();
-            contadorDeEtiquetas = new Label();
             TopMenu = new ReaLTaiizor.Controls.GroupBox();
             TopMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -150,7 +150,7 @@
             cyberGroupBox15.SuspendLayout();
             TagsGroupBox.SuspendLayout();
             pnlEtiquetas.SuspendLayout();
-            cyberGroupBox1.SuspendLayout();
+            contadorBox.SuspendLayout();
             ss.SuspendLayout();
             metriLabel.SuspendLayout();
             dadosFechamento.SuspendLayout();
@@ -628,7 +628,7 @@
             pnlEtiquetas.BaseColor = Color.Transparent;
             pnlEtiquetas.BorderColorG = Color.FromArgb(159, 159, 161);
             pnlEtiquetas.BorderColorH = Color.Transparent;
-            pnlEtiquetas.Controls.Add(cyberGroupBox1);
+            pnlEtiquetas.Controls.Add(contadorBox);
             pnlEtiquetas.Controls.Add(textoEtiquetasNaoGeradas);
             pnlEtiquetas.Font = new Font("Tahoma", 9F);
             pnlEtiquetas.ForeColor = Color.FromArgb(53, 53, 53);
@@ -642,38 +642,49 @@
             pnlEtiquetas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             pnlEtiquetas.TabIndex = 10;
             // 
-            // cyberGroupBox1
+            // contadorBox
             // 
-            cyberGroupBox1.Alpha = 20;
-            cyberGroupBox1.BackColor = Color.Transparent;
-            cyberGroupBox1.Background = true;
-            cyberGroupBox1.Background_WidthPen = 3F;
-            cyberGroupBox1.BackgroundPen = true;
-            cyberGroupBox1.ColorBackground = Color.White;
-            cyberGroupBox1.ColorBackground_1 = Color.FromArgb(37, 52, 68);
-            cyberGroupBox1.ColorBackground_2 = Color.FromArgb(41, 63, 86);
-            cyberGroupBox1.ColorBackground_Pen = Color.FromArgb(224, 224, 224);
-            cyberGroupBox1.ColorLighting = Color.FromArgb(29, 200, 238);
-            cyberGroupBox1.ColorPen_1 = Color.FromArgb(37, 52, 68);
-            cyberGroupBox1.ColorPen_2 = Color.FromArgb(41, 63, 86);
-            cyberGroupBox1.Controls.Add(contadorDeEtiquetas);
-            cyberGroupBox1.CyberGroupBoxStyle = ReaLTaiizor.Enum.Cyber.StateStyle.Custom;
-            cyberGroupBox1.ForeColor = Color.FromArgb(64, 64, 64);
-            cyberGroupBox1.Lighting = false;
-            cyberGroupBox1.LinearGradient_Background = false;
-            cyberGroupBox1.LinearGradientPen = false;
-            cyberGroupBox1.Location = new Point(216, 16);
-            cyberGroupBox1.Name = "cyberGroupBox1";
-            cyberGroupBox1.PenWidth = 15;
-            cyberGroupBox1.RGB = false;
-            cyberGroupBox1.Rounding = true;
-            cyberGroupBox1.RoundingInt = 60;
-            cyberGroupBox1.Size = new Size(45, 36);
-            cyberGroupBox1.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            cyberGroupBox1.TabIndex = 93;
-            cyberGroupBox1.Tag = "Cyber";
-            cyberGroupBox1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-            cyberGroupBox1.Timer_RGB = 300;
+            contadorBox.Alpha = 20;
+            contadorBox.BackColor = Color.Transparent;
+            contadorBox.Background = true;
+            contadorBox.Background_WidthPen = 3F;
+            contadorBox.BackgroundPen = true;
+            contadorBox.ColorBackground = Color.White;
+            contadorBox.ColorBackground_1 = Color.FromArgb(37, 52, 68);
+            contadorBox.ColorBackground_2 = Color.FromArgb(41, 63, 86);
+            contadorBox.ColorBackground_Pen = Color.FromArgb(224, 224, 224);
+            contadorBox.ColorLighting = Color.FromArgb(29, 200, 238);
+            contadorBox.ColorPen_1 = Color.FromArgb(37, 52, 68);
+            contadorBox.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            contadorBox.Controls.Add(contadorDeEtiquetas);
+            contadorBox.CyberGroupBoxStyle = ReaLTaiizor.Enum.Cyber.StateStyle.Custom;
+            contadorBox.ForeColor = Color.FromArgb(64, 64, 64);
+            contadorBox.Lighting = false;
+            contadorBox.LinearGradient_Background = false;
+            contadorBox.LinearGradientPen = false;
+            contadorBox.Location = new Point(216, 16);
+            contadorBox.Name = "contadorBox";
+            contadorBox.PenWidth = 15;
+            contadorBox.RGB = false;
+            contadorBox.Rounding = true;
+            contadorBox.RoundingInt = 60;
+            contadorBox.Size = new Size(45, 36);
+            contadorBox.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            contadorBox.TabIndex = 93;
+            contadorBox.Tag = "Cyber";
+            contadorBox.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            contadorBox.Timer_RGB = 300;
+            // 
+            // contadorDeEtiquetas
+            // 
+            contadorDeEtiquetas.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            contadorDeEtiquetas.ForeColor = Color.Gray;
+            contadorDeEtiquetas.Location = new Point(3, 6);
+            contadorDeEtiquetas.Name = "contadorDeEtiquetas";
+            contadorDeEtiquetas.Size = new Size(42, 24);
+            contadorDeEtiquetas.TabIndex = 77;
+            contadorDeEtiquetas.Text = "0";
+            contadorDeEtiquetas.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // textoEtiquetasNaoGeradas
             // 
@@ -953,7 +964,7 @@
             // 
             bMin.BackColor = Color.White;
             bMin.Location = new Point(133, 289);
-            bMin.MaxLength = 2;
+            bMin.MaxLength = 3;
             bMin.Name = "bMin";
             bMin.Size = new Size(201, 22);
             bMin.TabIndex = 10;
@@ -974,7 +985,7 @@
             // 
             bMax.BackColor = Color.White;
             bMax.Location = new Point(355, 289);
-            bMax.MaxLength = 2;
+            bMax.MaxLength = 3;
             bMax.Name = "bMax";
             bMax.Size = new Size(201, 22);
             bMax.TabIndex = 11;
@@ -1776,17 +1787,6 @@
             Finish.TextAlignment = StringAlignment.Center;
             Finish.Click += btnGerarArquivo_Click;
             // 
-            // contadorDeEtiquetas
-            // 
-            contadorDeEtiquetas.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            contadorDeEtiquetas.ForeColor = Color.Gray;
-            contadorDeEtiquetas.Location = new Point(3, 6);
-            contadorDeEtiquetas.Name = "contadorDeEtiquetas";
-            contadorDeEtiquetas.Size = new Size(42, 24);
-            contadorDeEtiquetas.TabIndex = 77;
-            contadorDeEtiquetas.Text = "0";
-            contadorDeEtiquetas.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1813,7 +1813,7 @@
             cyberGroupBox15.ResumeLayout(false);
             TagsGroupBox.ResumeLayout(false);
             pnlEtiquetas.ResumeLayout(false);
-            cyberGroupBox1.ResumeLayout(false);
+            contadorBox.ResumeLayout(false);
             ss.ResumeLayout(false);
             ss.PerformLayout();
             metriLabel.ResumeLayout(false);
@@ -1951,7 +1951,7 @@
         private Panel barra;
         private ReaLTaiizor.Controls.ForeverMaximize foreverMaximize1;
         private ReaLTaiizor.Controls.ForeverMinimize foreverMinimize1;
-        private ReaLTaiizor.Controls.CyberGroupBox cyberGroupBox1;
+        private ReaLTaiizor.Controls.CyberGroupBox contadorBox;
         private Label contadorDeEtiquetas;
     }
 }
