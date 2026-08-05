@@ -32,6 +32,7 @@
         {
             ReaLTaiizor.Controls.GroupBox TopMenu;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            foreverMinimize1 = new ReaLTaiizor.Controls.ForeverMinimize();
             foreverMaximize1 = new ReaLTaiizor.Controls.ForeverMaximize();
             barra = new Panel();
             fardosText = new ReaLTaiizor.Controls.Button();
@@ -58,6 +59,7 @@
             RESET = new ReaLTaiizor.Controls.Button();
             confirmar = new ReaLTaiizor.Controls.Button();
             pnlEtiquetas = new ReaLTaiizor.Controls.GroupBox();
+            cyberGroupBox1 = new ReaLTaiizor.Controls.CyberGroupBox();
             textoEtiquetasNaoGeradas = new Label();
             ss = new ReaLTaiizor.Controls.GroupBox();
             metriLabel = new GroupBox();
@@ -138,6 +140,7 @@
             finalizarFardo = new ReaLTaiizor.Controls.GroupBox();
             label1 = new Label();
             Finish = new ReaLTaiizor.Controls.Button();
+            contadorDeEtiquetas = new Label();
             TopMenu = new ReaLTaiizor.Controls.GroupBox();
             TopMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -147,6 +150,7 @@
             cyberGroupBox15.SuspendLayout();
             TagsGroupBox.SuspendLayout();
             pnlEtiquetas.SuspendLayout();
+            cyberGroupBox1.SuspendLayout();
             ss.SuspendLayout();
             metriLabel.SuspendLayout();
             dadosFechamento.SuspendLayout();
@@ -169,6 +173,7 @@
             TopMenu.BaseColor = Color.Transparent;
             TopMenu.BorderColorG = Color.Transparent;
             TopMenu.BorderColorH = Color.Transparent;
+            TopMenu.Controls.Add(foreverMinimize1);
             TopMenu.Controls.Add(foreverMaximize1);
             TopMenu.Controls.Add(barra);
             TopMenu.Controls.Add(fardosText);
@@ -186,6 +191,22 @@
             TopMenu.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             TopMenu.TabIndex = 55;
             TopMenu.MouseDown += barraTopo_MouseDown;
+            // 
+            // foreverMinimize1
+            // 
+            foreverMinimize1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreverMinimize1.BackColor = Color.FromArgb(18, 42, 70);
+            foreverMinimize1.BaseColor = Color.FromArgb(18, 42, 70);
+            foreverMinimize1.DefaultLocation = true;
+            foreverMinimize1.DownColor = Color.FromArgb(30, 0, 0, 0);
+            foreverMinimize1.Font = new Font("Marlett", 12F);
+            foreverMinimize1.Location = new Point(1299, 16);
+            foreverMinimize1.Name = "foreverMinimize1";
+            foreverMinimize1.OverColor = Color.FromArgb(30, 255, 255, 255);
+            foreverMinimize1.Size = new Size(18, 18);
+            foreverMinimize1.TabIndex = 95;
+            foreverMinimize1.Text = "foreverMinimize1";
+            foreverMinimize1.TextColor = Color.FromArgb(243, 243, 243);
             // 
             // foreverMaximize1
             // 
@@ -207,7 +228,7 @@
             // 
             barra.BackColor = Color.Silver;
             barra.Enabled = false;
-            barra.Location = new Point(1302, 20);
+            barra.Location = new Point(1280, 20);
             barra.MaximumSize = new Size(1, 30);
             barra.MinimumSize = new Size(1, 30);
             barra.Name = "barra";
@@ -225,7 +246,7 @@
             fardosText.Image = null;
             fardosText.ImageAlign = ContentAlignment.MiddleLeft;
             fardosText.InactiveColor = Color.FromArgb(26, 50, 84);
-            fardosText.Location = new Point(1129, 23);
+            fardosText.Location = new Point(1107, 23);
             fardosText.Name = "fardosText";
             fardosText.PressedBorderColor = Color.Transparent;
             fardosText.PressedColor = Color.Transparent;
@@ -390,7 +411,7 @@
             selectmaq.EnabledCalc = true;
             selectmaq.FormattingEnabled = true;
             selectmaq.ItemHeight = 20;
-            selectmaq.Items.AddRange(new object[] { "[Manual] Uster", "[Manual] Premier", "[Auto] Uster [1]", "[Auto] Premier [2]", "[Auto] Premier [3]", "[Auto] Premier [4]", "[Auto] Premier [5]", "[Auto] Premier [6]" });
+            selectmaq.Items.AddRange(new object[] { "Selecionar máquina...", "[Manual] Uster", "[Manual] Premier", "[Auto] Uster [1]", "[Auto] Premier [2]", "[Auto] Premier [3]", "[Auto] Premier [4]", "[Auto] Premier [5]", "[Auto] Premier [6]" });
             selectmaq.Location = new Point(235, 69);
             selectmaq.Name = "selectmaq";
             selectmaq.Size = new Size(230, 26);
@@ -573,7 +594,7 @@
             RESET.Name = "RESET";
             RESET.PressedBorderColor = Color.FromArgb(224, 224, 224);
             RESET.PressedColor = Color.FromArgb(224, 224, 224);
-            RESET.Size = new Size(224, 36);
+            RESET.Size = new Size(182, 36);
             RESET.TabIndex = 16;
             RESET.Text = "RESET ↻";
             RESET.TextAlignment = StringAlignment.Center;
@@ -589,11 +610,11 @@
             confirmar.Image = null;
             confirmar.ImageAlign = ContentAlignment.MiddleLeft;
             confirmar.InactiveColor = Color.FromArgb(44, 70, 103);
-            confirmar.Location = new Point(254, 456);
+            confirmar.Location = new Point(293, 456);
             confirmar.Name = "confirmar";
             confirmar.PressedBorderColor = Color.Black;
             confirmar.PressedColor = Color.Black;
-            confirmar.Size = new Size(221, 36);
+            confirmar.Size = new Size(182, 36);
             confirmar.TabIndex = 15;
             confirmar.Text = "CONFIRMAR  ✓";
             confirmar.TextAlignment = StringAlignment.Center;
@@ -607,6 +628,7 @@
             pnlEtiquetas.BaseColor = Color.Transparent;
             pnlEtiquetas.BorderColorG = Color.FromArgb(159, 159, 161);
             pnlEtiquetas.BorderColorH = Color.Transparent;
+            pnlEtiquetas.Controls.Add(cyberGroupBox1);
             pnlEtiquetas.Controls.Add(textoEtiquetasNaoGeradas);
             pnlEtiquetas.Font = new Font("Tahoma", 9F);
             pnlEtiquetas.ForeColor = Color.FromArgb(53, 53, 53);
@@ -619,6 +641,39 @@
             pnlEtiquetas.Size = new Size(475, 409);
             pnlEtiquetas.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             pnlEtiquetas.TabIndex = 10;
+            // 
+            // cyberGroupBox1
+            // 
+            cyberGroupBox1.Alpha = 20;
+            cyberGroupBox1.BackColor = Color.Transparent;
+            cyberGroupBox1.Background = true;
+            cyberGroupBox1.Background_WidthPen = 3F;
+            cyberGroupBox1.BackgroundPen = true;
+            cyberGroupBox1.ColorBackground = Color.White;
+            cyberGroupBox1.ColorBackground_1 = Color.FromArgb(37, 52, 68);
+            cyberGroupBox1.ColorBackground_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox1.ColorBackground_Pen = Color.FromArgb(224, 224, 224);
+            cyberGroupBox1.ColorLighting = Color.FromArgb(29, 200, 238);
+            cyberGroupBox1.ColorPen_1 = Color.FromArgb(37, 52, 68);
+            cyberGroupBox1.ColorPen_2 = Color.FromArgb(41, 63, 86);
+            cyberGroupBox1.Controls.Add(contadorDeEtiquetas);
+            cyberGroupBox1.CyberGroupBoxStyle = ReaLTaiizor.Enum.Cyber.StateStyle.Custom;
+            cyberGroupBox1.ForeColor = Color.FromArgb(64, 64, 64);
+            cyberGroupBox1.Lighting = false;
+            cyberGroupBox1.LinearGradient_Background = false;
+            cyberGroupBox1.LinearGradientPen = false;
+            cyberGroupBox1.Location = new Point(216, 16);
+            cyberGroupBox1.Name = "cyberGroupBox1";
+            cyberGroupBox1.PenWidth = 15;
+            cyberGroupBox1.RGB = false;
+            cyberGroupBox1.Rounding = true;
+            cyberGroupBox1.RoundingInt = 60;
+            cyberGroupBox1.Size = new Size(45, 36);
+            cyberGroupBox1.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            cyberGroupBox1.TabIndex = 93;
+            cyberGroupBox1.Tag = "Cyber";
+            cyberGroupBox1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            cyberGroupBox1.Timer_RGB = 300;
             // 
             // textoEtiquetasNaoGeradas
             // 
@@ -1328,10 +1383,10 @@
             // 
             saveauto.BackColor = Color.White;
             saveauto.Checked = false;
-            saveauto.CheckedBackColor = Color.White;
-            saveauto.CheckedBorderColor = Color.FromArgb(224, 224, 224);
-            saveauto.CheckedDisabledColor = Color.White;
-            saveauto.CheckedEnabledColor = Color.FromArgb(224, 224, 224);
+            saveauto.CheckedBackColor = Color.FromArgb(224, 224, 224);
+            saveauto.CheckedBorderColor = Color.Gray;
+            saveauto.CheckedDisabledColor = Color.FromArgb(0, 0, 192);
+            saveauto.CheckedEnabledColor = Color.Blue;
             saveauto.Enable = true;
             saveauto.Font = new Font("Microsoft Sans Serif", 9F);
             saveauto.ForeColor = Color.FromArgb(116, 125, 132);
@@ -1721,6 +1776,17 @@
             Finish.TextAlignment = StringAlignment.Center;
             Finish.Click += btnGerarArquivo_Click;
             // 
+            // contadorDeEtiquetas
+            // 
+            contadorDeEtiquetas.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            contadorDeEtiquetas.ForeColor = Color.Gray;
+            contadorDeEtiquetas.Location = new Point(3, 6);
+            contadorDeEtiquetas.Name = "contadorDeEtiquetas";
+            contadorDeEtiquetas.Size = new Size(42, 24);
+            contadorDeEtiquetas.TabIndex = 77;
+            contadorDeEtiquetas.Text = "0";
+            contadorDeEtiquetas.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1747,6 +1813,7 @@
             cyberGroupBox15.ResumeLayout(false);
             TagsGroupBox.ResumeLayout(false);
             pnlEtiquetas.ResumeLayout(false);
+            cyberGroupBox1.ResumeLayout(false);
             ss.ResumeLayout(false);
             ss.PerformLayout();
             metriLabel.ResumeLayout(false);
@@ -1883,5 +1950,8 @@
         public ReaLTaiizor.Controls.Button fardosText;
         private Panel barra;
         private ReaLTaiizor.Controls.ForeverMaximize foreverMaximize1;
+        private ReaLTaiizor.Controls.ForeverMinimize foreverMinimize1;
+        private ReaLTaiizor.Controls.CyberGroupBox cyberGroupBox1;
+        private Label contadorDeEtiquetas;
     }
 }

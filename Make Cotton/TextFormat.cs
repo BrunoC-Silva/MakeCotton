@@ -11,11 +11,19 @@ namespace Make_Cotton
         static Form1 form;
         static LoginForm form2;
         public static bool logar = false;
+
+        public static void AutoSelecionarTodoTexto(object sender, EventArgs e)
+        {
+            if (sender is TextBox textbox)
+            {
+                textbox.SelectAll();
+            }
+        }
+
         public static void ativarForm2(LoginForm newform)
         {
             form2 = newform;
         }
-
 
         public static bool LoginLiberado(bool value)
         {
@@ -58,6 +66,8 @@ namespace Make_Cotton
             form.avisoFaixasNaoDefinidas.ForeColor = Color.Green;
         }
 
+
+        #region FORMATAÇÃO
         public static void ValidarTexto_4_1(object sender, EventArgs e)
         {
             if (faixasNaoDefinidas == false)
@@ -198,5 +208,6 @@ namespace Make_Cotton
                 }
             }
         }
+        #endregion
     }
 }

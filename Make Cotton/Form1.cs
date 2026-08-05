@@ -10,9 +10,8 @@ namespace Make_Cotton
 {
     public partial class Form1 : Form
     {
-        public static Form1 Instance { get; private set; }
-
         #region Variaveis e Instancias
+        public static Form1 Instance { get; private set; }
         SendResults sendResults = new SendResults();
         private Random random = new Random();
         public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
@@ -24,7 +23,7 @@ namespace Make_Cotton
         private string mensagem;
         public int fardosAnalisados = 0;
         private bool historicoCopiasCompleto = true;
-
+        int contarEtiquetas = 0;
         #endregion
         public Form1()
         {
@@ -66,7 +65,7 @@ namespace Make_Cotton
                 areaMax.Leave += DuplicarValor;
                 OS.Leave += LockAndUnlockMethods.leaveOS;
 
-                selectmaq.SelectedIndex = -1;
+                selectmaq.Click += SelecionarMaq;
                 autoInsert.ForeColor = Color.Black;
                 RESET.ForeColor = Color.Black;
 
@@ -75,8 +74,23 @@ namespace Make_Cotton
                 micMax.Validated += TextFormat.ValidarTexto_3_2;
                 uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
                 uhmlMax.Validated += TextFormat.ValidarTexto_4_1;
+                if(bMin.Text.Length <= 2)
+                {
+                    bMin.MaxLength = 2;
+                    bMax.MaxLength = 2;
+
                 bMin.Validated += TextFormat.ValidarTexto_2_1;
                 bMax.Validated += TextFormat.ValidarTexto_2_1;
+                }
+                if(bMin.Text.Length <= 3)
+                {
+                    bMin.MaxLength = 3;
+                    bMax.MaxLength = 3;
+
+                bMin.Validated += TextFormat.ValidarTexto_3_1;
+                bMax.Validated += TextFormat.ValidarTexto_3_1;
+
+                }
                 uiMin.Validated += TextFormat.ValidarTexto_3_1;
                 uiMax.Validated += TextFormat.ValidarTexto_3_1;
                 strMin.Validated += TextFormat.ValidarTexto_3_1;
@@ -87,7 +101,7 @@ namespace Make_Cotton
                 hourBox.Validated += TextFormat.HourFormat;
             }
         }
-
+        //VERIFIY DUPLICATED, DEFINED OR NOT
         private void DuplicarValor(object sender, EventArgs e)
         {
             if (sender is TextBox textbox)
@@ -121,9 +135,11 @@ namespace Make_Cotton
 
             }
         }
-
+        //DELET ARCHIVES FROM USTER > LOGS
         private void DeletFilesButton(object sender, EventArgs e)
         {
+            try
+            {
             int filesDeletedcount = 0;
             string directoryPath = @"Z:\Uster\Log";
 
@@ -148,8 +164,15 @@ namespace Make_Cotton
             MessageBoxButtons.OK,
             MessageBoxIcon.Information
             );
+
+            }
+            catch
+            {
+                MessageBox.Show("Caminho Inválido!");
+            }
         }
 
+        #region TOP SCREEN MOVE WITH MOUSEDOWN EVENT
         [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
         private static extern void ReleaseCapture();
 
@@ -167,8 +190,8 @@ namespace Make_Cotton
                 MoverForm();
             }
         }
-
-        /* BOTAO DE AJUDA DESATIVADOSSS
+        #endregion
+        /* HELP BUTTON [DISABLED]
         private void telaDeTermos(object sender, EventArgs e)
         {
             LoginForm tela = new LoginForm();
@@ -183,7 +206,7 @@ namespace Make_Cotton
             tela.ShowDialog();
         }
         */
-
+        #region IMPORT AND EXPORT BUTTONS
         private void importarDadosParam(object sender, EventArgs e)
         {
             List<string> mensagemLinha = new List<string>();
@@ -286,7 +309,8 @@ namespace Make_Cotton
                 }
             }
         }
-        #region COPY LOGIC
+        #endregion
+        #region CLIPBOARD COPY LOGIC 
         [DllImport("user32.dll")]
         private static extern bool AddClipboardFormatListener(IntPtr hwnd);
         public List<string> HistoricoCopias { get; } = new();
@@ -300,15 +324,16 @@ namespace Make_Cotton
                 {
                     string txt = Clipboard.GetText();
 
-                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter) && HistoricoCopias.Count < 20)
+                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter) && HistoricoCopias.Count < 21)
                     {
                         HistoricoCopias.Add(txt);
                     }
                 }
-                catch {  }
+                catch (Exception e){ MessageBox.Show(e.Message); }
             }
         }
         #endregion
+        #region GERAR ETIQUETAS
         private void AutoInsertTags(object sender, EventArgs e)
         {
 
@@ -335,7 +360,7 @@ namespace Make_Cotton
                     posicaoTop = (indexAtual / 2) * 35;
 
                     novotxtcustom.Left = posicaoLeft;
-                    novotxtcustom.Top = 40 + posicaoTop;
+                    novotxtcustom.Top = 60 + posicaoTop;
                     pnlEtiquetas.Controls.Add(novotxtcustom);
                     minhasetiquetas.Add(novotxtcustom);
 
@@ -352,8 +377,8 @@ namespace Make_Cotton
                 Clipboard.Clear();
                 //adiciona a quantidadedeetiquetas a quantidade de etiquetas geradas.
                 quantidadeDeEtiquetas = quantidade;
+                contadorDeEtiquetas.Text = $"{contarEtiquetas += quantidade}";
 
-          
         }
         private void FormatarTextBox(object sender, EventArgs e)
         {
@@ -368,20 +393,12 @@ namespace Make_Cotton
             }
 
         }
-        #region GERAR ETIQUETAS
 
         int quantidadeanterior = 0;
         int i = 0;
         int posicaoTop = 0;
         int posicaoLeft = 17;
 
-        //SELECT AND CREATE DETERMINATED NUMBER OF LABELS
-        /// <summary>
-        /// Logica para geração de ETIQUETAS.
-        /// </summary>
-        /// <param name="sender">RECEBE O CLICK</param>
-        /// <param name="e"></param>
-        /// 
         private void GerarEtiquetas(object sender, EventArgs e)
         {
             int quantidade = (int)numEtiquetas.Value;
@@ -409,9 +426,9 @@ namespace Make_Cotton
                 novotxtcustom.TextChanged += FormatarTextBox;
                 posicaoLeft = 12 + (minhasetiquetas.Count % 2) * 230;
                 posicaoTop = (minhasetiquetas.Count / 2) * 35;
-
+                contadorDeEtiquetas.Text = $"{numEtiquetas.Value}";
                 novotxtcustom.Left = posicaoLeft;
-                novotxtcustom.Top = 40 + posicaoTop;
+                novotxtcustom.Top = 60 + posicaoTop;
 
                 pnlEtiquetas.Controls.Add(novotxtcustom);
                 minhasetiquetas.Add(novotxtcustom);
@@ -423,13 +440,12 @@ namespace Make_Cotton
                     pnlEtiquetas.Controls.RemoveAt(pnlEtiquetas.Controls.Count - 1);
                     minhasetiquetas.RemoveAt(minhasetiquetas.Count - 1);
                     i--;
+                    contadorDeEtiquetas.Text = $"{numEtiquetas.Value}";
+
                 }
             }
             quantidadeanterior = quantidade;
-
         }
-        #endregion  
-        //---------------------------------------------------------------------
         private void VerificarTagsDuplicada(object sender, EventArgs e)
         {
             var color = pnlEtiquetas.BackColor;
@@ -512,6 +528,7 @@ namespace Make_Cotton
             {
                 saveauto.Checked = true;
                 saveauto.Enable = false;
+
                 MessageBox.Show(
                 $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
                 "Atenção - Make Cotton",
@@ -524,6 +541,7 @@ namespace Make_Cotton
             {
                 saveauto.Checked = false;
                 saveauto.Enable = false;
+
                 MessageBox.Show(
                 $"Selecionado: [Save Manual]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
                 "Atenção - Make Cotton",
@@ -533,11 +551,20 @@ namespace Make_Cotton
                 fardosAnalisados += quantidadeDeEtiquetas;
             }
         }
+        #endregion  
         private void AutoSelecionarTodoTexto(object sender, EventArgs e)
         {
             if (sender is TextBox textbox)
             {
                 textbox.SelectAll();
+            }
+        }
+
+        private void SelecionarMaq(object sender, EventArgs e)
+        {
+            if(selectmaq.Items.Count == 9)
+            {
+                selectmaq.Items.RemoveAt(0);
             }
         }
         #region FINALIZAR E ENVIAR ARQUIVOS
@@ -597,9 +624,8 @@ namespace Make_Cotton
             autoInsert.Enabled = true;
         }
         #endregion
-        //----------------------------END FINISH AND SEND ARCHIRVE LOGIC----------------------------------------------
         #region LIMPEZA LÓGICA
-        private void DefinirEstados()
+        private void DefinirTextosEstados()
         {
             micDefinidatext.ForeColor = Color.Gray;
             lenDefinidatext.ForeColor = Color.Gray;
@@ -619,6 +645,7 @@ namespace Make_Cotton
         }
         public void Clean_Finish()
         {
+            contadorDeEtiquetas.Text = "";
             minhasetiquetas.Clear();
             pnlEtiquetas.Controls.Clear();
             HistoricoCopias.Clear();
@@ -628,7 +655,7 @@ namespace Make_Cotton
             saveauto.Checked = false;
             maquinaSelecionada = 0;
 
-            DefinirEstados();
+            DefinirTextosEstados();
         }
         public void Clean_Click(object sender, EventArgs e)
         {
@@ -663,7 +690,7 @@ namespace Make_Cotton
                     textbox.Text = String.Empty;
                 }
             }
-            DefinirEstados();
+            DefinirTextosEstados();
             LockAndUnlockMethods.LockAll(this);
         }
         #endregion
