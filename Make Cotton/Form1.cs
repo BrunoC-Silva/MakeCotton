@@ -1,61 +1,94 @@
+using Org.BouncyCastle.Asn1.X509;
 using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Linq;
 using System.Linq.Expressions;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 
 namespace Make_Cotton
 {
+
     public partial class Form1 : Form
     {
         #region Variaveis e Instancias
-        public static Form1 Instance { get; private set; }
-        SendResults sendResults = new SendResults();
-        private Random random = new Random();
-        public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>();
-        public Dictionary<string, int> dadosArmazenados = new Dictionary<string, int>();
-        public int maquinaSelecionada = 1;
-        private List<string> dadosExportados = new List<string>();
-        public int quantidadeDeEtiquetas = 0;
-        private string arquivo;
-        private string mensagem;
-        public int fardosAnalisados = 0;
-        private bool historicoCopiasCompleto = true;
-        int contarEtiquetas = 0;
+        public static Form1 instanciastatica;
+        // ---- Configuração do Hook ----
+        private const int WH_KEYBOARD_LL = 13;
+        private const int WM_KEYDOWN = 0x0100;
+        private const int WM_SYSKEYDOWN = 0x0104;
+
+        private static LowLevelKeyboardProc _proc = HookCallback;
+        private static IntPtr _hookID = IntPtr.Zero;
+
+        private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
+
+        // ---- Imports da WinAPI ----
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern bool UnhookWindowsHookEx(IntPtr hhk);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr GetModuleHandle(string lpModuleName);
+
+        public static Form1 Instance { get; private set; } // instancia do forms
+        SendResults sendResults = new SendResults(); // instancia do sendResults
+        private Random random = new Random(); // instancia do Random
+        private static AnalisePopUp popupInstance;
+
+        public int maquinaSelecionada = 1; // maquina selecionada
+        private List<string> dadosExportados = new List<string>(); // exportar metricas
+        public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>(); // armazena as etiquetas geradas
+        public int quantidadeDeEtiquetas = 0; // messagebox quantidade de etiquetas confirmadas
+        public int fardosAnalisados = 0; // representa o fardos analisados do header
+        private string arquivo; // arquivo para o importar dados
+        private string mensagem; // arquivo importar dados
+
+
+        //Update region
+        public string porWhat = "porParam"; // salva qual por foi selecionado (POR PARAMETRO/POR ETIQUETA)
+        private static bool porEtiqueta = false;
+        public bool cleanContext = true;
+        public int enumeradorDeArquivosSalvos = 0;
+        public static bool modoConsultor = false;
         #endregion
         public Form1()
         {
+            instanciastatica = this;
             this.AutoSize = true;
             this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Clipboard.Clear();
             AddClipboardFormatListener(this.Handle);
 
 
-            using (var loginForm = new LoginForm())
-            {
-                // Exibe como diálogo modal
-                var result = loginForm.ShowDialog();
-
-                if (result == DialogResult.OK)
-                {
-                    // Usuário logou com sucesso
-                }
-            }
-
             if (TextFormat.logar == true)
             {
                 InitializeComponent();
+                typeof(Form).InvokeMember("DoubleBuffered",
+                    BindingFlags.SetProperty | BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, this, new object[] { true });
 
                 Instance = this;
+                _hookID = SetHook(_proc);
 
                 TextFormat.ativarForm(this);
 
-                //Events
                 OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
 
-                //Param
                 micMax.Leave += DuplicarValor;
                 uhmlMax.Leave += DuplicarValor;
                 uiMax.Leave += DuplicarValor;
@@ -64,18 +97,24 @@ namespace Make_Cotton
                 bMax.Leave += DuplicarValor;
                 areaMax.Leave += DuplicarValor;
                 OS.Leave += LockAndUnlockMethods.leaveOS;
+                bMin.Leave += b;
 
                 selectmaq.Click += SelecionarMaq;
+                modoCaptura.Cursor = Cursors.Hand;
                 autoInsert.ForeColor = Color.Black;
                 RESET.ForeColor = Color.Black;
+                fardosText.ForeColor = Color.DarkGray;
+                selecManual.ForeColor = Color.White;
+                selecAutomatica.ForeColor = Color.DarkGray;
+                porParam.ForeColor = Color.DarkGray;
+                porEtiq.ForeColor = Color.DarkGray;
+                adicionarEtiquetaManualmente.BackColor = Color.White;
+                canalTextbox.ForeColor = Color.FromArgb(65, 183, 205);
 
-                //Validated
                 micMin.Validated += TextFormat.ValidarTexto_3_2;
                 micMax.Validated += TextFormat.ValidarTexto_3_2;
                 uhmlMin.Validated += TextFormat.ValidarTexto_4_1;
                 uhmlMax.Validated += TextFormat.ValidarTexto_4_1;
-
-                bMin.Leave += b;
 
                 uiMin.Validated += TextFormat.ValidarTexto_3_1;
                 uiMax.Validated += TextFormat.ValidarTexto_3_1;
@@ -87,116 +126,6 @@ namespace Make_Cotton
                 hourBox.Validated += TextFormat.HourFormat;
             }
         }
-        private void b(object sender, EventArgs e)
-        {
-            if (bMin.Text.Length <= 2)
-            {
-                bMin.MaxLength = 2;
-                bMax.MaxLength = 2;
-
-                bMin.Validated += TextFormat.ValidarTexto_2_1;
-                bMax.Validated += TextFormat.ValidarTexto_2_1;
-            }
-            if (bMin.Text.Length == 3)
-            {
-                bMin.MaxLength = 3;
-                bMax.MaxLength = 3;
-
-                bMin.Validated += TextFormat.ValidarTexto_3_1;
-                bMax.Validated += TextFormat.ValidarTexto_3_1;
-
-            }
-        }
-        //VERIFIY DUPLICATED, DEFINED OR NOT
-        private void DuplicarValor(object sender, EventArgs e)
-        {
-            if (sender is TextBox textbox)
-            {
-                if (String.IsNullOrEmpty(textbox.Text))
-                {
-                    switch (textbox.Name)
-                    {
-                        case "micMax": micDuplicate.ForeColor = Color.Red; micDefinidatext.Text = "● Não definida"; micDefinidatext.ForeColor = Color.Red; micMax.Text = micMin.Text; break;
-                        case "uhmlMax": lenDuplicate.ForeColor = Color.Red; lenDefinidatext.Text = "● Não definida"; lenDefinidatext.ForeColor = Color.Red; uhmlMax.Text = uhmlMin.Text; break;
-                        case "uiMax": unfDuplicate.ForeColor = Color.Red; unfDefinidatext.Text = "● Não definida"; unfDefinidatext.ForeColor = Color.Red; uiMax.Text = uiMin.Text; break;
-                        case "strMax": strDuplicate.ForeColor = Color.Red; strDefinidatext.Text = "● Não definida"; strDefinidatext.ForeColor = Color.Red; strMax.Text = strMin.Text; break;
-                        case "rdMax": rdDuplicate.ForeColor = Color.Red; rdDefinidatext.Text = "● Não definida"; rdDefinidatext.ForeColor = Color.Red; rdMax.Text = rdMin.Text; break;
-                        case "bMax": bDuplicate.ForeColor = Color.Red; bDefinidatext.Text = "● Não definida"; bDefinidatext.ForeColor = Color.Red; bMax.Text = bMin.Text; break;
-                        case "areaMax": areaDuplicate.ForeColor = Color.Red; areaDefinidatext.Text = "● Não definida"; areaDefinidatext.ForeColor = Color.Red; areaMax.Text = areaMin.Text; break;
-                    }
-                }
-                else
-                {
-                    switch (textbox.Name)
-                    {
-                        case "micMax": micDefinidatext.ForeColor = Color.Green; micDefinidatext.Text = "● Definido"; micDuplicate.ForeColor = Color.Green; break;
-                        case "uhmlMax": lenDefinidatext.ForeColor = Color.Green; lenDefinidatext.Text = "● Definido"; lenDuplicate.ForeColor = Color.Green; break;
-                        case "uiMax": unfDefinidatext.ForeColor = Color.Green; unfDefinidatext.Text = "● Definido"; unfDuplicate.ForeColor = Color.Green; break;
-                        case "strMax": strDefinidatext.ForeColor = Color.Green; strDefinidatext.Text = "● Definido"; strDuplicate.ForeColor = Color.Green; break;
-                        case "rdMax": rdDefinidatext.ForeColor = Color.Green; rdDefinidatext.Text = "● Definido"; rdDuplicate.ForeColor = Color.Green; break;
-                        case "bMax": bDefinidatext.ForeColor = Color.Green; bDefinidatext.Text = "● Definido"; bDuplicate.ForeColor = Color.Green; break;
-                        case "areaMax": areaDefinidatext.ForeColor = Color.Green; areaDefinidatext.Text = "● Definido"; areaDuplicate.ForeColor = Color.Green; break;
-                    }
-                }
-
-            }
-        }
-        //DELET ARCHIVES FROM USTER > LOGS
-        private void DeletFilesButton(object sender, EventArgs e)
-        {
-            try
-            {
-                int filesDeletedcount = 0;
-                string directoryPath = @"Z:\Uster\Log";
-
-                string[] txtFiles = Directory.GetFiles(directoryPath, "*.txt");
-                string[] h1Files = Directory.GetFiles(directoryPath, "*.H1");
-
-                foreach (string files in txtFiles)
-                {
-                    File.Delete(files);
-                    filesDeletedcount++;
-                }
-
-                foreach (string files in h1Files)
-                {
-                    File.Delete(files);
-                    filesDeletedcount++;
-                }
-
-                MessageBox.Show(
-                $"Arquivos limpos! : [{filesDeletedcount}]",
-                "Atenção - Make Cotton",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-                );
-
-            }
-            catch
-            {
-                MessageBox.Show("Caminho Inválido!");
-            }
-        }
-
-        #region TOP SCREEN MOVE WITH MOUSEDOWN EVENT
-        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
-        private static extern void ReleaseCapture();
-
-        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
-        private static extern void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
-        private void MoverForm()
-        {
-            ReleaseCapture();
-            SendMessage(this.Handle, 0x112, 0xf012, 0);
-        }
-        private void barraTopo_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                MoverForm();
-            }
-        }
-        #endregion
         /* HELP BUTTON [DISABLED]
         private void telaDeTermos(object sender, EventArgs e)
         {
@@ -277,6 +206,8 @@ namespace Make_Cotton
         }
         private void exportarDadosParam(object sender, EventArgs e)
         {
+            dadosExportados.Clear();   // LINHA ADICIONADA VIA CLAUDIN
+
             string dadosEnviados = "";
 
             dadosExportados.Add(micMin.Text);
@@ -339,10 +270,199 @@ namespace Make_Cotton
             }
         }
         #endregion
+        #region VISUAL, DE BAIXA IMPORTANCIA E FUNCIONALIDADES BASICAS POR TRÁS DO SISTEMA
+        #region TOP SCREEN MOVE WITH MOUSEDOWN EVENT
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private static extern void ReleaseCapture();
+
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private static extern void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
+        private void MoverForm()
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+        public void barraTopo_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                MoverForm();
+            }
+        }
+        #endregion
+        private void ClickCleanTextbox(object sender, EventArgs e)
+        {
+            if (sender is System.Windows.Forms.TextBox textbox)
+            {
+                textbox.Clear();
+            }
+        }
+        private void b(object sender, EventArgs e)
+        {
+            // Remove todos os handlers possíveis primeiro
+            bMin.Validated -= TextFormat.ValidarTexto_2_1;
+            bMax.Validated -= TextFormat.ValidarTexto_2_1;
+            bMin.Validated -= TextFormat.ValidarTexto_3_1;
+            bMax.Validated -= TextFormat.ValidarTexto_3_1;
+
+            if (bMin.Text.Length == 2)
+            {
+
+                bMin.Validated += TextFormat.ValidarTexto_2_1;
+                bMax.Validated += TextFormat.ValidarTexto_2_1;
+            }
+            else if (bMin.Text.Length == 3)
+            {
+                bMin.Validated += TextFormat.ValidarTexto_3_1;
+                bMax.Validated += TextFormat.ValidarTexto_3_1;
+            }
+            else
+            {
+                bMin.Text = "";
+                bMax.Text = "";
+            }
+        } // LÓGICA PARA O +B FUNCIONAR TANTO COM 3 VALORES QUANTO COM 2
+        private void DuplicarValor(object sender, EventArgs e) //LÓGICA DE DUPLICAR E DEFINIR VALOR COMO "DEFINIDO" OU "NÃO DEFINIDO"
+        {
+            if (sender is System.Windows.Forms.TextBox textbox)
+            {
+                if (String.IsNullOrEmpty(textbox.Text))
+                {
+                    switch (textbox.Name) // lÓGICA DE DUPLICAR
+                    {
+                        case "micMax": micDuplicate.ForeColor = Color.Red; micDefinidatext.Text = "● Não definido"; micDefinidatext.ForeColor = Color.Red; micMax.Text = micMin.Text; break;
+                        case "uhmlMax": lenDuplicate.ForeColor = Color.Red; lenDefinidatext.Text = "● Não definido"; lenDefinidatext.ForeColor = Color.Red; uhmlMax.Text = uhmlMin.Text; break;
+                        case "uiMax": unfDuplicate.ForeColor = Color.Red; unfDefinidatext.Text = "● Não definido"; unfDefinidatext.ForeColor = Color.Red; uiMax.Text = uiMin.Text; break;
+                        case "strMax": strDuplicate.ForeColor = Color.Red; strDefinidatext.Text = "● Não definido"; strDefinidatext.ForeColor = Color.Red; strMax.Text = strMin.Text; break;
+                        case "rdMax": rdDuplicate.ForeColor = Color.Red; rdDefinidatext.Text = "● Não definido"; rdDefinidatext.ForeColor = Color.Red; rdMax.Text = rdMin.Text; break;
+                        case "bMax": bDuplicate.ForeColor = Color.Red; bDefinidatext.Text = "● Não definido"; bDefinidatext.ForeColor = Color.Red; bMax.Text = bMin.Text; break;
+                        case "areaMax": areaDuplicate.ForeColor = Color.Red; areaDefinidatext.Text = "● Não definido"; areaDefinidatext.ForeColor = Color.Red; areaMax.Text = areaMin.Text; break;
+                    }
+                }
+                else
+                {
+                    switch (textbox.Name) //LÓGICA DE DEFINIR
+                    {
+                        case "micMax": micDefinidatext.ForeColor = Color.Green; micDefinidatext.Text = "● Definido"; micDuplicate.ForeColor = Color.Green; break;
+                        case "uhmlMax": lenDefinidatext.ForeColor = Color.Green; lenDefinidatext.Text = "● Definido"; lenDuplicate.ForeColor = Color.Green; break;
+                        case "uiMax": unfDefinidatext.ForeColor = Color.Green; unfDefinidatext.Text = "● Definido"; unfDuplicate.ForeColor = Color.Green; break;
+                        case "strMax": strDefinidatext.ForeColor = Color.Green; strDefinidatext.Text = "● Definido"; strDuplicate.ForeColor = Color.Green; break;
+                        case "rdMax": rdDefinidatext.ForeColor = Color.Green; rdDefinidatext.Text = "● Definido"; rdDuplicate.ForeColor = Color.Green; break;
+                        case "bMax": bDefinidatext.ForeColor = Color.Green; bDefinidatext.Text = "● Definido"; bDuplicate.ForeColor = Color.Green; break;
+                        case "areaMax": areaDefinidatext.ForeColor = Color.Green; areaDefinidatext.Text = "● Definido"; areaDuplicate.ForeColor = Color.Green; break;
+                    }
+                }
+
+            }
+        }
+        private void DeletFilesButton_Click(object sender, EventArgs e)
+        {
+            DeletFilesButton(this, EventArgs.Empty);
+        }
+        public async Task DeletFilesButton(object sender, EventArgs e)
+        {
+            var btn = sender as ReaLTaiizor.Controls.Button;
+
+            if (btn != null) btn.Enabled = false;
+
+            string directoryPath = @"Z:\Uster\Log";
+            int filesDeletedCount = 0;
+
+            string erro = null;
+
+            try
+            {
+                if (!Directory.Exists(directoryPath))
+                {
+                    MessageBox.Show("Pasta de LOGS não encontrada!");
+                    return;
+                }
+
+                await Task.Run(() =>
+                {
+                    string[] txtFiles = Directory.GetFiles(directoryPath, "*.txt");
+                    string[] h1Files = Directory.GetFiles(directoryPath, "*.H1");
+                    string[] allFiles = txtFiles.Concat(h1Files).ToArray();
+
+                    foreach (string file in allFiles)
+                    {
+                        try
+                        {
+                            File.Delete(file);
+                            filesDeletedCount++;
+                        }
+                        catch (Exception exFile)
+                        {
+                            // guarda o erro do arquivo específico se quiser logar depois
+                            erro = exFile.Message;
+                        }
+                    }
+                });
+
+                /*MessageBox.Show(
+                    $"Arquivos limpos! : [{filesDeletedCount}]",
+                    "Atenção - Make Cotton",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );*/
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Caminho Inválido! ({ex.Message})");
+            }
+            finally
+            {
+                if (btn != null) btn.Enabled = true;
+            }
+        } //lÓGICA PARA EXCLUIR OS ARQUIVOS DA PASTA LOGS DA USTER
+        private void relatorios_Click(object sender, EventArgs e)
+        {
+            long antes = GC.GetTotalMemory(false); // limpar memoria
+            this.Hide();
+
+            using (Relatorios popupInstance = new Relatorios())
+            {
+                popupInstance.ShowDialog(this);
+            }
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            long depoisDoGC = GC.GetTotalMemory(true);
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
+            this.Show();
+
+        }
+        private void restartApplicationButton_Click(object sender, EventArgs e)
+        {
+            Application.Restart();
+        }
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            DeletFilesButton(this, EventArgs.Empty); ;
+            MessageBox.Show("Rotina de Exclusão de arquivos Concluida!");
+        }
+        private void AutoSelecionarTodoTexto(object sender, EventArgs e) // lógica para com um unico click auto-selecionar todo o texto
+        {
+            if (sender is System.Windows.Forms.TextBox textbox)
+            {
+                textbox.SelectAll();
+            }
+        }
+        private void SelecionarMaq(object sender, EventArgs e) // simples lógica visual para excluir o (selecionar uma maquina do selectmaq) quando clicado.
+        {
+            if (selectmaq.Items.Count == 9)
+            {
+                selectmaq.Items.RemoveAt(0);
+            }
+        }
+        #endregion
+        #region FINALIZAR E ENVIAR ARQUIVOS
         #region GERAR ETIQUETAS
         private void AutoInsertTags(object sender, EventArgs e)
         {
-
             textoEtiquetasNaoGeradas.Visible = false;
 
             //Desativa a seleção manual de etiquetas. (NUMERICDOWNANDUP)
@@ -383,7 +503,7 @@ namespace Make_Cotton
             Clipboard.Clear();
             //adiciona a quantidadedeetiquetas a quantidade de etiquetas geradas.
             quantidadeDeEtiquetas = quantidade;
-            contadorDeEtiquetas.Text = $"{contarEtiquetas += quantidade}";
+            contadorDeEtiquetas.Text = $"{quantidade}";
 
         }
         private void FormatarTextBox(object sender, EventArgs e)
@@ -443,10 +563,12 @@ namespace Make_Cotton
             {
                 if (minhasetiquetas.Count > 0)
                 {
+                    var ultimo = pnlEtiquetas.Controls[pnlEtiquetas.Controls.Count - 1];
                     pnlEtiquetas.Controls.RemoveAt(pnlEtiquetas.Controls.Count - 1);
-                    minhasetiquetas.RemoveAt(minhasetiquetas.Count - 1);
+                    ultimo.Dispose();
                     i--;
                     contadorDeEtiquetas.Text = $"{numEtiquetas.Value}";
+                    minhasetiquetas.RemoveAt(minhasetiquetas.Count - 1);   // CLAUDIN ADICIONOU ISSO AQUI
 
                 }
             }
@@ -487,6 +609,7 @@ namespace Make_Cotton
                 }
             }
         }
+        #endregion
         private void ConfirmarEnviodeEtiquetas(object sender, EventArgs e)
         {
             //returns the number of labels generated
@@ -528,60 +651,47 @@ namespace Make_Cotton
             }
             return salvarMaquina;
         }
-        private void saveChecked()
+        private void saveChecked() // Lógica para enviar automaticamente os arquivos na pasta logs
         {
-            if (maquinaSelecionada >= 1 && selectmaq.Text != "[Manual] Uster" && selectmaq.Text != "[Manual] Premier")
+            try
             {
-                saveauto.Checked = true;
-                saveauto.Enable = false;
+                if (maquinaSelecionada >= 1 && selectmaq.Text != "[Manual] Uster" && selectmaq.Text != "[Manual] Premier")
+                {
+                    saveauto.Checked = true;
+                    saveauto.Enable = false;
 
-                MessageBox.Show(
-                $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
-                "Atenção - Make Cotton",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-                );
+                    MessageBox.Show(
+                    $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                    "Atenção - Make Cotton",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                    );
+                }
+                else
+                {
+                    saveauto.Checked = false;
+                    saveauto.Enable = false;
+
+                    MessageBox.Show(
+                    $"Selecionado: [Save Manual]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                    "Atenção - Make Cotton",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                    );
+                }
+            }
+            finally
+            {
                 fardosAnalisados += quantidadeDeEtiquetas;
             }
-            else
-            {
-                saveauto.Checked = false;
-                saveauto.Enable = false;
-
-                MessageBox.Show(
-                $"Selecionado: [Save Manual]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
-                "Atenção - Make Cotton",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-                );
-                fardosAnalisados += quantidadeDeEtiquetas;
-            }
         }
-        #endregion  
-        private void AutoSelecionarTodoTexto(object sender, EventArgs e)
-        {
-            if (sender is TextBox textbox)
-            {
-                textbox.SelectAll();
-            }
-        }
-
-        private void SelecionarMaq(object sender, EventArgs e)
-        {
-            if (selectmaq.Items.Count == 9)
-            {
-                selectmaq.Items.RemoveAt(0);
-            }
-        }
-        #region FINALIZAR E ENVIAR ARQUIVOS
-        //calculate and generates archive button
         private void btnGerarArquivo_Click(object sender, EventArgs e)
         {
             bool todosPreenchidos = true;
 
             foreach (Control ctrl in metriLabel.Controls)
             {
-                if (ctrl is TextBox textbox)
+                if (ctrl is System.Windows.Forms.TextBox textbox)
                 {
                     if (string.IsNullOrEmpty(textbox.Text))
                     {
@@ -606,13 +716,18 @@ namespace Make_Cotton
             textoEtiquetasNaoGeradas.Visible = true;
             textoEtiquetasNaoGeradas.BringToFront();
 
-        }
+        } // lógica para enviar e gerar o arquivo
         private void ResetButtonClick(object sender, EventArgs e)
         {
             Clipboard.Clear();
             HistoricoCopias.Clear();
+
+            //CLAUDIN ADICIONOU ISSO AQUI
+            for (int idx = pnlEtiquetas.Controls.Count - 1; idx >= 0; idx--)
+            {
+                pnlEtiquetas.Controls[idx].Dispose();
+            }
             minhasetiquetas.Clear();
-            pnlEtiquetas.Controls.Clear();
 
             quantidadeDeEtiquetas = 0;
             numEtiquetas.Text = "";
@@ -628,7 +743,7 @@ namespace Make_Cotton
 
             numEtiquetas.Enabled = true;
             autoInsert.Enabled = true;
-        }
+        } // << da tela de confirmar o envio de etiquetas
         #endregion
         #region LIMPEZA LÓGICA
         private void DefinirTextosEstados()
@@ -653,8 +768,8 @@ namespace Make_Cotton
         {
             contadorDeEtiquetas.Text = "0";
             minhasetiquetas.Clear();
-            
-            for(int i = pnlEtiquetas.Controls.Count - 1; i >= 0; i--)
+
+            for (int i = pnlEtiquetas.Controls.Count - 1; i >= 0; i--)
             {
                 if (pnlEtiquetas.Controls[i] is DungeonTextBox textbox)
                 {
@@ -677,8 +792,13 @@ namespace Make_Cotton
             autoInsert.Enabled = true;
             numEtiquetas.Enabled = true;
 
+            //CLAUDIN ADICIONOU ISSO AQUI
+            for (int idx = pnlEtiquetas.Controls.Count - 1; idx >= 0; idx--)
+            {
+                pnlEtiquetas.Controls[idx].Dispose();
+            }
             minhasetiquetas.Clear();
-            pnlEtiquetas.Controls.Clear();
+
             HistoricoCopias.Clear();
 
             numEtiquetas.Text = "";
@@ -699,7 +819,7 @@ namespace Make_Cotton
             //Clean Metrics Cotton Parameter
             foreach (Control ctrl in metriLabel.Controls)
             {
-                if (ctrl is TextBox textbox)
+                if (ctrl is System.Windows.Forms.TextBox textbox)
                 {
                     textbox.Text = String.Empty;
                 }
@@ -708,7 +828,319 @@ namespace Make_Cotton
             LockAndUnlockMethods.LockAll(this);
         }
         #endregion
+        #region MODO CAPTURA POR PARAM E ETIQUETA REGION
+        private static bool _isProcessing = false;
+        private static void SendMessage(string textodigitado)
+        {
+            if (_isProcessing) return;
+            try
+            {
+                _isProcessing = true;
+                AnalisePopUp.analiseOn = false;
+                SendKeys.SendWait(textodigitado);
+            }
+            finally
+            {
+                AnalisePopUp.analiseOn = true;
+                _isProcessing = false;
+            }
+        }
+        private static void calculoIndividualModoCaptura()
+        {
+
+            double mic = MathHVI.obterMedia(instanciastatica.micMin.Text, instanciastatica.micMax.Text);
+            double len = MathHVI.obterMedia(instanciastatica.uhmlMin.Text, instanciastatica.uhmlMax.Text);
+            double unf = MathHVI.obterMedia(instanciastatica.uiMin.Text, instanciastatica.uiMax.Text);
+            double str = MathHVI.obterMedia(instanciastatica.strMin.Text, instanciastatica.strMax.Text);
+            double elg = MathHVI.gerarMedia(6.3, 6.7);
+            double rd = MathHVI.obterMedia(instanciastatica.rdMin.Text, instanciastatica.rdMax.Text);
+            double b = MathHVI.obterMedia(instanciastatica.bMin.Text, instanciastatica.bMax.Text);
+            double area = MathHVI.obterMedia(instanciastatica.areaMin.Text, instanciastatica.areaMax.Text);
+            double count = MathHVI.gerarMedia(10, 98);
+            double sfi = MathHVI.sfiCalculate(len);
+            double mat = MathHVI.matCalculate(mic);
+
+            switch (AnalisePopUp.returnName)
+            {
+                case "micButton": SendMessage(mic.ToString("F").Replace(".", "")); break;
+                case "lenButton": SendMessage(len.ToString("F").Replace(".", "")); break;
+                case "unfButton": SendMessage(unf.ToString("F1").Replace(".", "")); break;
+                case "strButton": SendMessage(str.ToString("F1").Replace(".", "")); break;
+                case "elgButton": SendMessage(elg.ToString("F1").Replace(".", "")); break;
+                case "rdButton": SendMessage(rd.ToString("F1").Replace(".", "")); break;
+                case "bButton": SendMessage(b.ToString("F1").Replace(".", "")); break;
+                case "areaButton": SendMessage(area.ToString("####").Replace(".", "")); break;
+                case "countButton": SendMessage(count.ToString("####")); break;
+                case "sfiButton": SendMessage(sfi.ToString("F1").Replace(".", "")); break;
+                case "matButton": SendMessage(mat.ToString("F2").Replace(".", "")); break;
+            }
+
+        }
+        private async Task calculoPorEtiqueta()
+        {
+            cleanContext = false;
+            try
+            {
+                await copiarEtiqueta();
+                AutoInsertTags(this, EventArgs.Empty);
+                ConfirmarEnviodeEtiquetas(this, EventArgs.Empty);
+                btnGerarArquivo_Click(this, EventArgs.Empty);
+                enumeradorDeArquivosSalvos++;
+            }
+            finally
+            {
+                cleanContext = true;
+            }
+            fardosAnalisados++; // ou fardosAnalisados++;
+        }
+
+        private async Task copiarEtiqueta()
+        {
+            int countAntes = HistoricoCopias.Count;
+
+            SendKeys.SendWait("{F2}");
+            await Task.Delay(150);
+            SendKeys.SendWait("+{HOME}");
+            SendKeys.SendWait("^c");
+
+            // espera o WM_CLIPBOARDUPDATE realmente popular o HistoricoCopias
+            int tentativas = 0;
+            while (HistoricoCopias.Count <= countAntes && tentativas < 20)
+            {
+                await Task.Delay(25);
+                tentativas++;
+            }
+
+            if (HistoricoCopias.Count <= countAntes)
+                throw new Exception("A cópia da etiqueta não foi detectada a tempo.");
+        }
+
+        private static IntPtr SetHook(LowLevelKeyboardProc proc)
+        {
+            using (var curProcess = System.Diagnostics.Process.GetCurrentProcess())
+            using (var curModule = curProcess.MainModule)
+            {
+                return SetWindowsHookEx(WH_KEYBOARD_LL, proc,
+                    GetModuleHandle(curModule.ModuleName), 0);
+            }
+        }
+
+        private static readonly SemaphoreSlim _filaEtiqueta = new SemaphoreSlim(1, 1);
+
+        private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
+        {
+            if (nCode >= 0)
+            {
+                int vkCode = Marshal.ReadInt32(lParam);
+                Keys key = (Keys)vkCode;
+
+                if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
+                {
+                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                    {
+                        if (AnalisePopUp.analiseOn)
+                        {
+                            if (AnalisePopUp.modoDeCaptura)
+                            {
+                                _ = Instance.ExecutarCapturaRepetidaAsync(); // sai do hook na hora, loop pesado vai pra fora
+                            }
+                            else
+                            {
+                                calculoIndividualModoCaptura();
+                            }
+                        }
+                        else if (porEtiqueta)
+                        {
+                            _ = Instance.CalculoPorEtiquetaEnfileirado();
+                        }
+                    }
+                    return (IntPtr)1;
+                }
+            }
+            return CallNextHookEx(_hookID, nCode, wParam, lParam);
+        }
+
+        private static readonly SemaphoreSlim _filaCaptura = new SemaphoreSlim(1, 1);
+
+        private async Task ExecutarCapturaRepetidaAsync()
+        {
+            await _filaCaptura.WaitAsync();
+            try
+            {
+                for (int i = 0; i < AnalisePopUp.numeroDeRepeticoesCaptura; i++)
+                {
+                    calculoIndividualModoCaptura();
+                    SendKeys.SendWait("{DOWN}");
+                    await Task.Delay(30); // dá tempo do campo confirmar antes de descer
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro no modo de captura: {ex.Message}");
+            }
+            finally
+            {
+                _filaCaptura.Release();
+            }
+        }
+        private async Task CalculoPorEtiquetaEnfileirado()
+        {
+            // espera a vez — se já tiver uma execução rodando, essa fica na fila
+            // e só começa quando a anterior liberar, garantindo que o SendKeys
+            // de uma nunca se mistura com o de outra
+            await _filaEtiqueta.WaitAsync();
+            try
+            {
+                await calculoPorEtiqueta();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao processar etiqueta: {ex.Message}");
+            }
+            finally
+            {
+                _filaEtiqueta.Release();
+            }
+        }
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            UnhookWindowsHookEx(_hookID);
+            base.OnFormClosed(e);
+        }
+
+        // ORGANIZAR TODO O CÓDIGO ABAIXO
+
+        private void selectAnaliseMode(object sender, EventArgs e)
+        {
+            long antes = GC.GetTotalMemory(false); // limpar memoria
+
+            if (sender is ReaLTaiizor.Controls.Button mybutton)
+            {
+                if (mybutton.Name == "selecManual")
+                {
+                    BlockDesbloqNoModoPorEtiq("Desbloquear");
+                    LockAndUnlockMethods.EntrarModoManual(this);
+                }
+                else if (mybutton.Name == "selecAutomatica")
+                {
+                    BlockDesbloqNoModoPorEtiq("param");
+                    LockAndUnlockMethods.EntrarModoAutomatico(this);
+                }
+            }
+            //LIMPAR MEMORIA
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            long depoisDoGC = GC.GetTotalMemory(true);
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
+        }
+        private void selectPor(object sender, EventArgs e)
+        {
+            if (sender is ReaLTaiizor.Controls.Button mybutton)
+            {
+                if (mybutton.Name == "porEtiq")
+                {
+                    BlockDesbloqNoModoPorEtiq("etiqueta");
+                    LockAndUnlockMethods.ModoPorEtiqueta(this);
+
+                }
+                else if (mybutton.Name == "porParam")
+                {
+                    BlockDesbloqNoModoPorEtiq("param");
+                    LockAndUnlockMethods.ModoPorParametro(this);
+                }
+            }
+        }
+        private void iniciarCaptura_Click(object sender, EventArgs e)
+        {
+            if (porWhat == "porParam")
+            {
+                AnalisePopUp.analiseOn = false;
+
+                this.Hide();
+
+                using (AnalisePopUp popupInstance = new AnalisePopUp())
+                {
+                    popupInstance.ShowDialog(this);
+                }
+
+                this.Show();
+
+                iniciarCaptura.Text = "Iniciar captura";
+                prontoparainiciarcapturatext.Text = "Pronto para iniciar captura!";
+            }
+            else if (porWhat == "porEtiq")
+            {
+                porEtiqueta = true;
+
+                MessageBox.Show($"Analise por etiqueta selecionada");
+
+                if (iniciarCaptura.Text == "Iniciar captura")
+                {
+                    //Ativar
+
+                    startImagem.Visible = false;
+                    pauseImagem.Visible = true;
+
+                    iniciarCaptura.Text = "⏸ Parar captura";
+                    prontoparainiciarcapturatext.Text = "Captura iniciada!";
 
 
+                    analiseMode.Enabled = false;
+                    automaticselectedmode.Enabled = false;
+
+                    iniciarCaptura.InactiveColor = Color.FromArgb(153, 180, 209);
+                }
+                else
+                {
+                    //Desativar
+
+                    startImagem.Visible = true;
+                    pauseImagem.Visible = false;
+
+                    enumeradorDeArquivosSalvos = 0;
+
+                    iniciarCaptura.InactiveColor = Color.FromArgb(21, 35, 67);
+
+                    prontoparainiciarcapturatext.Text = "Pronto para iniciar captura!";
+                    iniciarCaptura.Text = "Iniciar captura";
+
+                    analiseMode.Enabled = true;
+                    porEtiqueta = false;
+                    automaticselectedmode.Enabled = true;
+                }
+            }
+        }
+
+        private void BlockDesbloqNoModoPorEtiq(string iniciado)
+        {
+            if (iniciado == "param")
+            {
+                // por parametro
+                OS.Enabled = false;
+                selectmaq.Enabled = false;
+                gestaoDados.Enabled = false;
+                dadosFechamento.Enabled = false;
+            }
+            else if (iniciado == "etiqueta")
+            {
+                //por etiqueta
+                OS.Enabled = true;
+                selectmaq.Enabled = true;
+                dadosFechamento.Enabled = true;
+                Finish.Enabled = false;
+            }
+            else
+            {
+                Finish.Enabled = true;
+                OS.Enabled = true;
+                selectmaq.Enabled = true;
+                gestaoDados.Enabled = true;
+                dadosFechamento.Enabled = true;
+            }
+        }
+        #endregion
     }
 }

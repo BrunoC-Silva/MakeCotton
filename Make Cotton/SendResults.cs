@@ -1,19 +1,20 @@
 ﻿using Google.Protobuf.WellKnownTypes;
+using ReaLTaiizor.Controls;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.Serialization;
 using System.Text;
-using System.IO;
 using static Mysqlx.Datatypes.Scalar.Types;
 using static Org.BouncyCastle.Asn1.Cmp.Challenge;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace Make_Cotton
 {
-    
+
     internal class SendResults
     {
- 
         Random random = new Random();
         public void btnGerarArquivo_Click(Form1 form)
         {
@@ -40,7 +41,7 @@ namespace Make_Cotton
                 double count = MathHVI.gerarMedia(10, 40);
                 double mr = MathHVI.gerarMedia(20, 80);
                 double cg = MathHVI.ObterColorGrade(rd, b);
-                double sfi = MathHVI.sfiCalculate(ui);
+                double sfi = MathHVI.sfiCalculate(uhml);
                 double mat = MathHVI.matCalculate(mic);
                 double leftgrade = MathHVI.obterLeafGrade(area);
 
@@ -90,22 +91,32 @@ namespace Make_Cotton
                 string hour = form.hourBox.Text;
                 try
                 {
-                minutes = int.Parse(hour.Substring(3));
+                    minutes = int.Parse(hour.Substring(3));
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Insira uma data válida!");
-                    break;
+                    MessageBox.Show($"Insira um horário válido! (etiqueta {i + 1} de {form.minhasetiquetas.Count})");
+                    return; // aborta tudo: um "break" aqui deixava resultadosPremier/resultadosUster
+                            // com menos itens que form.minhasetiquetas.Count, gerando arquivo incompleto sem aviso
                 }
                 int genMinutes = random.Next((minutes / 2), minutes);
                 hour = $"{hour.Substring(0, 2)}:{genMinutes}";
                 //--------------------------------------------------
 
                 //Format date
-                string newDate = datee.Replace("/", "");
-                string day = newDate.Substring(0, 2);
-                string mounth = newDate.Substring(2);
-                string toShowFormatDate = TextFormat.FormatDate(day, mounth);
+                string toShowFormatDate;
+                try
+                {
+                    string newDate = datee.Replace("/", "");
+                    string day = newDate.Substring(0, 2);
+                    string mounth = newDate.Substring(2);
+                    toShowFormatDate = TextFormat.FormatDate(day, mounth);
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show($"Insira uma data válida! (etiqueta {i + 1} de {form.minhasetiquetas.Count})");
+                    return; // mesmo motivo: evita continuar com listas de tamanhos diferentes
+                }
                 //--------------------------------------------------
 
                 string resultUster = $"HVI1000@@05@Line{form.maquinaSelecionada}\t@{toShowFormatDate}@{hour}@{i + 1}@" + Environment.NewLine +
@@ -177,7 +188,14 @@ namespace Make_Cotton
                     {
                         dialog.Filter = "Arquivos de Texto (*.txt)|*.txt|Todos os arquivos (*.*)|*.*";
                         dialog.FilterIndex = 1;
-                        dialog.FileName = $"U1_{form.OS.Text}_REP{i + 1}.h1";
+                        if (form.cleanContext == true)
+                        {
+                            dialog.FileName = $"U1_{form.OS.Text}_REP{i + 1}.h1";
+                        }
+                        else
+                        {
+                            dialog.FileName = $"U1_{form.OS.Text}_REP{form.enumeradorDeArquivosSalvos + 1}.h1";
+                        }
 
                         if (dialog.ShowDialog() == DialogResult.OK)
                         {
@@ -203,7 +221,17 @@ namespace Make_Cotton
                     //Save na Pasta
                     try
                     {
-                        string caminhoAutomatico = @$"\\192.168.1.100\zenlogic\Uster\U1_{form.OS.Text}_REP{i + 1}.h1";
+                        string caminhoAutomatico = @$"\\192.168.1.100\zenlogic\Uster\U1_";
+                        //string caminhoAutomatico = @$"C:\Users\Loss\Documents\uster\U1_";
+
+                        if (form.cleanContext == true)
+                        {
+                            caminhoAutomatico += $"{form.OS.Text}_REP{i + 1}.h1";
+                        }
+                        else
+                        {
+                            caminhoAutomatico += $"{form.OS.Text}_REP{form.enumeradorDeArquivosSalvos + 1}.h1";
+                        }
                         File.WriteAllText(caminhoAutomatico, resultadosUster[i]);
                     }
                     catch
@@ -216,7 +244,14 @@ namespace Make_Cotton
                         {
                             dialog.Filter = "Arquivos de Texto (*.txt)|*.txt|Todos os arquivos (*.*)|*.*";
                             dialog.FilterIndex = 1;
-                            dialog.FileName = $"U1_{form.OS.Text}_REP{i + 1}.h1";
+                            if (form.cleanContext == true)
+                            {
+                                dialog.FileName = $"U1_{form.OS.Text}_REP{i + 1}.h1";
+                            }
+                            else
+                            {
+                                dialog.FileName = $"U1_{form.OS.Text}_REP{form.enumeradorDeArquivosSalvos + 1}.h1";
+                            }
 
                             if (dialog.ShowDialog() == DialogResult.OK)
                             {
@@ -235,11 +270,42 @@ namespace Make_Cotton
 
             //-----------------END USTER---------------------------------------------------------------------
 
-            HistoricoDeOs.ArmazenarDados(form);
-            form.Clean_Finish();
-            form.fardosText.Text = $"Fardos analisados {form.fardosAnalisados}";
-            form.textoEtiquetasNaoGeradas.Visible = true ;
-            LockAndUnlockMethods.LockAll(form);
+            try
+            {
+                form.DeletFilesButton(this, EventArgs.Empty);
+
+            }
+            catch 
+            {
+                MessageBox.Show("Não foi possivel excluir os arquivos da pasta LOGS!");
+            }
+
+            if (form.cleanContext == true)
+            {
+                form.Clean_Finish();
+                form.fardosText.Text = $"Fardos analisados {form.fardosAnalisados}";
+                form.textoEtiquetasNaoGeradas.Visible = true;
+                LockAndUnlockMethods.LockAll(form);
+            }
+            else
+            {
+                form.fardosText.Text = $"Fardos analisados {form.fardosAnalisados}";
+
+                form.contadorDeEtiquetas.Text = "0";
+                form.minhasetiquetas.Clear();
+
+                for (int i = form.pnlEtiquetas.Controls.Count - 1; i >= 0; i--)
+                {
+                    if (form.pnlEtiquetas.Controls[i] is DungeonTextBox textbox)
+                    {
+                        textbox.Dispose();
+                    }
+                }
+
+                form.HistoricoCopias.Clear();
+                form.quantidadeDeEtiquetas = 0;
+            }
+
         }
 
     }

@@ -11,7 +11,22 @@ namespace Make_Cotton
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            // 1. Faz o login primeiro
+            using (var loginForm = new LoginForm())
+            {
+                loginForm.ShowDialog();
+            }
+
+            // 2. Só depois decide qual tela principal abrir
+            if (Form1.modoConsultor)
+            {
+                Application.Run(new Relatorios());
+            }
+            else
+            {
+                Application.Run(new Form1());
+            }
         }
     }
 }

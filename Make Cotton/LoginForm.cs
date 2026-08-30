@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MakeCotton.Data;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -47,18 +48,43 @@ namespace Make_Cotton
 
         public void UserLogin(object sender, EventArgs e)
         {
-            if (password.Text == "unlockadminscreen")
+            string usuario = user.Text;
+            string senha = password.Text;
+
+            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(senha))
             {
+                MessageBox.Show("Preencha usuário e senha.", "Atenção",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (DatabaseHelper.ValidarLogin(usuario, senha, out string nivel))
+            {
+                MessageBox.Show("Login realizado com sucesso!", "Sucesso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                switch (nivel)
+                {
+                    case "admin": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
+                    case "consultor": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); Form1.modoConsultor = true; break;
+                    case "analista": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
+                }
                 TextFormat.LoginLiberado(loginLiberado);
                 this.Close();
+                // aqui você abriria a tela principal, por exemplo
+            }
+            else
+            {
+                MessageBox.Show("Usuário ou senha inválidos.", "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void unlockAceitarTermos(object sender, EventArgs e)
         {
-            if(sender is ReaLTaiizor.Controls.AirCheckBox checkbox)
+            if (sender is ReaLTaiizor.Controls.AirCheckBox checkbox)
             {
-                if(checkbox.Checked == true)
+                if (checkbox.Checked == true)
                 {
 
                     aceitarTermosButton.Enabled = true;
@@ -68,7 +94,7 @@ namespace Make_Cotton
 
         private void aceitarTermos(object sender, EventArgs e)
         {
-            if(termosResponsabilidade.Checked == true)
+            if (termosResponsabilidade.Checked == true)
             {
                 telaDeAjuda.Enabled = false;
                 telaDeAjuda.Visible = false;
@@ -78,15 +104,10 @@ namespace Make_Cotton
         }
         private void recusarTermos(object sender, EventArgs e)
         {
-            if(termosResponsabilidade.Checked == false)
+            if (termosResponsabilidade.Checked == false)
             {
                 Environment.Exit(0);
             }
-        }
-
-        private void groupBox6_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

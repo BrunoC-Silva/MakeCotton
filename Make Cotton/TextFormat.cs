@@ -60,12 +60,6 @@ namespace Make_Cotton
             return text;
         }
 
-        private static void ChangeFaixas()
-        {
-            form.avisoFaixasNaoDefinidas.Text = "• Faixas definidas — etiquetas serão marcadas fora do padrão automaticamente";
-            form.avisoFaixasNaoDefinidas.ForeColor = Color.Green;
-        }
-
 
         #region FORMATAÇÃO
         public static void ValidarTexto_4_1(object sender, EventArgs e)
@@ -73,7 +67,6 @@ namespace Make_Cotton
             if (faixasNaoDefinidas == false)
             {
                 faixasNaoDefinidas = true;
-                ChangeFaixas();
             }
 
             if (sender is TextBox textBox)
@@ -90,7 +83,6 @@ namespace Make_Cotton
             if (faixasNaoDefinidas == false)
             {
                 faixasNaoDefinidas = true;
-                ChangeFaixas();
             }
 
             if (sender is TextBox textBox)
@@ -104,7 +96,6 @@ namespace Make_Cotton
             if (faixasNaoDefinidas == false)
             {
                 faixasNaoDefinidas = true;
-                ChangeFaixas();
             }
 
             if (sender is TextBox textBox)
@@ -115,10 +106,11 @@ namespace Make_Cotton
 
         public static void ValidarTexto_2_1(object sender, EventArgs e)
         {
+        
+
             if (faixasNaoDefinidas == false)
             {
                 faixasNaoDefinidas = true;
-                ChangeFaixas();
             }
 
             if (sender is TextBox textBox)

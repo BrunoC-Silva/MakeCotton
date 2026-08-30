@@ -54,5 +54,15 @@ namespace Make_Cotton
                MessageBoxIcon.Warning
             );
         }
+
+        public static void Error1006()
+        {
+            MessageBox.Show(
+               "[ERROR 1006] INSIRA UM NÚMERO DE REPETIÇÕES VÁLIDO!",
+               "Atenção - Make Cotton",
+               MessageBoxButtons.OK,
+               MessageBoxIcon.Warning
+            );
+        }
     }
 }

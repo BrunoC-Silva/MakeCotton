@@ -43,6 +43,9 @@
             termosResponsabilidade = new ReaLTaiizor.Controls.AirCheckBox();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
             groupBox6 = new ReaLTaiizor.Controls.GroupBox();
+            senhaPlaceHolder = new Label();
+            usuarioPlaceHolder = new Label();
+            password = new ReaLTaiizor.Controls.DungeonTextBox();
             label4 = new Label();
             CloseLogin = new ReaLTaiizor.Controls.ForeverClose();
             label3 = new Label();
@@ -51,7 +54,7 @@
             label2 = new Label();
             label1 = new Label();
             loginButton = new ReaLTaiizor.Controls.Button();
-            password = new ReaLTaiizor.Controls.DungeonTextBox();
+            user = new ReaLTaiizor.Controls.DungeonTextBox();
             telaDeAjuda.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -75,7 +78,7 @@
             // 
             // groupBox1
             // 
-            groupBox1.BackColor = Color.Transparent;
+            groupBox1.BackColor = Color.FromArgb(242, 240, 234);
             groupBox1.BackGColor = Color.White;
             groupBox1.BaseColor = Color.Transparent;
             groupBox1.BorderColorG = Color.FromArgb(159, 159, 161);
@@ -102,7 +105,7 @@
             // 
             // recusarTermosButton
             // 
-            recusarTermosButton.BackColor = Color.Transparent;
+            recusarTermosButton.BackColor = Color.White;
             recusarTermosButton.BorderColor = Color.FromArgb(32, 34, 37);
             recusarTermosButton.EnteredBorderColor = Color.Gray;
             recusarTermosButton.EnteredColor = Color.FromArgb(224, 224, 224);
@@ -121,7 +124,7 @@
             // 
             // aceitarTermosButton
             // 
-            aceitarTermosButton.BackColor = Color.Transparent;
+            aceitarTermosButton.BackColor = Color.White;
             aceitarTermosButton.BorderColor = Color.FromArgb(32, 34, 37);
             aceitarTermosButton.Enabled = false;
             aceitarTermosButton.EnteredBorderColor = Color.FromArgb(64, 64, 64);
@@ -142,6 +145,7 @@
             // label7
             // 
             label7.AutoSize = true;
+            label7.BackColor = Color.White;
             label7.Font = new Font("Tahoma", 10F, FontStyle.Bold);
             label7.ForeColor = Color.Gray;
             label7.Location = new Point(709, 45);
@@ -152,6 +156,7 @@
             // 
             // pictureBox2
             // 
+            pictureBox2.BackColor = Color.White;
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
             pictureBox2.Location = new Point(32, 39);
             pictureBox2.Name = "pictureBox2";
@@ -163,6 +168,7 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.White;
             label5.Font = new Font("Impact", 14F);
             label5.ForeColor = Color.Black;
             label5.Location = new Point(86, 62);
@@ -174,6 +180,7 @@
             // label6
             // 
             label6.AutoSize = true;
+            label6.BackColor = Color.White;
             label6.Font = new Font("Impact", 14F);
             label6.ForeColor = Color.Teal;
             label6.Location = new Point(86, 39);
@@ -230,9 +237,9 @@
             // 
             // Loginacess
             // 
-            Loginacess.BackColor = Color.Transparent;
+            Loginacess.BackColor = Color.White;
             Loginacess.BackGColor = Color.FromArgb(23, 36, 53);
-            Loginacess.BaseColor = Color.Transparent;
+            Loginacess.BaseColor = Color.White;
             Loginacess.BorderColorG = Color.FromArgb(159, 159, 161);
             Loginacess.BorderColorH = Color.Transparent;
             Loginacess.Controls.Add(groupBox6);
@@ -251,11 +258,14 @@
             // 
             // groupBox6
             // 
-            groupBox6.BackColor = Color.Transparent;
+            groupBox6.BackColor = Color.White;
             groupBox6.BackGColor = Color.White;
-            groupBox6.BaseColor = Color.Transparent;
-            groupBox6.BorderColorG = Color.FromArgb(159, 159, 161);
+            groupBox6.BaseColor = Color.FromArgb(23, 36, 53);
+            groupBox6.BorderColorG = Color.FromArgb(23, 36, 53);
             groupBox6.BorderColorH = Color.Transparent;
+            groupBox6.Controls.Add(senhaPlaceHolder);
+            groupBox6.Controls.Add(usuarioPlaceHolder);
+            groupBox6.Controls.Add(password);
             groupBox6.Controls.Add(label4);
             groupBox6.Controls.Add(CloseLogin);
             groupBox6.Controls.Add(label3);
@@ -264,7 +274,7 @@
             groupBox6.Controls.Add(label2);
             groupBox6.Controls.Add(label1);
             groupBox6.Controls.Add(loginButton);
-            groupBox6.Controls.Add(password);
+            groupBox6.Controls.Add(user);
             groupBox6.Font = new Font("Tahoma", 9F);
             groupBox6.ForeColor = Color.FromArgb(53, 53, 53);
             groupBox6.HeaderColor = Color.Transparent;
@@ -276,12 +286,55 @@
             groupBox6.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             groupBox6.TabIndex = 4;
             // 
+            // senhaPlaceHolder
+            // 
+            senhaPlaceHolder.AutoSize = true;
+            senhaPlaceHolder.Enabled = false;
+            senhaPlaceHolder.Font = new Font("Tahoma", 10F);
+            senhaPlaceHolder.ForeColor = Color.Gray;
+            senhaPlaceHolder.Location = new Point(88, 361);
+            senhaPlaceHolder.Name = "senhaPlaceHolder";
+            senhaPlaceHolder.Size = new Size(46, 17);
+            senhaPlaceHolder.TabIndex = 96;
+            senhaPlaceHolder.Text = "Senha";
+            // 
+            // usuarioPlaceHolder
+            // 
+            usuarioPlaceHolder.AutoSize = true;
+            usuarioPlaceHolder.Enabled = false;
+            usuarioPlaceHolder.Font = new Font("Tahoma", 10F);
+            usuarioPlaceHolder.ForeColor = Color.Gray;
+            usuarioPlaceHolder.Location = new Point(88, 317);
+            usuarioPlaceHolder.Name = "usuarioPlaceHolder";
+            usuarioPlaceHolder.Size = new Size(53, 17);
+            usuarioPlaceHolder.TabIndex = 95;
+            usuarioPlaceHolder.Text = "Usuário";
+            // 
+            // password
+            // 
+            password.BackColor = Color.White;
+            password.BorderColor = Color.FromArgb(180, 180, 180);
+            password.EdgeColor = Color.White;
+            password.Font = new Font("Tahoma", 18F);
+            password.ForeColor = Color.DimGray;
+            password.Location = new Point(78, 351);
+            password.MaximumSize = new Size(500, 50);
+            password.MaxLength = 32767;
+            password.MinimumSize = new Size(0, 40);
+            password.Multiline = false;
+            password.Name = "password";
+            password.ReadOnly = false;
+            password.Size = new Size(378, 40);
+            password.TabIndex = 94;
+            password.TextAlignment = HorizontalAlignment.Center;
+            password.UseSystemPasswordChar = true;
+            // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Tahoma", 10F);
             label4.ForeColor = Color.Gray;
-            label4.Location = new Point(178, 286);
+            label4.Location = new Point(178, 280);
             label4.Name = "label4";
             label4.Size = new Size(190, 17);
             label4.TabIndex = 93;
@@ -291,7 +344,7 @@
             // 
             CloseLogin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             CloseLogin.BackColor = Color.White;
-            CloseLogin.BaseColor = Color.Transparent;
+            CloseLogin.BaseColor = Color.White;
             CloseLogin.DefaultLocation = true;
             CloseLogin.DownColor = Color.FromArgb(30, 0, 0, 0);
             CloseLogin.Font = new Font("Marlett", 10F);
@@ -309,7 +362,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Tahoma", 13F);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(199, 260);
+            label3.Location = new Point(199, 254);
             label3.Name = "label3";
             label3.Size = new Size(154, 22);
             label3.TabIndex = 92;
@@ -319,11 +372,11 @@
             // 
             barra_horizontal3.BackColor = Color.Silver;
             barra_horizontal3.Enabled = false;
-            barra_horizontal3.Location = new Point(130, 248);
+            barra_horizontal3.Location = new Point(78, 238);
             barra_horizontal3.MaximumSize = new Size(500, 1);
             barra_horizontal3.MinimumSize = new Size(300, 1);
             barra_horizontal3.Name = "barra_horizontal3";
-            barra_horizontal3.Size = new Size(300, 1);
+            barra_horizontal3.Size = new Size(378, 1);
             barra_horizontal3.TabIndex = 91;
             // 
             // pictureBox1
@@ -360,7 +413,7 @@
             // 
             // loginButton
             // 
-            loginButton.BackColor = Color.Transparent;
+            loginButton.BackColor = Color.White;
             loginButton.BorderColor = Color.FromArgb(32, 34, 37);
             loginButton.EnteredBorderColor = Color.FromArgb(165, 37, 37);
             loginButton.EnteredColor = Color.FromArgb(32, 34, 37);
@@ -368,7 +421,7 @@
             loginButton.Image = null;
             loginButton.ImageAlign = ContentAlignment.MiddleCenter;
             loginButton.InactiveColor = Color.Teal;
-            loginButton.Location = new Point(86, 370);
+            loginButton.Location = new Point(78, 403);
             loginButton.Name = "loginButton";
             loginButton.PressedBorderColor = Color.FromArgb(0, 64, 64);
             loginButton.PressedColor = Color.FromArgb(0, 64, 64);
@@ -378,32 +431,32 @@
             loginButton.TextAlignment = StringAlignment.Center;
             loginButton.Click += UserLogin;
             // 
-            // password
+            // user
             // 
-            password.BackColor = Color.Transparent;
-            password.BorderColor = Color.FromArgb(180, 180, 180);
-            password.EdgeColor = Color.Transparent;
-            password.Font = new Font("Tahoma", 18F);
-            password.ForeColor = Color.DimGray;
-            password.Location = new Point(86, 318);
-            password.MaximumSize = new Size(500, 50);
-            password.MaxLength = 32767;
-            password.MinimumSize = new Size(0, 40);
-            password.Multiline = false;
-            password.Name = "password";
-            password.ReadOnly = false;
-            password.Size = new Size(378, 40);
-            password.TabIndex = 0;
-            password.TextAlignment = HorizontalAlignment.Center;
-            password.UseSystemPasswordChar = true;
+            user.BackColor = Color.White;
+            user.BorderColor = Color.FromArgb(180, 180, 180);
+            user.EdgeColor = Color.White;
+            user.Font = new Font("Tahoma", 18F);
+            user.ForeColor = Color.DimGray;
+            user.Location = new Point(78, 306);
+            user.MaximumSize = new Size(500, 50);
+            user.MaxLength = 32767;
+            user.MinimumSize = new Size(0, 40);
+            user.Multiline = false;
+            user.Name = "user";
+            user.ReadOnly = false;
+            user.Size = new Size(378, 40);
+            user.TabIndex = 0;
+            user.TextAlignment = HorizontalAlignment.Center;
+            user.UseSystemPasswordChar = false;
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(1368, 720);
-            Controls.Add(telaDeAjuda);
             Controls.Add(Loginacess);
+            Controls.Add(telaDeAjuda);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximumSize = new Size(1368, 720);
@@ -411,7 +464,6 @@
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "LoginForm";
-            TransparencyKey = Color.Fuchsia;
             WindowState = FormWindowState.Maximized;
             telaDeAjuda.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
@@ -429,7 +481,7 @@
         public ReaLTaiizor.Controls.GroupBox Loginacess;
         private ReaLTaiizor.Controls.GroupBox groupBox6;
         private ReaLTaiizor.Controls.Button loginButton;
-        public ReaLTaiizor.Controls.DungeonTextBox password;
+        public ReaLTaiizor.Controls.DungeonTextBox user;
         private ReaLTaiizor.Controls.ForeverClose CloseLogin;
         private ReaLTaiizor.Controls.AirCheckBox termosResponsabilidade;
         private Panel panel1;
@@ -449,5 +501,8 @@
         private Label label7;
         private PictureBox pictureBox2;
         public GroupBox telaDeAjuda;
+        public ReaLTaiizor.Controls.DungeonTextBox password;
+        private Label senhaPlaceHolder;
+        private Label usuarioPlaceHolder;
     }
 }
