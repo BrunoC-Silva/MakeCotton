@@ -11,6 +11,7 @@
 *.sln.docstates
 
 appsettings.local.json
+appsettings*.json
 
 *.local.json
 
