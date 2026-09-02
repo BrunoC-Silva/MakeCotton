@@ -205,7 +205,7 @@
             groupBox1.MinimumSize = new Size(136, 50);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(5, 28, 5, 5);
-            groupBox1.Size = new Size(1368, 55);
+            groupBox1.Size = new Size(1369, 55);
             groupBox1.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             groupBox1.TabIndex = 96;
             // 
@@ -264,6 +264,7 @@
             airForm1.SmartBounds = true;
             airForm1.StartPosition = FormStartPosition.WindowsDefaultLocation;
             airForm1.TabIndex = 0;
+            airForm1.TransparencyKey = Color.Fuchsia;
             airForm1.Transparent = false;
             // 
             // groupBox2
@@ -925,6 +926,7 @@
             MinimumSize = new Size(1360, 720);
             Name = "Relatorios";
             Text = "Relatorios";
+            TransparencyKey = Color.Fuchsia;
             TopMenu.ResumeLayout(false);
             TopMenu.PerformLayout();
             groupBox1.ResumeLayout(false);

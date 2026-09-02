@@ -12,7 +12,6 @@ namespace Make_Cotton
     public partial class LoginForm : Form
     {
         private bool loginLiberado = false;
-
         public LoginForm()
         {
 
@@ -68,7 +67,12 @@ namespace Make_Cotton
                     case "admin": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
                     case "consultor": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); Form1.modoConsultor = true; break;
                     case "analista": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
+                    case "analista_I": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); Form1.modoAnalistaJunior = true; TextFormat.LoginLiberado(loginLiberado); break;
                 }
+
+                SessaoUsuario.UsuarioNome = usuario;
+                SessaoUsuario.NivelAcesso = nivel;
+
                 TextFormat.LoginLiberado(loginLiberado);
                 this.Close();
                 // aqui você abriria a tela principal, por exemplo
@@ -78,6 +82,12 @@ namespace Make_Cotton
                 MessageBox.Show("Usuário ou senha inválidos.", "Erro",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        internal static class SessaoUsuario
+        {
+            public static string UsuarioNome { get; set; }
+            public static string NivelAcesso { get; set; }
         }
 
         private void unlockAceitarTermos(object sender, EventArgs e)

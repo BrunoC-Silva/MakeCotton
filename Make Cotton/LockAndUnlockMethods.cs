@@ -202,7 +202,18 @@ namespace Make_Cotton
             form.capturaviapopuptext.Visible = true;
         }
 
-       
+        public static void ModoAnalistaI(Form1 form)
+        {
+            form.selectmaq.Enabled = false;
+            form.manualTagGroup.Enabled = false;
+            form.OS.Enabled = false;
+            form.gestaoDados.Enabled = false;
+            form.dadosFechamento.Enabled = false;
+            form.finalizarGroupbox.Enabled = false;
+            form.menuLateralButton.Enabled = false;
+            form.porEtiq.Enabled = false;
+            form.selecManual.Enabled = false;
+        }
         #endregion
     }
 }

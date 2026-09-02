@@ -1,3 +1,4 @@
+using Oracle.ManagedDataAccess.Client;
 using Org.BouncyCastle.Asn1.X509;
 using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
@@ -17,7 +18,6 @@ using System.Xml.Linq;
 
 namespace Make_Cotton
 {
-
     public partial class Form1 : Form
     {
         #region Variaveis e Instancias
@@ -65,6 +65,9 @@ namespace Make_Cotton
         public bool cleanContext = true;
         public int enumeradorDeArquivosSalvos = 0;
         public static bool modoConsultor = false;
+        public static bool modoAnalistaJunior = false;
+        private bool menuLateralVisivel = false;
+
         #endregion
         public Form1()
         {
@@ -78,6 +81,13 @@ namespace Make_Cotton
             if (TextFormat.logar == true)
             {
                 InitializeComponent();
+
+                if (modoAnalistaJunior)
+                {
+                    LockAndUnlockMethods.ModoAnalistaI(this);
+                    selectAnaliseMode(selecAutomatica, EventArgs.Empty);
+                }
+
                 typeof(Form).InvokeMember("DoubleBuffered",
                     BindingFlags.SetProperty | BindingFlags.Instance | BindingFlags.NonPublic,
                     null, this, new object[] { true });
@@ -99,6 +109,8 @@ namespace Make_Cotton
                 OS.Leave += LockAndUnlockMethods.leaveOS;
                 bMin.Leave += b;
 
+                nomeUsuario.Text = LoginForm.SessaoUsuario.UsuarioNome;
+                roleUsuario.Text = LoginForm.SessaoUsuario.NivelAcesso;
                 selectmaq.Click += SelecionarMaq;
                 modoCaptura.Cursor = Cursors.Hand;
                 autoInsert.ForeColor = Color.Black;
@@ -856,7 +868,7 @@ namespace Make_Cotton
             double rd = MathHVI.obterMedia(instanciastatica.rdMin.Text, instanciastatica.rdMax.Text);
             double b = MathHVI.obterMedia(instanciastatica.bMin.Text, instanciastatica.bMax.Text);
             double area = MathHVI.obterMedia(instanciastatica.areaMin.Text, instanciastatica.areaMax.Text);
-            double count = MathHVI.gerarMedia(10, 98);
+            double count = MathHVI.gerarMedia(20, 98);
             double sfi = MathHVI.sfiCalculate(len);
             double mat = MathHVI.matCalculate(mic);
 
@@ -891,7 +903,6 @@ namespace Make_Cotton
             {
                 cleanContext = true;
             }
-            fardosAnalisados++; // ou fardosAnalisados++;
         }
 
         private async Task copiarEtiqueta()
@@ -1142,5 +1153,44 @@ namespace Make_Cotton
             }
         }
         #endregion
+
+        private void menuLateralButton_Click(object sender, EventArgs e)
+        {
+            long antes = GC.GetTotalMemory(false); // limpar memoria
+            if (menuLateralVisivel == false)
+            {
+                menuLateral.Visible = true;
+                menuLateralVisivel = true;
+            }
+            else
+            {
+                menuLateral.Visible = false;
+                menuLateralVisivel = false;
+            }
+            //LIMPAR MEMORIA
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            long depoisDoGC = GC.GetTotalMemory(true);
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
+        }
+
+        private void botaoExecutarClick(object sender, EventArgs e)
+        {
+            try
+            {
+                using var conn = new OracleConnection(connectionString);
+                conn.Open();
+                MessageBox.Show("Conectou com sucesso!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro: {ex.Message}");
+            }
+        }
+        string connectionString = "User Id=ZENLOGIC;Password=Art3@123;Data Source=192.168.1.100:1521/XE;";
+
     }
 }

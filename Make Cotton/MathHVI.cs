@@ -14,10 +14,10 @@ namespace Make_Cotton
             return mic switch
             {
                 > 3.50 and < 3.71 => 0.85,
-                > 3.70 and < 4.01 => 0.86,
-                > 4.00 and < 4.51 => 0.87,
-                > 4.50 and < 4.81 => 0.88,
-                > 4.80 and < 5.01 => 0.89,
+                > 3.70 and < 4.05 => 0.86,
+                > 4.05 and < 4.45 => 0.87,
+                > 4.45 and < 4.80 => 0.88,
+                > 4.80 and < 5.00 => 0.89,
                 > 5.00 and < 5.16 => 0.90,
                 > 5.15 and < 5.50 => 0.91,
                 _ => 0.87
@@ -29,11 +29,12 @@ namespace Make_Cotton
         {
             return ui switch
             {
-                > 27.50 and < 28.00 => _random.NextDouble() * (10.5 - 10.0) + 10.0,
-                > 28.00 and < 29.00 => _random.NextDouble() * (9.9 - 9.0) + 9.0,
+                > 27.00 and < 27.70 => _random.NextDouble() * (10.5 - 10.0) + 10.0,
+                > 27.70 and < 29.00 => _random.NextDouble() * (9.9 - 9.0) + 9.0,
                 > 29.00 and < 30.00 => _random.NextDouble() * (8.9 - 8.0) + 8.0,
-                > 30.00 and < 31.40 => _random.NextDouble() * (7.9 - 7.0) + 7.0,
-                > 31.41 and < 32.99 => _random.NextDouble() * (6.9 - 6.0) + 6.0,
+                > 30.00 and < 31.50 => _random.NextDouble() * (7.9 - 7.0) + 7.0,
+                > 31.50 and < 32.00 => _random.NextDouble() * (6.9 - 6.5) + 6.5,
+                > 32.50 and < 32.99 => _random.NextDouble() * (6.9 - 6.0) + 6.0,
 
                 _ => 5.0
             };
