@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -24,12 +25,13 @@ namespace Make_Cotton
         #endregion
         public AnalisePopUp()
         {
-            
-
             InitializeComponent();
+
+            Form1.instance_popup = this;
+
             var ignoredButtons = new[] { micButton, strButton, lenButton, unfButton, rdButton, bButton };
 
-            foreach(var i in ignoredButtons)
+            foreach (var i in ignoredButtons)
             {
                 i.ForeColor = Color.FromArgb(64, 64, 64);
             }
@@ -49,6 +51,7 @@ namespace Make_Cotton
 
             numeroDeRepeticoesCaptura = 0;
             modoDeCaptura = false;
+
         } // lógica ao fechar o POPUP
         #region REGIÃO MOVER FORMS
         [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
@@ -69,7 +72,7 @@ namespace Make_Cotton
             }
         }
         #endregion
-        private void ativarParametros_click(object sender, EventArgs e)
+        public void ativarParametros_click(object sender, EventArgs e)
         {
             var ignoredButtons = new[] { micButton, strButton, lenButton, unfButton, rdButton, bButton };
             analiseOn = true;
@@ -86,7 +89,7 @@ namespace Make_Cotton
                     }
                     else
                     {
-                        if(!ignoredButtons.Contains(i))
+                        if (!ignoredButtons.Contains(i))
                         {
                             // Todos os outros botões (Voltam para a cor padrão e continuam clicáveis)
                             mybutton.InactiveColor = Color.FromArgb(29, 104, 91);
@@ -169,6 +172,10 @@ namespace Make_Cotton
             }
 
         } // lógica para iniciar a captura
+
+
+        ///Update REGION (INPUTS KEYBOARD)
+
 
     }
 }

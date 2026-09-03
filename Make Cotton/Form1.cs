@@ -22,29 +22,6 @@ namespace Make_Cotton
     {
         #region Variaveis e Instancias
         public static Form1 instanciastatica;
-        // ---- Configuração do Hook ----
-        private const int WH_KEYBOARD_LL = 13;
-        private const int WM_KEYDOWN = 0x0100;
-        private const int WM_SYSKEYDOWN = 0x0104;
-
-        private static LowLevelKeyboardProc _proc = HookCallback;
-        private static IntPtr _hookID = IntPtr.Zero;
-
-        private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
-
-        // ---- Imports da WinAPI ----
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern bool UnhookWindowsHookEx(IntPtr hhk);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr GetModuleHandle(string lpModuleName);
-
         public static Form1 Instance { get; private set; } // instancia do forms
         SendResults sendResults = new SendResults(); // instancia do sendResults
         private Random random = new Random(); // instancia do Random
@@ -926,51 +903,6 @@ namespace Make_Cotton
                 throw new Exception("A cópia da etiqueta não foi detectada a tempo.");
         }
 
-        private static IntPtr SetHook(LowLevelKeyboardProc proc)
-        {
-            using (var curProcess = System.Diagnostics.Process.GetCurrentProcess())
-            using (var curModule = curProcess.MainModule)
-            {
-                return SetWindowsHookEx(WH_KEYBOARD_LL, proc,
-                    GetModuleHandle(curModule.ModuleName), 0);
-            }
-        }
-
-        private static readonly SemaphoreSlim _filaEtiqueta = new SemaphoreSlim(1, 1);
-
-        private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
-        {
-            if (nCode >= 0)
-            {
-                int vkCode = Marshal.ReadInt32(lParam);
-                Keys key = (Keys)vkCode;
-
-                if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
-                {
-                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
-                    {
-                        if (AnalisePopUp.analiseOn)
-                        {
-                            if (AnalisePopUp.modoDeCaptura)
-                            {
-                                _ = Instance.ExecutarCapturaRepetidaAsync(); // sai do hook na hora, loop pesado vai pra fora
-                            }
-                            else
-                            {
-                                calculoIndividualModoCaptura();
-                            }
-                        }
-                        else if (porEtiqueta)
-                        {
-                            _ = Instance.CalculoPorEtiquetaEnfileirado();
-                        }
-                    }
-                    return (IntPtr)1;
-                }
-            }
-            return CallNextHookEx(_hookID, nCode, wParam, lParam);
-        }
-
         private static readonly SemaphoreSlim _filaCaptura = new SemaphoreSlim(1, 1);
 
         private async Task ExecutarCapturaRepetidaAsync()
@@ -1124,7 +1056,6 @@ namespace Make_Cotton
                 }
             }
         }
-
         private void BlockDesbloqNoModoPorEtiq(string iniciado)
         {
             if (iniciado == "param")
@@ -1160,6 +1091,7 @@ namespace Make_Cotton
             if (menuLateralVisivel == false)
             {
                 menuLateral.Visible = true;
+                menuLateral.BringToFront();
                 menuLateralVisivel = true;
             }
             else
@@ -1176,21 +1108,127 @@ namespace Make_Cotton
             System.Diagnostics.Debug.WriteLine(
                 $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
         }
-
-        private void botaoExecutarClick(object sender, EventArgs e)
+        private void e_KeyDown(object sender, KeyEventArgs e)
         {
-            try
+            Debug.WriteLine("E Inputado");
+
+            if (e.KeyCode == Keys.E)
             {
-                using var conn = new OracleConnection(connectionString);
-                conn.Open();
-                MessageBox.Show("Conectou com sucesso!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Erro: {ex.Message}");
+                MessageBox.Show("a");
+
             }
         }
-        string connectionString = "User Id=ZENLOGIC;Password=Art3@123;Data Source=192.168.1.100:1521/XE;";
+        ///----------------------- LOGICA DE CAPTURA DE TECLA -------------------------------------------
+        #region CAPTURA DE TECLA
+        private static IntPtr SetHook(LowLevelKeyboardProc proc)
+        {
+            using (var curProcess = System.Diagnostics.Process.GetCurrentProcess())
+            using (var curModule = curProcess.MainModule)
+            {
+                return SetWindowsHookEx(WH_KEYBOARD_LL, proc,
+                    GetModuleHandle(curModule.ModuleName), 0);
+            }
+        }
+
+        private static readonly SemaphoreSlim _filaEtiqueta = new SemaphoreSlim(1, 1);
+        public static AnalisePopUp instance_popup { get; set; }
+
+        private static void chamarTecla(object sender)
+        {
+            instance_popup.ativarParametros_click(sender, EventArgs.Empty);
+            _ = Instance.ExecutarCapturaRepetidaAsync();
+        }
+
+        private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
+        {
+            if (nCode >= 0)
+            {
+                int vkCode = Marshal.ReadInt32(lParam);
+                Keys key = (Keys)vkCode;
+
+                //CAPTURAR O E DO ELG
+
+                if (AnalisePopUp.analiseOn)
+                {
+                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+
+                        if (instance_popup != null && !instance_popup.IsDisposed)
+                        {
+                            Control botaoAlvo = key switch
+                            {
+                                Keys.E => instance_popup.elgButton,
+                                Keys.A => instance_popup.areaButton,
+                                Keys.C => instance_popup.countButton,
+                                Keys.M => instance_popup.matButton,
+                                Keys.S => instance_popup.sfiButton,
+                                _ => null
+                            };
+
+                            if (botaoAlvo != null)
+                            {
+                                chamarTecla(botaoAlvo);
+                                return (IntPtr)1;
+                            }
+                        }
+                }
+
+                /*
+
+                */
+
+                if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
+                {
+                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                    {
+                        if (AnalisePopUp.analiseOn)
+                        {
+                            if (AnalisePopUp.modoDeCaptura)
+                            {
+                                //LOGICA DE REPETIÇÃO COM UM UNICO PRESS NO ENTERSS
+                                _ = Instance.ExecutarCapturaRepetidaAsync(); // sai do hook na hora, loop pesado vai pra fora
+                            }
+                            else
+                            {
+                                //GERA UM RESULTADO A CADA ENTER
+                                calculoIndividualModoCaptura();
+                            }
+                        }
+                        else if (porEtiqueta)
+                        {
+                            //LOGICA PARA ENVIAR ETIQUETAS PARA A PASTA LOGS
+                            _ = Instance.CalculoPorEtiquetaEnfileirado();
+                        }
+                    }
+                    return (IntPtr)1;
+                }
+            }
+            return CallNextHookEx(_hookID, nCode, wParam, lParam);
+        }
+
+        // ---- Configuração do Hook ----
+        private const int WH_KEYBOARD_LL = 13;
+        private const int WM_KEYDOWN = 0x0100;
+        private const int WM_SYSKEYDOWN = 0x0104;
+
+        private static LowLevelKeyboardProc _proc = HookCallback;
+        private static IntPtr _hookID = IntPtr.Zero;
+
+        private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
+
+        // ---- Imports da WinAPI ----
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern bool UnhookWindowsHookEx(IntPtr hhk);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr GetModuleHandle(string lpModuleName);
+        #endregion
 
     }
 }

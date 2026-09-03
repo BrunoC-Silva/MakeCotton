@@ -33,6 +33,7 @@
             components = new System.ComponentModel.Container();
             ReaLTaiizor.Controls.GroupBox TopMenu;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            MakeCottonName = new Label();
             menuLateralButton = new ReaLTaiizor.Controls.Button();
             panel4 = new Panel();
             pictureBox3 = new PictureBox();
@@ -44,9 +45,7 @@
             foreverMaximize1 = new ReaLTaiizor.Controls.ForeverMaximize();
             foreverClose2 = new ReaLTaiizor.Controls.ForeverClose();
             label6 = new Label();
-            MakeCottonName = new Label();
             menuLateral = new ReaLTaiizor.Controls.GroupBox();
-            executarBotao = new ReaLTaiizor.Controls.Button();
             restartApplicationButton = new ReaLTaiizor.Controls.Button();
             relatorios = new ReaLTaiizor.Controls.Button();
             automaticselectedmode = new ReaLTaiizor.Controls.GroupBox();
@@ -207,6 +206,7 @@
             TopMenu.BaseColor = Color.FromArgb(12, 22, 40);
             TopMenu.BorderColorG = Color.FromArgb(12, 22, 40);
             TopMenu.BorderColorH = Color.FromArgb(12, 22, 40);
+            TopMenu.Controls.Add(MakeCottonName);
             TopMenu.Controls.Add(menuLateralButton);
             TopMenu.Controls.Add(panel4);
             TopMenu.Controls.Add(pictureBox3);
@@ -218,7 +218,6 @@
             TopMenu.Controls.Add(foreverMaximize1);
             TopMenu.Controls.Add(foreverClose2);
             TopMenu.Controls.Add(label6);
-            TopMenu.Controls.Add(MakeCottonName);
             TopMenu.Font = new Font("Tahoma", 9F);
             TopMenu.ForeColor = Color.FromArgb(53, 53, 53);
             TopMenu.HeaderColor = Color.FromArgb(12, 22, 40);
@@ -230,6 +229,17 @@
             TopMenu.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             TopMenu.TabIndex = 55;
             TopMenu.MouseDown += barraTopo_MouseDown;
+            // 
+            // MakeCottonName
+            // 
+            MakeCottonName.AutoSize = true;
+            MakeCottonName.Font = new Font("Franklin Gothic Demi Cond", 17F);
+            MakeCottonName.ForeColor = Color.White;
+            MakeCottonName.Location = new Point(11, 12);
+            MakeCottonName.Name = "MakeCottonName";
+            MakeCottonName.Size = new Size(127, 29);
+            MakeCottonName.TabIndex = 0;
+            MakeCottonName.Text = "Make Cotton";
             // 
             // menuLateralButton
             // 
@@ -378,17 +388,6 @@
             label6.TabIndex = 1;
             label6.Text = "v1.4.0";
             // 
-            // MakeCottonName
-            // 
-            MakeCottonName.AutoSize = true;
-            MakeCottonName.Font = new Font("Franklin Gothic Demi Cond", 17F);
-            MakeCottonName.ForeColor = Color.White;
-            MakeCottonName.Location = new Point(11, 12);
-            MakeCottonName.Name = "MakeCottonName";
-            MakeCottonName.Size = new Size(127, 29);
-            MakeCottonName.TabIndex = 0;
-            MakeCottonName.Text = "Make Cotton";
-            // 
             // menuLateral
             // 
             menuLateral.BackColor = Color.FromArgb(12, 22, 40);
@@ -396,7 +395,6 @@
             menuLateral.BaseColor = Color.FromArgb(12, 22, 40);
             menuLateral.BorderColorG = Color.FromArgb(12, 22, 40);
             menuLateral.BorderColorH = Color.FromArgb(12, 22, 40);
-            menuLateral.Controls.Add(executarBotao);
             menuLateral.Controls.Add(restartApplicationButton);
             menuLateral.Controls.Add(relatorios);
             menuLateral.Font = new Font("Tahoma", 9F);
@@ -410,26 +408,6 @@
             menuLateral.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             menuLateral.TabIndex = 99;
             menuLateral.Visible = false;
-            // 
-            // executarBotao
-            // 
-            executarBotao.BackColor = Color.FromArgb(29, 42, 63);
-            executarBotao.BorderColor = Color.Silver;
-            executarBotao.EnteredBorderColor = Color.FromArgb(192, 0, 0);
-            executarBotao.EnteredColor = Color.IndianRed;
-            executarBotao.Font = new Font("Microsoft Sans Serif", 10F);
-            executarBotao.Image = null;
-            executarBotao.ImageAlign = ContentAlignment.MiddleLeft;
-            executarBotao.InactiveColor = Color.FromArgb(12, 22, 40);
-            executarBotao.Location = new Point(15, 345);
-            executarBotao.Name = "executarBotao";
-            executarBotao.PressedBorderColor = Color.FromArgb(12, 22, 40);
-            executarBotao.PressedColor = Color.FromArgb(12, 22, 40);
-            executarBotao.Size = new Size(152, 30);
-            executarBotao.TabIndex = 99;
-            executarBotao.Text = "executar";
-            executarBotao.TextAlignment = StringAlignment.Center;
-            executarBotao.Click += botaoExecutarClick;
             // 
             // restartApplicationButton
             // 
@@ -2191,9 +2169,9 @@
             dreamForm1.ColorE = Color.FromArgb(244, 247, 251);
             dreamForm1.ColorF = Color.FromArgb(244, 247, 251);
             dreamForm1.Controls.Add(TopMenu);
+            dreamForm1.Controls.Add(panel5);
             dreamForm1.Controls.Add(fardosText);
             dreamForm1.Controls.Add(label14);
-            dreamForm1.Controls.Add(panel5);
             dreamForm1.Controls.Add(analiseMode);
             dreamForm1.Controls.Add(automaticselectedmode);
             dreamForm1.Controls.Add(menuLateral);
@@ -2443,6 +2421,5 @@
         public Label nomeUsuario;
         public ReaLTaiizor.Controls.GroupBox menuLateral;
         public ReaLTaiizor.Controls.Button menuLateralButton;
-        public ReaLTaiizor.Controls.Button executarBotao;
     }
 }
