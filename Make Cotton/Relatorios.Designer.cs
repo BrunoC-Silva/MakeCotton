@@ -175,7 +175,7 @@
             label6.Name = "label6";
             label6.Size = new Size(39, 13);
             label6.TabIndex = 1;
-            label6.Text = "v1.4.0";
+            label6.Text = "v1.4.1";
             // 
             // MakeCottonName
             // 

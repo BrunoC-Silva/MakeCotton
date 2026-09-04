@@ -382,11 +382,11 @@
             label6.AutoSize = true;
             label6.Font = new Font("Tahoma", 8F);
             label6.ForeColor = Color.White;
-            label6.Location = new Point(133, 23);
+            label6.Location = new Point(138, 23);
             label6.Name = "label6";
             label6.Size = new Size(39, 13);
             label6.TabIndex = 1;
-            label6.Text = "v1.4.0";
+            label6.Text = "v1.4.1";
             // 
             // menuLateral
             // 
@@ -1712,8 +1712,8 @@
             TagsGroupBox.BorderColorG = Color.FromArgb(159, 159, 161);
             TagsGroupBox.BorderColorH = Color.Transparent;
             TagsGroupBox.Controls.Add(selectmaq);
-            TagsGroupBox.Controls.Add(manualTagGroup);
             TagsGroupBox.Controls.Add(modoCaptura);
+            TagsGroupBox.Controls.Add(manualTagGroup);
             TagsGroupBox.Controls.Add(maquinatexto);
             TagsGroupBox.Controls.Add(ostexto);
             TagsGroupBox.Controls.Add(OS);

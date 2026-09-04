@@ -38,12 +38,13 @@ namespace Make_Cotton
 
         //Update region
         public string porWhat = "porParam"; // salva qual por foi selecionado (POR PARAMETRO/POR ETIQUETA)
-        private static bool porEtiqueta = false;
+        public static bool porEtiqueta = false;
         public bool cleanContext = true;
         public int enumeradorDeArquivosSalvos = 0;
         public static bool modoConsultor = false;
         public static bool modoAnalistaJunior = false;
         private bool menuLateralVisivel = false;
+        public bool alreadyOnScreen = false;
 
         #endregion
         public Form1()
@@ -834,7 +835,7 @@ namespace Make_Cotton
                 _isProcessing = false;
             }
         }
-        private static void calculoIndividualModoCaptura()
+        public static void calculoIndividualModoCaptura()
         {
 
             double mic = MathHVI.obterMedia(instanciastatica.micMin.Text, instanciastatica.micMax.Text);
@@ -905,7 +906,7 @@ namespace Make_Cotton
 
         private static readonly SemaphoreSlim _filaCaptura = new SemaphoreSlim(1, 1);
 
-        private async Task ExecutarCapturaRepetidaAsync()
+        public async Task ExecutarCapturaRepetidaAsync()
         {
             await _filaCaptura.WaitAsync();
             try
@@ -926,7 +927,7 @@ namespace Make_Cotton
                 _filaCaptura.Release();
             }
         }
-        private async Task CalculoPorEtiquetaEnfileirado()
+        public async Task CalculoPorEtiquetaEnfileirado()
         {
             // espera a vez — se já tiver uma execução rodando, essa fica na fila
             // e só começa quando a anterior liberar, garantindo que o SendKeys
@@ -1000,15 +1001,17 @@ namespace Make_Cotton
         {
             if (porWhat == "porParam")
             {
+
                 AnalisePopUp.analiseOn = false;
 
                 this.Hide();
 
                 using (AnalisePopUp popupInstance = new AnalisePopUp())
                 {
+                    alreadyOnScreen = true; 
                     popupInstance.ShowDialog(this);
                 }
-
+                alreadyOnScreen = false;
                 this.Show();
 
                 iniciarCaptura.Text = "Iniciar captura";
@@ -1016,6 +1019,7 @@ namespace Make_Cotton
             }
             else if (porWhat == "porEtiq")
             {
+                alreadyOnScreen = false;
                 porEtiqueta = true;
 
                 MessageBox.Show($"Analise por etiqueta selecionada");
@@ -1132,8 +1136,9 @@ namespace Make_Cotton
 
         private static readonly SemaphoreSlim _filaEtiqueta = new SemaphoreSlim(1, 1);
         public static AnalisePopUp instance_popup { get; set; }
+        public static LoginForm  instance_login { get; set; }
 
-        private static void chamarTecla(object sender)
+        public static void chamarTecla(object sender)
         {
             instance_popup.ativarParametros_click(sender, EventArgs.Empty);
             _ = Instance.ExecutarCapturaRepetidaAsync();
@@ -1146,8 +1151,30 @@ namespace Make_Cotton
                 int vkCode = Marshal.ReadInt32(lParam);
                 Keys key = (Keys)vkCode;
 
-                //CAPTURAR O E DO ELG
+                if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                {
+                    if(key == Keys.Enter)
+                    {
+                       instance_popup.iniciarCaptura_Click(instance_popup.iniciarCaptura, EventArgs.Empty);
+                    }
+                }
 
+                if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                {
+                    if (key == Keys.P)
+                    {
+                        if (!Instance.alreadyOnScreen)
+                        {
+                            Instance.porWhat = "porParam";
+                            Instance.BeginInvoke(new Action(() =>
+                                Instance.iniciarCaptura_Click(Form1.Instance.iniciarCaptura, EventArgs.Empty)
+                            ));
+                        }
+                        return (IntPtr)1; 
+                    }
+                }
+
+                //BY PARAM SHORTCUTS...
                 if (AnalisePopUp.analiseOn)
                 {
                     if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
@@ -1171,11 +1198,6 @@ namespace Make_Cotton
                             }
                         }
                 }
-
-                /*
-
-                */
-
                 if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
                 {
                     if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)

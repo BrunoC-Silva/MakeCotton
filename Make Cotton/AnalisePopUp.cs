@@ -143,7 +143,7 @@ namespace Make_Cotton
             modoDeCaptura = false;
             analiseOn = false;
         }// lógica por trás de desativar a captura 
-        private void iniciarCaptura_Click(object sender, EventArgs e)
+        public void iniciarCaptura_Click(object sender, EventArgs e)
         {
             try
             {
@@ -172,10 +172,5 @@ namespace Make_Cotton
             }
 
         } // lógica para iniciar a captura
-
-
-        ///Update REGION (INPUTS KEYBOARD)
-
-
     }
 }
