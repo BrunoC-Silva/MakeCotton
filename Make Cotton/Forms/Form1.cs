@@ -1,41 +1,34 @@
-using Oracle.ManagedDataAccess.Client;
-using Org.BouncyCastle.Asn1.X509;
-using Org.BouncyCastle.Tls;
 using ReaLTaiizor.Controls;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml.Linq;
+
 
 namespace Make_Cotton
 {
     public partial class Form1 : Form
     {
         #region Variaveis e Instancias
-        public static Form1 instanciastatica;
-        public static Form1 Instance { get; private set; } // instancia do forms
+        CopyOsIMachine _copymachine = new CopyOsIMachine();
+        public static Form1 instanciastatica = null!;
+        public static Form1 Instance { get; private set; } = null!; // instancia do forms
         SendResults sendResults = new SendResults(); // instancia do sendResults
-        private Random random = new Random(); // instancia do Random
-        private static AnalisePopUp popupInstance;
 
         public int maquinaSelecionada = 1; // maquina selecionada
         private List<string> dadosExportados = new List<string>(); // exportar metricas
         public List<DungeonTextBox> minhasetiquetas = new List<DungeonTextBox>(); // armazena as etiquetas geradas
         public int quantidadeDeEtiquetas = 0; // messagebox quantidade de etiquetas confirmadas
         public int fardosAnalisados = 0; // representa o fardos analisados do header
-        private string arquivo; // arquivo para o importar dados
-        private string mensagem; // arquivo importar dados
-
-
+        private string? arquivo; // arquivo para o importar dados
+        private string? mensagem; // arquivo importar dados
+        private bool exibirEtiquetasGeradas = true;
         //Update region
         public string porWhat = "porParam"; // salva qual por foi selecionado (POR PARAMETRO/POR ETIQUETA)
         public static bool porEtiqueta = false;
@@ -45,6 +38,7 @@ namespace Make_Cotton
         public static bool modoAnalistaJunior = false;
         private bool menuLateralVisivel = false;
         public bool alreadyOnScreen = false;
+        private string velocidade = "Lento";
 
         #endregion
         public Form1()
@@ -71,12 +65,13 @@ namespace Make_Cotton
                     null, this, new object[] { true });
 
                 Instance = this;
-                _hookID = SetHook(_proc);
-
-                TextFormat.ativarForm(this);
+                // Um único hook global (GlobalKeyboardHook) é instalado no Program.Main
+                // e compartilhado com o LoginForm — aqui apenas nos inscrevemos nele.
+                GlobalKeyboardHook.KeyIntercepted += HandleGlobalKey;
 
                 OS.TextChanged += LockAndUnlockMethods.OSUnlockMachines;
 
+                versaoForm.Text = TextFormat.versaoMake;
                 micMax.Leave += DuplicarValor;
                 uhmlMax.Leave += DuplicarValor;
                 uiMax.Leave += DuplicarValor;
@@ -86,6 +81,7 @@ namespace Make_Cotton
                 areaMax.Leave += DuplicarValor;
                 OS.Leave += LockAndUnlockMethods.leaveOS;
                 bMin.Leave += b;
+
 
                 nomeUsuario.Text = LoginForm.SessaoUsuario.UsuarioNome;
                 roleUsuario.Text = LoginForm.SessaoUsuario.NivelAcesso;
@@ -114,6 +110,8 @@ namespace Make_Cotton
                 rdMax.Validated += TextFormat.ValidarTexto_3_1;
                 DATA.Validated += TextFormat.DateFormat;
                 hourBox.Validated += TextFormat.HourFormat;
+
+
             }
         }
         /* HELP BUTTON [DISABLED]
@@ -251,7 +249,7 @@ namespace Make_Cotton
                 {
                     string txt = Clipboard.GetText();
 
-                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter) && HistoricoCopias.Count < 21)
+                    if (!string.IsNullOrEmpty(txt) && !HistoricoCopias.Contains(txt) && !txt.Any(char.IsLetter))
                     {
                         HistoricoCopias.Add(txt);
                     }
@@ -347,24 +345,26 @@ namespace Make_Cotton
         }
         private void DeletFilesButton_Click(object sender, EventArgs e)
         {
-            DeletFilesButton(this, EventArgs.Empty);
+            _ = DeletFilesButton(this, EventArgs.Empty);
         }
-        public async Task DeletFilesButton(object sender, EventArgs e)
+        public async Task DeletFilesButton(object sender, EventArgs e, bool silencioso = false)
         {
             var btn = sender as ReaLTaiizor.Controls.Button;
 
             if (btn != null) btn.Enabled = false;
 
             string directoryPath = @"Z:\Uster\Log";
-            int filesDeletedCount = 0;
-
-            string erro = null;
 
             try
             {
                 if (!Directory.Exists(directoryPath))
                 {
-                    MessageBox.Show("Pasta de LOGS não encontrada!");
+                    // Chamada pelo timer (rotina automática): não abrir um MessageBox a
+                    // cada 10 minutos quando a rede / a unidade Z: estiver fora do ar.
+                    if (!silencioso)
+                    {
+                        MessageBox.Show("Pasta de LOGS não encontrada!");
+                    }
                     return;
                 }
 
@@ -379,22 +379,13 @@ namespace Make_Cotton
                         try
                         {
                             File.Delete(file);
-                            filesDeletedCount++;
                         }
                         catch (Exception exFile)
                         {
-                            // guarda o erro do arquivo específico se quiser logar depois
-                            erro = exFile.Message;
+                            Debug.WriteLine($"[LOGS] Falha ao excluir '{file}': {exFile.Message}");
                         }
                     }
                 });
-
-                /*MessageBox.Show(
-                    $"Arquivos limpos! : [{filesDeletedCount}]",
-                    "Atenção - Make Cotton",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );*/
             }
             catch (Exception ex)
             {
@@ -407,7 +398,6 @@ namespace Make_Cotton
         } //lÓGICA PARA EXCLUIR OS ARQUIVOS DA PASTA LOGS DA USTER
         private void relatorios_Click(object sender, EventArgs e)
         {
-            long antes = GC.GetTotalMemory(false); // limpar memoria
             this.Hide();
 
             using (Relatorios popupInstance = new Relatorios())
@@ -415,15 +405,7 @@ namespace Make_Cotton
                 popupInstance.ShowDialog(this);
             }
 
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-            long depoisDoGC = GC.GetTotalMemory(true);
-
-            System.Diagnostics.Debug.WriteLine(
-                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
             this.Show();
-
         }
         private void restartApplicationButton_Click(object sender, EventArgs e)
         {
@@ -431,8 +413,11 @@ namespace Make_Cotton
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
-            DeletFilesButton(this, EventArgs.Empty); ;
-            MessageBox.Show("Rotina de Exclusão de arquivos Concluida!");
+            _ = DeletFilesButton(this, EventArgs.Empty, silencioso: true);
+            if (exibirNotificacoes.Checked)
+            {
+                Warning.Warning1();
+            }
         }
         private void AutoSelecionarTodoTexto(object sender, EventArgs e) // lógica para com um unico click auto-selecionar todo o texto
         {
@@ -481,11 +466,6 @@ namespace Make_Cotton
                     minhasetiquetas.Add(novotxtcustom);
 
                     quantidade++;
-
-                    if (HistoricoCopias.Count > 20)
-                    {
-                        autoInsert.Enabled = false;
-                    }
                 }
             }
             // Limpar Clipboard e Historico de Copias
@@ -650,24 +630,30 @@ namespace Make_Cotton
                     saveauto.Checked = true;
                     saveauto.Enable = false;
 
-                    MessageBox.Show(
-                    $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
-                    "Atenção - Make Cotton",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                    );
+                    if (exibirEtiquetasGeradas)
+                    {
+                        MessageBox.Show(
+                        $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                        "Atenção - Make Cotton",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                        );
+                    }
+
                 }
                 else
                 {
                     saveauto.Checked = false;
                     saveauto.Enable = false;
-
-                    MessageBox.Show(
-                    $"Selecionado: [Save Manual]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
-                    "Atenção - Make Cotton",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                    );
+                    if (exibirEtiquetasGeradas)
+                    {
+                        MessageBox.Show(
+                        $"Selecionado: [Save Automatico]\nQuantidade de Etiquetas Geradas [ {quantidadeDeEtiquetas} ]",
+                        "Atenção - Make Cotton",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                        );
+                    }
                 }
             }
             finally
@@ -905,17 +891,48 @@ namespace Make_Cotton
         }
 
         private static readonly SemaphoreSlim _filaCaptura = new SemaphoreSlim(1, 1);
+        [DllImport("user32.dll")]
+        private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, int dwExtraInfo);
 
+        private const byte VK_DOWN = 0x28;
+        private const uint KEYEVENTF_KEYUP = 0x0002;
+
+        private static void EnviarTeclaDownRapido()
+        {
+            keybd_event(VK_DOWN, 0, 0, 0); // Pressiona
+            keybd_event(VK_DOWN, 0, KEYEVENTF_KEYUP, 0); // Solta
+        }
         public async Task ExecutarCapturaRepetidaAsync()
         {
             await _filaCaptura.WaitAsync();
             try
             {
-                for (int i = 0; i < AnalisePopUp.numeroDeRepeticoesCaptura; i++)
+                int limite = AnalisePopUp.numeroDeRepeticoesCaptura;
+                for (int i = 0; i < limite; i++)
                 {
+                    if (!AnalisePopUp.modoDeCaptura)
+                        break;
+
                     calculoIndividualModoCaptura();
-                    SendKeys.SendWait("{DOWN}");
-                    await Task.Delay(30); // dá tempo do campo confirmar antes de descer
+
+                    if(velocidade == "Rápido")
+                    {
+                        EnviarTeclaDownRapido();
+                    }
+                    else if(velocidade == "Normal")
+                    {
+                        SendKeys.Send("{DOWN}");
+
+                        await Task.Delay(30);
+                    }
+                    else
+                    {
+                        SendKeys.Send("{DOWN}");
+
+                        await Task.Delay(60);
+
+                    }
+
                 }
             }
             catch (Exception ex)
@@ -948,7 +965,7 @@ namespace Make_Cotton
         }
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            UnhookWindowsHookEx(_hookID);
+            GlobalKeyboardHook.KeyIntercepted -= HandleGlobalKey; // evita vazar referência do form fechado
             base.OnFormClosed(e);
         }
 
@@ -956,8 +973,6 @@ namespace Make_Cotton
 
         private void selectAnaliseMode(object sender, EventArgs e)
         {
-            long antes = GC.GetTotalMemory(false); // limpar memoria
-
             if (sender is ReaLTaiizor.Controls.Button mybutton)
             {
                 if (mybutton.Name == "selecManual")
@@ -971,14 +986,6 @@ namespace Make_Cotton
                     LockAndUnlockMethods.EntrarModoAutomatico(this);
                 }
             }
-            //LIMPAR MEMORIA
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-            long depoisDoGC = GC.GetTotalMemory(true);
-
-            System.Diagnostics.Debug.WriteLine(
-                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
         }
         private void selectPor(object sender, EventArgs e)
         {
@@ -1008,7 +1015,7 @@ namespace Make_Cotton
 
                 using (AnalisePopUp popupInstance = new AnalisePopUp())
                 {
-                    alreadyOnScreen = true; 
+                    alreadyOnScreen = true;
                     popupInstance.ShowDialog(this);
                 }
                 alreadyOnScreen = false;
@@ -1091,7 +1098,6 @@ namespace Make_Cotton
 
         private void menuLateralButton_Click(object sender, EventArgs e)
         {
-            long antes = GC.GetTotalMemory(false); // limpar memoria
             if (menuLateralVisivel == false)
             {
                 menuLateral.Visible = true;
@@ -1103,14 +1109,6 @@ namespace Make_Cotton
                 menuLateral.Visible = false;
                 menuLateralVisivel = false;
             }
-            //LIMPAR MEMORIA
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-            long depoisDoGC = GC.GetTotalMemory(true);
-
-            System.Diagnostics.Debug.WriteLine(
-                $"[MEM] Antes: {antes / 1024} KB | Depois de forçar GC: {depoisDoGC / 1024} KB");
         }
         private void e_KeyDown(object sender, KeyEventArgs e)
         {
@@ -1124,19 +1122,8 @@ namespace Make_Cotton
         }
         ///----------------------- LOGICA DE CAPTURA DE TECLA -------------------------------------------
         #region CAPTURA DE TECLA
-        private static IntPtr SetHook(LowLevelKeyboardProc proc)
-        {
-            using (var curProcess = System.Diagnostics.Process.GetCurrentProcess())
-            using (var curModule = curProcess.MainModule)
-            {
-                return SetWindowsHookEx(WH_KEYBOARD_LL, proc,
-                    GetModuleHandle(curModule.ModuleName), 0);
-            }
-        }
-
         private static readonly SemaphoreSlim _filaEtiqueta = new SemaphoreSlim(1, 1);
-        public static AnalisePopUp instance_popup { get; set; }
-        public static LoginForm  instance_login { get; set; }
+        public static AnalisePopUp instance_popup { get; set; } = null!;
 
         public static void chamarTecla(object sender)
         {
@@ -1144,113 +1131,113 @@ namespace Make_Cotton
             _ = Instance.ExecutarCapturaRepetidaAsync();
         }
 
-        private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
+        /// <summary>
+        /// Trata as teclas globais do Form1. Substitui o antigo hook próprio de
+        /// teclado (SetWindowsHookEx/UnhookWindowsHookEx locais) — agora existe um
+        /// único hook global (GlobalKeyboardHook), instalado no Program.Main e
+        /// compartilhado com o LoginForm. Retornar <c>true</c> bloqueia a tecla no SO.
+        /// </summary>
+        private static bool HandleGlobalKey(Keys key, bool isKeyDown)
         {
-            if (nCode >= 0)
+            if (isKeyDown && key == Keys.F10)
             {
-                int vkCode = Marshal.ReadInt32(lParam);
-                Keys key = (Keys)vkCode;
+                Instance._copymachine.btnCapturarDados_Click(null, EventArgs.Empty);
+            }
 
-                if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+            #region SHORTCUTS
+            if (AnalisePopUp.analiseOn)
+            {
+                if (isKeyDown && key == Keys.Escape && AnalisePopUp.modoDeCaptura)
                 {
-                    if(key == Keys.Enter)
-                    {
-                       instance_popup.iniciarCaptura_Click(instance_popup.iniciarCaptura, EventArgs.Empty);
-                    }
+                    instance_popup?.desabilitarCaptura();
+                    return true; // Bloqueia o ESC no sistema
                 }
 
-                if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                if (instance_popup != null && !instance_popup.IsDisposed)
                 {
-                    if (key == Keys.P)
+                    Control? botaoAlvo = key switch
                     {
-                        if (!Instance.alreadyOnScreen)
-                        {
-                            Instance.porWhat = "porParam";
-                            Instance.BeginInvoke(new Action(() =>
-                                Instance.iniciarCaptura_Click(Form1.Instance.iniciarCaptura, EventArgs.Empty)
-                            ));
-                        }
-                        return (IntPtr)1; 
-                    }
-                }
+                        Keys.E => instance_popup.elgButton,
+                        Keys.A => instance_popup.areaButton,
+                        Keys.C => instance_popup.countButton,
+                        Keys.M => instance_popup.matButton,
+                        Keys.S => instance_popup.sfiButton,
+                        _ => null
+                    };
 
-                //BY PARAM SHORTCUTS...
-                if (AnalisePopUp.analiseOn)
-                {
-                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
-
-                        if (instance_popup != null && !instance_popup.IsDisposed)
-                        {
-                            Control botaoAlvo = key switch
-                            {
-                                Keys.E => instance_popup.elgButton,
-                                Keys.A => instance_popup.areaButton,
-                                Keys.C => instance_popup.countButton,
-                                Keys.M => instance_popup.matButton,
-                                Keys.S => instance_popup.sfiButton,
-                                _ => null
-                            };
-
-                            if (botaoAlvo != null)
-                            {
-                                chamarTecla(botaoAlvo);
-                                return (IntPtr)1;
-                            }
-                        }
-                }
-                if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
-                {
-                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                    if (botaoAlvo != null)
                     {
-                        if (AnalisePopUp.analiseOn)
+                        if (isKeyDown)
                         {
-                            if (AnalisePopUp.modoDeCaptura)
+                            // Dispara a ação sem travar a thread do hook, para que o
+                            // retorno "true" bloqueie a tecla no SO a tempo.
+                            Task.Run(() =>
                             {
-                                //LOGICA DE REPETIÇÃO COM UM UNICO PRESS NO ENTERSS
-                                _ = Instance.ExecutarCapturaRepetidaAsync(); // sai do hook na hora, loop pesado vai pra fora
-                            }
-                            else
-                            {
-                                //GERA UM RESULTADO A CADA ENTER
-                                calculoIndividualModoCaptura();
-                            }
+                                if (instance_popup.InvokeRequired)
+                                    instance_popup.BeginInvoke(new Action(() => chamarTecla(botaoAlvo)));
+                                else
+                                    chamarTecla(botaoAlvo);
+                            });
                         }
-                        else if (porEtiqueta)
-                        {
-                            //LOGICA PARA ENVIAR ETIQUETAS PARA A PASTA LOGS
-                            _ = Instance.CalculoPorEtiquetaEnfileirado();
-                        }
+
+                        // Bloqueia 100% o evento no Windows
+                        return true;
                     }
-                    return (IntPtr)1;
                 }
             }
-            return CallNextHookEx(_hookID, nCode, wParam, lParam);
+            #endregion
+
+            #region CAPTURA INDIVIDUAL, POR ETIQUETA E AUTOMATICA.
+            if (key == Keys.Enter && (AnalisePopUp.analiseOn || porEtiqueta))
+            {
+                if (isKeyDown)
+                {
+                    if (porEtiqueta)
+                    {
+                        Instance.exibirEtiquetasGeradas = false;
+                        //LOGICA PARA ENVIAR ETIQUETAS PARA A PASTA LOGS
+                        _ = Instance.CalculoPorEtiquetaEnfileirado();
+                    }
+                }
+                return true;
+            }
+            #endregion
+
+            return false; // não era comigo, deixa passar
         }
 
-        // ---- Configuração do Hook ----
-        private const int WH_KEYBOARD_LL = 13;
-        private const int WM_KEYDOWN = 0x0100;
-        private const int WM_SYSKEYDOWN = 0x0104;
-
-        private static LowLevelKeyboardProc _proc = HookCallback;
-        private static IntPtr _hookID = IntPtr.Zero;
-
-        private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
-
-        // ---- Imports da WinAPI ----
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern bool UnhookWindowsHookEx(IntPtr hhk);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr GetModuleHandle(string lpModuleName);
+        // O hook de teclado local (SetWindowsHookEx/UnhookWindowsHookEx) foi removido.
+        // Agora existe um único hook global: GlobalKeyboardHook (instalado no Program.Main,
+        // usado pelo LoginForm e pelo Form1 via o evento KeyIntercepted).
         #endregion
+
+
+
+        private void exibirFardosAnalisados_checked(object sender, EventArgs e)
+        {
+            if (sender is System.Windows.Forms.CheckBox checkbox)
+            {
+                if (checkbox.Checked)
+                {
+                    fardosText.Visible = false;
+                }
+                else
+                {
+                    fardosText.Visible = true;
+                }
+            }
+        }
+
+        private void selecionarVelocidadedeParametro_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (selecionarVelocidadedeParametro.Text)
+            {
+                case "Lento": velocidade = "Lento"; break;
+                case "Normal": velocidade = "Normal"; break;
+                case "Rápido": velocidade = "Rápido"; break;
+            }
+        }
 
     }
 }
+

@@ -7,9 +7,8 @@ namespace Make_Cotton
 
     internal static class TextFormat
     {
+        public static string versaoMake = "v 2.0.0";
         static bool faixasNaoDefinidas = false;
-        static Form1 form;
-        static LoginForm form2;
         public static bool logar = false;
 
         public static void AutoSelecionarTodoTexto(object sender, EventArgs e)
@@ -20,20 +19,10 @@ namespace Make_Cotton
             }
         }
 
-        public static void ativarForm2(LoginForm newform)
-        {
-            form2 = newform;
-        }
-
         public static bool LoginLiberado(bool value)
         {
             logar = true;
             return value;
-        }
-
-        public static void ativarForm(Form1 formInside)
-        {
-            form = formInside;
         }
 
         public static string MaxDefLength(string text, double textlen, double maxLen, int whatMethod)

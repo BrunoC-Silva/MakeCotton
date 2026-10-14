@@ -15,8 +15,8 @@ namespace Make_Cotton
             {
                 > 3.50 and < 3.71 => 0.85,
                 > 3.70 and < 4.05 => 0.86,
-                > 4.05 and < 4.45 => 0.87,
-                > 4.45 and < 4.80 => 0.88,
+                > 4.10 and < 4.40 => 0.87,
+                > 4.40 and < 4.80 => 0.88,
                 > 4.80 and < 5.00 => 0.89,
                 > 5.00 and < 5.16 => 0.90,
                 > 5.15 and < 5.50 => 0.91,
@@ -32,9 +32,9 @@ namespace Make_Cotton
                 > 27.00 and < 27.70 => _random.NextDouble() * (10.5 - 10.0) + 10.0,
                 > 27.70 and < 29.00 => _random.NextDouble() * (9.9 - 9.0) + 9.0,
                 > 29.00 and < 30.00 => _random.NextDouble() * (8.9 - 8.0) + 8.0,
-                > 30.00 and < 31.50 => _random.NextDouble() * (7.9 - 7.0) + 7.0,
-                > 31.50 and < 32.00 => _random.NextDouble() * (6.9 - 6.5) + 6.5,
-                > 32.50 and < 32.99 => _random.NextDouble() * (6.9 - 6.0) + 6.0,
+                > 30.00 and < 31.99 => _random.NextDouble() * (7.9 - 7.0) + 7.0,
+                > 32.00 and < 32.59 => _random.NextDouble() * (6.9 - 6.7) + 6.7,
+                > 32.59 and < 32.99 => _random.NextDouble() * (6.9 - 6.5) + 6.5,
 
                 _ => 5.0
             };

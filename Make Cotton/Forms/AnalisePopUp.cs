@@ -1,5 +1,4 @@
-﻿using Org.BouncyCastle.Crypto;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -28,6 +27,7 @@ namespace Make_Cotton
             InitializeComponent();
 
             Form1.instance_popup = this;
+            versaoPopup.Text = TextFormat.versaoMake;
 
             var ignoredButtons = new[] { micButton, strButton, lenButton, unfButton, rdButton, bButton };
 
@@ -134,7 +134,7 @@ namespace Make_Cotton
             modoDeCaptura = true;
             analiseOn = true;
         }// lógica por trás de ativar a captura
-        private void desabilitarCaptura()
+        public void desabilitarCaptura()
         {
             iniciarCaptura.InactiveColor = defaultColor;
             iniciarCaptura.Text = "► Iniciar captura";
@@ -172,5 +172,10 @@ namespace Make_Cotton
             }
 
         } // lógica para iniciar a captura
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Warning.ShortCuts();
+        }
     }
 }

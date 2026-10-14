@@ -1,15 +1,12 @@
-﻿using Mysqlx.Session;
-using ReaLTaiizor.Controls;
-using System;
+﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Make_Cotton
 {
     internal static class LockAndUnlockMethods
     {
         #region UNLOCK REGION
-        static Form1 formPrincipal;
         public static void LockAll(Form1 form)
         {
             if (form == null) return;

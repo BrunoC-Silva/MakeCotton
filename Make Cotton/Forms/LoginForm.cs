@@ -16,6 +16,8 @@ namespace Make_Cotton
         {
 
             InitializeComponent();
+            GlobalKeyboardHook.KeyIntercepted += HandleGlobalKey;
+
             aceitarTermosButton.Click += aceitarTermos;
             recusarTermosButton.Click += recusarTermos;
             recusarTermosButton.ForeColor = Color.Black;
@@ -40,12 +42,24 @@ namespace Make_Cotton
         private void Encerrar(object sender, EventArgs e)
         {
             Environment.Exit(0);
-            Application.Exit();
-            this.Close();
-
         }
 
-        public void UserLogin(object sender, EventArgs e)
+        private bool HandleGlobalKey(Keys key, bool isKeyDown)
+        {
+            if (isKeyDown && key == Keys.Enter && this.ContainsFocus)
+            {
+                UserLogin(null, EventArgs.Empty);
+                return true; // consome a tecla
+            }
+            return false; // não era comigo, deixa passar
+        }
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            GlobalKeyboardHook.KeyIntercepted -= HandleGlobalKey; // crítico! evita vazar referência de form fechado
+            base.OnFormClosed(e);
+        }
+
+        public async void UserLogin(object? sender, EventArgs e)
         {
             string usuario = user.Text;
             string senha = password.Text;
@@ -57,37 +71,57 @@ namespace Make_Cotton
                 return;
             }
 
-            if (DatabaseHelper.ValidarLogin(usuario, senha, out string nivel))
+            try
             {
-                MessageBox.Show("Login realizado com sucesso!", "Sucesso",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // Assíncrono: não congela a janela enquanto o Neon responde.
+                var (ok, nivel) = await DatabaseHelper.ValidarLoginAsync(usuario, senha);
 
-                switch (nivel)
+                if (ok)
                 {
-                    case "admin": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
-                    case "consultor": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); Form1.modoConsultor = true; break;
-                    case "analista": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); TextFormat.LoginLiberado(loginLiberado); break;
-                    case "analista_I": MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!"); Form1.modoAnalistaJunior = true; TextFormat.LoginLiberado(loginLiberado); break;
+                    MessageBox.Show("Login realizado com sucesso!", "Sucesso",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    switch (nivel)
+                    {
+                        case "admin":
+                            MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!");
+                            break;
+                        case "consultor":
+                            MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!");
+                            Form1.modoConsultor = true;
+                            break;
+                        case "analista":
+                            MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!");
+                            break;
+                        case "analista_I":
+                            MessageBox.Show($"Usuario: {usuario}, acesso {nivel} liberado com sucesso!");
+                            Form1.modoAnalistaJunior = true;
+                            break;
+                    }
+
+                    SessaoUsuario.UsuarioNome = usuario;
+                    SessaoUsuario.NivelAcesso = nivel ?? string.Empty;
+
+                    TextFormat.LoginLiberado(loginLiberado);
+                    this.Close();
                 }
-
-                SessaoUsuario.UsuarioNome = usuario;
-                SessaoUsuario.NivelAcesso = nivel;
-
-                TextFormat.LoginLiberado(loginLiberado);
-                this.Close();
-                // aqui você abriria a tela principal, por exemplo
+                else
+                {
+                    MessageBox.Show("Usuário ou senha inválidos.", "Erro",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Usuário ou senha inválidos.", "Erro",
+                MessageBox.Show($"Erro ao validar login: {ex.Message}", "Erro",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         internal static class SessaoUsuario
         {
-            public static string UsuarioNome { get; set; }
-            public static string NivelAcesso { get; set; }
+            public static string UsuarioNome { get; set; } = string.Empty;
+            public static string NivelAcesso { get; set; } = string.Empty;
         }
 
         private void unlockAceitarTermos(object sender, EventArgs e)
@@ -118,6 +152,11 @@ namespace Make_Cotton
             {
                 Environment.Exit(0);
             }
+        }
+
+        private void entrarCampoDeLogin(object sender, EventArgs e)
+        {
+            loginButton.BorderColor = Color.Blue;
         }
     }
 }

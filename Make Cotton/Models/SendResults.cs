@@ -1,14 +1,7 @@
-﻿using Google.Protobuf.WellKnownTypes;
-using ReaLTaiizor.Controls;
+﻿using ReaLTaiizor.Controls;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.Serialization;
-using System.Text;
-using static Mysqlx.Datatypes.Scalar.Types;
-using static Org.BouncyCastle.Asn1.Cmp.Challenge;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace Make_Cotton
 {
@@ -39,6 +32,8 @@ namespace Make_Cotton
                 double ml = MathHVI.gerarMedia(28.0, 30.0);
                 double elg = MathHVI.gerarMedia(6.3, 6.7);
                 double count = MathHVI.gerarMedia(10, 40);
+                // ATENÇÃO: 'mr' não é usado no arquivo, mas consome um valor de Random.Shared.
+                // Removê-lo mudaria a sequência aleatória das etiquetas seguintes — deixar como está.
                 double mr = MathHVI.gerarMedia(20, 80);
                 double cg = MathHVI.ObterColorGrade(rd, b);
                 double sfi = MathHVI.sfiCalculate(uhml);
@@ -272,7 +267,9 @@ namespace Make_Cotton
 
             try
             {
-                form.DeletFilesButton(this, EventArgs.Empty);
+                // Fire-and-forget consciente: a rotina de exclusão é longa e não
+                // precisamos travar o fluxo de geração de arquivo esperando por ela.
+                _ = form.DeletFilesButton(this, EventArgs.Empty);
 
             }
             catch 

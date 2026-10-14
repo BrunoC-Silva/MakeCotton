@@ -31,9 +31,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnalisePopUp));
             Header = new ReaLTaiizor.Controls.GroupBox();
             foreverClose2 = new ReaLTaiizor.Controls.ForeverClose();
-            label6 = new Label();
+            versaoPopup = new Label();
             MakeCottonName = new Label();
             airForm1 = new ReaLTaiizor.Forms.AirForm();
+            button1 = new ReaLTaiizor.Controls.Button();
             groupBox1 = new ReaLTaiizor.Controls.GroupBox();
             label3 = new Label();
             quantidadeDeRepeticao = new ReaLTaiizor.Controls.DungeonTextBox();
@@ -58,7 +59,6 @@
             unfButton = new ReaLTaiizor.Controls.Button();
             lenButton = new ReaLTaiizor.Controls.Button();
             micButton = new ReaLTaiizor.Controls.Button();
-            mySqlCommand1 = new MySql.Data.MySqlClient.MySqlCommand();
             Header.SuspendLayout();
             airForm1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -75,16 +75,16 @@
             // 
             Header.BackColor = Color.FromArgb(18, 30, 58);
             Header.BackGColor = Color.FromArgb(18, 30, 58);
-            Header.BaseColor = Color.FromArgb(21, 27, 38);
-            Header.BorderColorG = Color.FromArgb(21, 27, 38);
-            Header.BorderColorH = Color.FromArgb(21, 27, 38);
+            Header.BaseColor = Color.FromArgb(18, 30, 58);
+            Header.BorderColorG = Color.FromArgb(18, 30, 58);
+            Header.BorderColorH = Color.FromArgb(18, 30, 58);
             Header.Controls.Add(foreverClose2);
-            Header.Controls.Add(label6);
+            Header.Controls.Add(versaoPopup);
             Header.Controls.Add(MakeCottonName);
             Header.Font = new Font("Tahoma", 9F);
             Header.ForeColor = Color.FromArgb(53, 53, 53);
-            Header.HeaderColor = Color.FromArgb(21, 27, 38);
-            Header.Location = new Point(0, -6);
+            Header.HeaderColor = Color.FromArgb(18, 30, 58);
+            Header.Location = new Point(0, -7);
             Header.MinimumSize = new Size(136, 50);
             Header.Name = "Header";
             Header.Padding = new Padding(5, 28, 5, 5);
@@ -110,23 +110,22 @@
             foreverClose2.Text = "foreverClose2";
             foreverClose2.TextColor = Color.FromArgb(243, 243, 243);
             // 
-            // label6
+            // versaoPopup
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Tahoma", 8F);
-            label6.ForeColor = Color.White;
-            label6.Location = new Point(129, 28);
-            label6.Name = "label6";
-            label6.Size = new Size(39, 13);
-            label6.TabIndex = 1;
-            label6.Text = "v1.4.1";
+            versaoPopup.AutoSize = true;
+            versaoPopup.Font = new Font("Tahoma", 8F);
+            versaoPopup.ForeColor = Color.White;
+            versaoPopup.Location = new Point(129, 28);
+            versaoPopup.Name = "versaoPopup";
+            versaoPopup.Size = new Size(0, 13);
+            versaoPopup.TabIndex = 1;
             // 
             // MakeCottonName
             // 
             MakeCottonName.AutoSize = true;
             MakeCottonName.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold, GraphicsUnit.Point, 0);
             MakeCottonName.ForeColor = Color.White;
-            MakeCottonName.Location = new Point(3, 19);
+            MakeCottonName.Location = new Point(11, 17);
             MakeCottonName.Name = "MakeCottonName";
             MakeCottonName.Size = new Size(120, 25);
             MakeCottonName.TabIndex = 0;
@@ -136,8 +135,10 @@
             // 
             airForm1.BackColor = Color.White;
             airForm1.BorderStyle = FormBorderStyle.None;
-            airForm1.Controls.Add(groupBox1);
             airForm1.Controls.Add(label1);
+            airForm1.Controls.Add(Header);
+            airForm1.Controls.Add(button1);
+            airForm1.Controls.Add(groupBox1);
             airForm1.Customization = "AAAA/1paWv9ycnL/";
             airForm1.Dock = DockStyle.Fill;
             airForm1.Font = new Font("Segoe UI", 9F);
@@ -154,6 +155,27 @@
             airForm1.TabIndex = 0;
             airForm1.TransparencyKey = Color.Fuchsia;
             airForm1.Transparent = false;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.White;
+            button1.BorderColor = SystemColors.GrayText;
+            button1.Cursor = Cursors.Help;
+            button1.EnteredBorderColor = Color.FromArgb(29, 104, 91);
+            button1.EnteredColor = SystemColors.ScrollBar;
+            button1.Font = new Font("Microsoft Sans Serif", 9F);
+            button1.Image = null;
+            button1.ImageAlign = ContentAlignment.MiddleLeft;
+            button1.InactiveColor = SystemColors.ScrollBar;
+            button1.Location = new Point(734, 49);
+            button1.Name = "button1";
+            button1.PressedBorderColor = Color.Black;
+            button1.PressedColor = Color.Black;
+            button1.Size = new Size(53, 21);
+            button1.TabIndex = 83;
+            button1.Text = "Ajuda";
+            button1.TextAlignment = StringAlignment.Center;
+            button1.Click += button1_Click;
             // 
             // groupBox1
             // 
@@ -196,7 +218,7 @@
             quantidadeDeRepeticao.Font = new Font("Tahoma", 11F);
             quantidadeDeRepeticao.ForeColor = Color.DimGray;
             quantidadeDeRepeticao.Location = new Point(82, 22);
-            quantidadeDeRepeticao.MaxLength = 32767;
+            quantidadeDeRepeticao.MaxLength = 50;
             quantidadeDeRepeticao.Multiline = false;
             quantidadeDeRepeticao.Name = "quantidadeDeRepeticao";
             quantidadeDeRepeticao.ReadOnly = false;
@@ -233,7 +255,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(64, 64, 64);
-            label1.Location = new Point(21, 52);
+            label1.Location = new Point(19, 50);
             label1.Name = "label1";
             label1.Size = new Size(242, 21);
             label1.TabIndex = 80;
@@ -244,7 +266,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI Semibold", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Gray;
-            label2.Location = new Point(12, -2);
+            label2.Location = new Point(10, -3);
             label2.Name = "label2";
             label2.Size = new Size(259, 13);
             label2.TabIndex = 81;
@@ -257,13 +279,13 @@
             modoativo.BaseColor = Color.White;
             modoativo.BorderColorG = Color.FromArgb(159, 159, 161);
             modoativo.BorderColorH = Color.Transparent;
+            modoativo.Controls.Add(label2);
             modoativo.Controls.Add(pictureBox6);
             modoativo.Controls.Add(pictureBox5);
             modoativo.Controls.Add(pictureBox4);
             modoativo.Controls.Add(pictureBox3);
             modoativo.Controls.Add(pictureBox2);
             modoativo.Controls.Add(pictureBox1);
-            modoativo.Controls.Add(label2);
             modoativo.Controls.Add(sfiButton);
             modoativo.Controls.Add(matButton);
             modoativo.Controls.Add(countButton);
@@ -584,19 +606,11 @@
             micButton.TextAlignment = StringAlignment.Center;
             micButton.Click += ativarParametros_click;
             // 
-            // mySqlCommand1
-            // 
-            mySqlCommand1.CacheAge = 0;
-            mySqlCommand1.Connection = null;
-            mySqlCommand1.EnableCaching = false;
-            mySqlCommand1.Transaction = null;
-            // 
             // AnalisePopUp
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(Header);
             Controls.Add(modoativo);
             Controls.Add(airForm1);
             FormBorderStyle = FormBorderStyle.None;
@@ -638,19 +652,19 @@
         public ReaLTaiizor.Controls.Button sfiButton;
         public ReaLTaiizor.Controls.Button matButton;
         private ReaLTaiizor.Controls.ForeverClose foreverClose2;
-        private Label label6;
+        private Label versaoPopup;
         private Label MakeCottonName;
         private ReaLTaiizor.Controls.GroupBox Header;
         private Label label2;
         private Label label1;
         private Label label3;
         public ReaLTaiizor.Controls.DungeonTextBox quantidadeDeRepeticao;
-        private MySql.Data.MySqlClient.MySqlCommand mySqlCommand1;
         private PictureBox pictureBox1;
         private PictureBox pictureBox6;
         private PictureBox pictureBox5;
         private PictureBox pictureBox4;
         private PictureBox pictureBox3;
         private PictureBox pictureBox2;
+        public ReaLTaiizor.Controls.Button button1;
     }
 }

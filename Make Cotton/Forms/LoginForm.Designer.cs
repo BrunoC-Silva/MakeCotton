@@ -43,6 +43,7 @@
             termosResponsabilidade = new ReaLTaiizor.Controls.AirCheckBox();
             Loginacess = new ReaLTaiizor.Controls.GroupBox();
             groupBox6 = new ReaLTaiizor.Controls.GroupBox();
+            label8 = new Label();
             senhaPlaceHolder = new Label();
             usuarioPlaceHolder = new Label();
             password = new ReaLTaiizor.Controls.DungeonTextBox();
@@ -263,6 +264,7 @@
             groupBox6.BaseColor = Color.FromArgb(23, 36, 53);
             groupBox6.BorderColorG = Color.FromArgb(23, 36, 53);
             groupBox6.BorderColorH = Color.Transparent;
+            groupBox6.Controls.Add(label8);
             groupBox6.Controls.Add(senhaPlaceHolder);
             groupBox6.Controls.Add(usuarioPlaceHolder);
             groupBox6.Controls.Add(password);
@@ -285,6 +287,17 @@
             groupBox6.Size = new Size(538, 469);
             groupBox6.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             groupBox6.TabIndex = 4;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Tahoma", 10F);
+            label8.ForeColor = SystemColors.ButtonShadow;
+            label8.Location = new Point(163, 445);
+            label8.Name = "label8";
+            label8.Size = new Size(218, 17);
+            label8.TabIndex = 97;
+            label8.Text = "Pressione [ENTER] para confirmar.";
             // 
             // senhaPlaceHolder
             // 
@@ -421,7 +434,7 @@
             loginButton.Image = null;
             loginButton.ImageAlign = ContentAlignment.MiddleCenter;
             loginButton.InactiveColor = Color.Teal;
-            loginButton.Location = new Point(78, 403);
+            loginButton.Location = new Point(78, 401);
             loginButton.Name = "loginButton";
             loginButton.PressedBorderColor = Color.FromArgb(0, 64, 64);
             loginButton.PressedColor = Color.FromArgb(0, 64, 64);
@@ -504,5 +517,6 @@
         public ReaLTaiizor.Controls.DungeonTextBox password;
         private Label senhaPlaceHolder;
         private Label usuarioPlaceHolder;
+        private Label label8;
     }
 }

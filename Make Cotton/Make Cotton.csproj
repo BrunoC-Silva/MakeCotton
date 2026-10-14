@@ -12,6 +12,14 @@
 
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <ApplicationIcon>cotton (4).ico</ApplicationIcon>
+	  <!-- Publica apenas os satélites de idioma em inglês: reduz bastante o tamanho do publish
+	       (as pastas cs/de/es/fr/it/ja/ko/pl/ru/tr/zh-* deixam de ser geradas). -->
+	  <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+	  <!-- Otimizações de tamanho para publish single-file -->
+	  <PublishReadyToRun>true</PublishReadyToRun>
+	  <PublishReadyToRunComposite>true</PublishReadyToRunComposite>
+	  <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -22,24 +30,21 @@
     <IsPublishable>True</IsPublishable>
   </PropertyGroup>
 
+	<Target Name="RemoveFFmpeg" AfterTargets="Build;Publish">
+		<Delete Files="$(TargetDir)opencv_videoio_ffmpeg4130_64.dll" />
+		<Delete Files="$(PublishDir)opencv_videoio_ffmpeg4130_64.dll" />
+	</Target>
   <ItemGroup>
     <Content Include="cotton (4).ico" />
   </ItemGroup>
 
   <ItemGroup>
+
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="Bunifu.UI.WinForms" Version="9.1.0" />
-    <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
-    <PackageReference Include="MaterialSkin.2" Version="2.3.1" />
-    <PackageReference Include="MySql.Data" Version="26.7.0" />
     <PackageReference Include="Npgsql" Version="10.0.3" />
-    <PackageReference Include="NuGet.Frameworks" Version="7.9.0" />
-    <PackageReference Include="Obfuscar" Version="2.2.50">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Oracle.ManagedDataAccess" Version="23.26.300" />
-    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.300" />
+    <PackageReference Include="OpenCvSharp4" Version="4.13.0.20260627" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20260627" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
     <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
   </ItemGroup>
 
@@ -61,6 +66,12 @@
 	<ItemGroup>
 		<None Update="appsettings.local.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Assets\Images\MAQ.png">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Assets\Images\OS.png">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
 </Project>
